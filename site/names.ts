@@ -13,6 +13,7 @@
 //
 // This file also runs in the browser, so it holds only words.
 
+import type { IconName } from './icons/icons.ts';
 import type { Level, Track } from './types.ts';
 
 /** The five tabs, in the order on the screen. The word on the left is also the address, like "path/". */
@@ -49,22 +50,23 @@ export const END_BUTTONS = {
   read: { off: 'Mark as read', on: 'Read' },
 };
 
-/** The 11 parts of every lesson, in this order. */
+/** The 11 parts of every lesson, in this order. The shapes of the icons are in site/icons/icons.ts. */
 export const PARTS = [
-  { id: 'in-short', title: 'In short' },
-  { id: 'the-problem', title: 'The problem' },
-  { id: 'see-it', title: 'See it' },
-  { id: 'how-it-works', title: 'How it works' },
-  { id: 'example', title: 'Example' },
-  { id: 'common-mistakes', title: 'Common mistakes' },
-  { id: 'think-like-a-senior', title: 'Think like a senior' },
-  { id: 'you-and-the-agent', title: 'You and the agent' },
-  { id: 'how-it-connects', title: 'How it connects' },
-  { id: 'take-it-with-you', title: 'Take it with you' },
-  { id: 'two-questions', title: 'Two questions' },
-] as const;
+  { id: 'in-short', title: 'In short', icon: 'bulb' },
+  { id: 'the-problem', title: 'The problem', icon: 'warning' },
+  { id: 'see-it', title: 'See it', icon: 'eye' },
+  { id: 'how-it-works', title: 'How it works', icon: 'gear' },
+  { id: 'example', title: 'Example', icon: 'cup' },
+  { id: 'common-mistakes', title: 'Common mistakes', icon: 'bug' },
+  { id: 'think-like-a-senior', title: 'Think like a senior', icon: 'scales' },
+  { id: 'you-and-the-agent', title: 'You and the agent', icon: 'person-and-robot' },
+  { id: 'how-it-connects', title: 'How it connects', icon: 'map' },
+  { id: 'take-it-with-you', title: 'Take it with you', icon: 'bookmark' },
+  { id: 'two-questions', title: 'Two questions', icon: 'question' },
+] as const satisfies { id: string; title: string; icon: IconName }[];
 
-export type PartId = (typeof PARTS)[number]['id'];
+export type Part = (typeof PARTS)[number];
+export type PartId = Part['id'];
 
 /** The sub titles that are the same in every lesson. */
 export const SUB_TITLES = {

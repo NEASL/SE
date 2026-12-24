@@ -21,7 +21,7 @@ Every lesson goes from simple to deep, always in this order:
 
 Every lesson has the same form, so the reader always knows the way. `npm run new -- <area> <id>` writes all titles, and a hint for each part. The build compares every lesson with the form, and names each thing that is different.
 
-The form is in `scripts/lesson-form.ts`. Do you want to change it? Ask the owner first. Then change all lessons in the same commit, so they stay alike.
+The page draws the thin lines and the icons of the parts by itself, so write only the titles. The form is in `scripts/lesson-form.ts`. Do you want to change it? Ask the owner first. Then change all lessons in the same commit, so they stay alike.
 
 | Part | What is in it |
 |---|---|

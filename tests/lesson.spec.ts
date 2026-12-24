@@ -1,11 +1,30 @@
-// Every lesson: the part where the reader plays, the words with a meaning, the copy buttons, and paper.
+// Every lesson: its 11 parts, the box where the reader plays, the words with a meaning, the copy buttons, and paper.
 
 import { expect } from '@playwright/test';
+import { PARTS } from '../site/names.ts';
 import { openAllBlocks, Report, test, watchClipboard, whatDoesNotFit } from './helpers.ts';
 import { LESSONS } from './pages.ts';
 
 for (const id of LESSONS) {
   const address = `lessons/${id}/`;
+
+  test(`${id}: every part has its icon and its line, and "On this page" leads there`, async ({ page }) => {
+    await page.goto(address);
+    await page.getByText('On this page').click();
+    const links = page.locator('.contents a');
+    await expect(links).toHaveText(PARTS.map((part) => part.title));
+    const header = (await page.locator('.header').boundingBox())!;
+    for (const [index, part] of PARTS.entries()) {
+      const section = page.locator(`.lesson > section:nth-of-type(${index + 1})`);
+      const title = section.getByRole('heading', { level: 2 });
+      await expect(section).toHaveId(part.id);
+      await expect(section, `the line of "${part.title}"`).toHaveCSS('border-top-width', index === 0 ? '0px' : '1px');
+      await expect(title.locator('.icon'), `the icon of "${part.title}"`).toBeVisible();
+      await links.nth(index).click();
+      await expect(title).toBeInViewport({ ratio: 1 });
+      expect((await title.boundingBox())!.y, `"${part.title}" is not under the header`).toBeGreaterThanOrEqual(header.height);
+    }
+  });
 
   test(`${id}: every button of "See it" answers`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });

@@ -32,11 +32,13 @@ You do not need to read code for this. Each file explains itself in its first li
 | Say what a lesson should show | `content/topics.yml` | Add `hint: Show it with two shops` to the topic |
 | Rename or colour an area | `content/areas.yml` | Change `name: Containers` |
 | Rename a tab, a level, a lesson part or a button | `site/names.ts` | Change `'Later'` to `'Some day'` |
+| Give a lesson part another icon | `site/names.ts` | Change `icon: 'cup'` |
 | Rename the site or the repo | `site.config.yml` | Change `name:`, or `base:` when the repo has a new name |
 | Get more or fewer lessons | `site.config.yml` | `lessons_per_week: 5` |
 | Change colours, sizes and spaces | `design/tokens.yml` | Change the value of `accent` |
 | Give work to an agent | `docs/NOTICED.md` | `- [visual] docker: the second arrow is hard to see` |
 | Change what an agent does | `automations/` | One file for each role |
+| Change what every lesson must have | `scripts/lesson-form.ts` | Ask an agent, because all lessons change with it |
 | Change the rules for all agents | `AGENTS.md` | They are the same for every role |
 
 Every name stands in one place. The site, the lessons and the tests follow by themselves, and an agent changes the docs later.

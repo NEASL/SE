@@ -91,6 +91,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** The owner wants to rename a thing with one change. All pages, lessons and tests follow at once. Only three docs hold a copy, and `todo` tells the caretaker when one of them is old.
 - **What else:** Search and replace in the whole repo. That also changes words that only look the same.
 
+### An icon and a thin line show where a part begins
+
+- **What:** Every part of every lesson begins with a thin line, an icon in the colour of the area, and the title. The owner asked for it. Since 24 December 2026.
+- **Why:** A lesson has 11 parts, and the reader often comes back to one of them. The line and the icon are the signs on the way. The page draws both by itself, so no lesson can forget them.
+- **What else:** Emojis. But they look different on every device and bring their own colours. A screen reader also reads their names aloud.
+
 ### The browser refuses files from other servers
 
 - **What:** Every page tells the browser to load only our own files, and to run only our own scripts. It is one line in `site/pages/layout.ts`, with the name Content-Security-Policy.

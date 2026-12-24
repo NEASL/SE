@@ -6,7 +6,6 @@
   body { padding: 0; background: none; }
   main { max-width: none; padding: 0; animation: none; }
   .lesson { max-width: none; }
-  .lesson > section { margin-top: var(--space-32); }
   .code, .see-it, .drawing, .mistake, .remember, .simplified, .answers > li { break-inside: avoid; }
   .code pre { white-space: pre-wrap; }
   h1, h2, h3, summary { break-after: avoid; }

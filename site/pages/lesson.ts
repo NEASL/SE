@@ -2,18 +2,17 @@
 
 import { html, type Html } from '../html.ts';
 import { icon, mark } from '../icons/icons.ts';
-import { CONNECTIONS, END_BUTTONS, KINDS, STATES, SUB_TITLES, TABS } from '../names.ts';
+import { CONNECTIONS, END_BUTTONS, KINDS, PARTS, STATES, SUB_TITLES, TABS, type Part, type PartId } from '../names.ts';
 import type { Term, Topic } from '../types.ts';
 import { arrow, box, figure, flow, part, stack, type SeeIt } from '../viz/kit.ts';
 import { closedBlock, eyebrow, markName, stateWord, type TopicView } from './parts.ts';
-
-type PartText = { id: string; title: string; text: Html };
 
 type LessonPage = {
   topic: Topic;
   topics: Topic[];
   view: TopicView;
-  parts: PartText[];
+  /** The text of each part. */
+  parts: Record<PartId, Html>;
   sources: Html;
   terms: Term[];
   /** The interactive part, and the address of its script. */
@@ -68,28 +67,33 @@ function neighbours(topic: Topic, topics: Topic[]): Html {
 export const termCards = (terms: Term[], base: string): Html[] =>
   terms.map((term) => html`<div class="term-card" id="term-${term.id}" popover><p><strong>${term.name}.</strong> ${term.meaning}</p><p><a href="${base}terms/#${term.id}">See it in ${TABS.terms}</a></p></div>`);
 
-function partSection({ id, title, text }: PartText, page: LessonPage): Html {
-  if (id === 'in-short') return html`<section class="in-short" id="${id}"><h2>${title}.</h2> ${text}</section>`;
-  if (id === 'see-it') return html`<section id="${id}"><h2 class="title">${title}</h2>${text}${seeItBox(page.seeIt, page.script)}</section>`;
-  if (id === 'how-it-connects') {
-    return html`<section id="${id}"><h2 class="title">${title}</h2>${neighbours(page.topic, page.topics)}${text}<p><a href="${page.base}map/#${page.topic.id}">See it on the map</a></p></section>`;
-  }
+/** Every part begins in the same way: a thin line, its icon and its title. "In short" is the first one, so it needs no line. */
+function partSection({ id, title, icon: name }: Part, page: LessonPage): Html {
+  if (id === 'in-short') return html`<section class="in-short" id="${id}"><h2>${icon(name)}${title}.</h2> ${page.parts[id]}</section>`;
+  return html`<section class="lesson-part" id="${id}"><h2 class="title part-title">${icon(name)}${title}</h2>${partBody(id, page)}</section>`;
+}
+
+/** Three parts get something from the page around their text: the box to play with, the small map, and the sources. */
+function partBody(id: PartId, page: LessonPage): Html {
+  const text = page.parts[id];
+  if (id === 'see-it') return html`${text}${seeItBox(page.seeIt, page.script)}`;
+  if (id === 'how-it-connects') return html`${neighbours(page.topic, page.topics)}${text}<p><a href="${page.base}map/#${page.topic.id}">See it on the map</a></p>`;
   if (id === 'take-it-with-you') {
-    return html`<section id="${id}"><h2 class="title">${title}</h2><div class="remember">${text}</div>
-<div class="sources"><h3>${SUB_TITLES.sources}</h3>${page.sources}<p>Last checked: ${monthInWords(page.topic.checked!)}</p></div></section>`;
+    return html`<div class="remember">${text}</div>
+<div class="sources"><h3>${SUB_TITLES.sources}</h3>${page.sources}<p>Last checked: ${monthInWords(page.topic.checked!)}</p></div>`;
   }
-  return html`<section id="${id}"><h2 class="title">${title}</h2>${text}</section>`;
+  return text;
 }
 
 export function lessonPage(page: LessonPage): Html {
-  const { view, topic, parts, terms, next, base } = page;
+  const { view, topic, terms, next, base } = page;
   return html`<article class="lesson area-${topic.area}" data-lesson="${topic.id}" data-topic="${topic.id}" data-track="${topic.track}">
 <p class="back"><a href="${base}lessons/">${icon('back', 'icon-small')}${TABS.lessons}</a></p>
 ${eyebrow(topic.area, view.areaName, `${KINDS.level} ${topic.level}`, `${view.minutes} min read`)}
 <h1 class="title" tabindex="-1">${topic.title}</h1>
 <p class="lesson-state"><span class="state">${mark(markName(view))}<span data-state-word>${stateWord(view)}</span></span></p>
-${closedBlock('On this page', html`<ol class="contents">${parts.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ol>`)}
-${parts.map((part) => partSection(part, page))}
+${closedBlock('On this page', html`<ol class="contents">${PARTS.map(({ id, title, icon: name }) => html`<li><a href="#${id}">${icon(name, 'icon-small')}${title}</a></li>`)}</ol>`)}
+${PARTS.map((part) => partSection(part, page))}
 <section class="lesson-end" data-lesson-end>
 <div class="needs-js button-row">
 <button class="button button-main" type="button" data-set="known" aria-pressed="false">${icon('check', 'icon-small')}<span data-set-word>${END_BUTTONS.known.off}</span></button>

@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { build as bundle } from 'esbuild';
 import type { Html } from '../site/html.ts';
 import type { IconName } from '../site/icons/icons.ts';
-import { PARTS, TABS } from '../site/names.ts';
+import { TABS } from '../site/names.ts';
 import { layout, type Assets, type Page } from '../site/pages/layout.ts';
 import { lessonPage } from '../site/pages/lesson.ts';
 import { lessonsPage, type NoteView } from '../site/pages/lessons.ts';
@@ -222,7 +222,7 @@ for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
       topic,
       topics,
       view: viewOf(topic),
-      parts: PARTS.map(({ id, title }) => ({ id, title, text: parts[id] })),
+      parts,
       sources,
       terms: termsOf(used),
       seeIt,
