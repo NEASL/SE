@@ -120,7 +120,7 @@
 .answers { padding: 0; list-style: none; counter-reset: answer; }
 .answers > li { position: relative; padding: var(--space-16) 0 var(--space-16) var(--space-32); border-top: var(--line-thin) solid var(--rule); counter-increment: answer; }
 .lesson section .answers > li { margin-top: 0; }
-.answers > li::before { content: counter(answer); position: absolute; left: 0; color: var(--muted); font: var(--type-small); }
+.answers > li::before { content: counter(answer); position: absolute; left: 0; color: var(--muted); font: var(--type-small); font-variant-numeric: tabular-nums; }
 .answers-question { color: var(--muted); font: var(--type-small); }
 .answers > li > * + * { margin-top: var(--space-4); }
 

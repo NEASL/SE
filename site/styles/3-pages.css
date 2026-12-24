@@ -1,5 +1,8 @@
 /* Start, Path, Lessons and Terms. */
 
+/* Numbers that change or stand in a column have "tabular-nums", so every digit is equally wide.
+   Not for normal text: in this font it also makes the hyphen wide, and "on-prem" gets gaps. */
+
 /* --- Start --- */
 
 [data-progress-view] > section + section { margin-top: var(--space-64); }
@@ -7,7 +10,7 @@
 [data-progress-view] .button-main { margin-top: var(--space-12); }
 
 .big-number { display: flex; align-items: baseline; gap: var(--space-12); }
-.display { font: var(--type-display); letter-spacing: var(--spacing-display); margin-left: -0.04em; }
+.display { font: var(--type-display); font-variant-numeric: tabular-nums; letter-spacing: var(--spacing-display); margin-left: -0.04em; }
 .unit { color: var(--muted); font: var(--type-intro); letter-spacing: var(--spacing-intro); }
 
 .progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); margin-top: var(--space-24); color: var(--muted); font: var(--type-small); }
@@ -20,11 +23,12 @@
 .stats div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-top: var(--line-thin) solid var(--rule); }
 .stats div:last-child { border-bottom: var(--line-thin) solid var(--rule); }
 .stats dt { color: var(--muted); font: var(--type-small); }
+.stats dd { font-variant-numeric: tabular-nums; }
 
 @media (--wide) {
   .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: var(--line-thin) solid var(--rule); border-bottom: var(--line-thin) solid var(--rule); }
   .stats div, .stats div:last-child { display: block; border: 0; }
-  .stats dd { font: var(--type-intro); letter-spacing: var(--spacing-intro); }
+  .stats dd { font: var(--type-intro); font-variant-numeric: tabular-nums; letter-spacing: var(--spacing-intro); }
 }
 
 [data-progress-view] ~ * { margin-top: var(--space-64); }
@@ -54,7 +58,7 @@
 
 .numbered { counter-reset: row; }
 .numbered .row { display: flex; counter-increment: row; }
-.numbered .row::before { content: counter(row); flex: none; width: calc(var(--size-icon) + var(--space-16)); padding-top: calc(var(--space-12) + 0.2em); color: var(--muted); font: var(--type-small); }
+.numbered .row::before { content: counter(row); flex: none; width: calc(var(--size-icon) + var(--space-16)); padding-top: calc(var(--space-12) + 0.2em); color: var(--muted); font: var(--type-small); font-variant-numeric: tabular-nums; }
 .numbered .row-link { flex: 1; min-width: 0; }
 
 .notes { margin-top: var(--space-64); }
