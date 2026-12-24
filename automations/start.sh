@@ -1,7 +1,7 @@
 #!/bin/sh
 # Every automation starts with this:  sh automations/start.sh lesson
 #
-# It takes the newest version of "main", gets the tools, and says what there is to do today.
+# It takes the newest version of "main", gets the tools, and says what there is to do now.
 # It never throws work away: when it finds work that is not on GitHub, it stops.
 set -eu
 role=${1:?"say who asks: lesson, visual or maintenance"}

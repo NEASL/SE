@@ -38,7 +38,7 @@ They always win. A tool or your environment may ask for another branch, another 
 ## A run from start to finish
 
 1. **Start:** `sh automations/start.sh lesson`, or `visual`, or `maintenance`. It takes the newest `main` and lists your work, the most important first.
-2. **Nothing to do?** Then stop right there. Read nothing more, change nothing, write nothing. A quiet day is a good day.
+2. **Nothing to do?** Then stop right there. Read nothing more, change nothing, write nothing. A quiet run is a good run.
 3. **Read** your role file, the lines for your role in `docs/NOTICED.md`, and the last 10 lines of `docs/LOG.md`.
 4. **Work.** One run makes one clear change, and makes it well. Do not leave anything half done.
 5. **One bonus:** is there an open line for your role in `docs/NOTICED.md`? Do one, in its own commit, and take the line out.
@@ -93,7 +93,7 @@ You work here like an owner, not like a visitor. A typo, a dead link or an uncle
 
 ## No work for its own sake
 
-1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the lesson of today. Such a gap gets a **bridge** topic. At most two in seven days, each with its reason in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and never add it again.
+1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the next lesson. Such a gap gets a **bridge** topic. At most two in seven days, each with its reason in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and never add it again.
 2. Change something only when you can say in one sentence what gets better for the reader.
 3. Nothing is written twice. Look for the place where a thing lives, and change it there. `README.md` has the list.
 4. Few files, few packages, clear names. A junior must be able to read this repo. A new package needs a reason in `docs/DECISIONS.md`.

@@ -1,4 +1,4 @@
-// What is there to do today? Every automation asks this first:  npm run todo -- lesson
+// What is there to do now? Every automation asks this first:  npm run todo -- lesson
 //
 //   lesson        the teacher: new wishes, and the next lesson
 //   visual        the designer: drawings and the map

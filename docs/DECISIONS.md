@@ -14,8 +14,14 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 ### A script says if there is work
 
 - **What:** Every run begins with `npm run todo`. When it finds nothing, the run stops.
-- **Why:** An agent that looks for work always finds some. A script uses the same rules every day, and it costs almost nothing.
+- **Why:** An agent that looks for work always finds some. A script uses the same rules every time, and it costs almost nothing.
 - **What else:** Each agent reads the whole repo and decides. That costs many tokens, and slowly fills the site with things that nobody needs.
+
+### The times of the automations are not in the repo
+
+- **What:** The files say what each role does, and never when it runs. The owner chooses the times in the Claude account. Since 24 December 2026.
+- **Why:** The best time depends on the tokens that are left, so it changes. Every run looks at the work and not at the clock.
+- **What else:** Write the times into `automations/README.md` too. Then the file is wrong after every change.
 
 ### The shared report is a file
 

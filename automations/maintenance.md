@@ -13,7 +13,7 @@ sh automations/start.sh maintenance
 ```
 
 Does it say "Nothing to do"? Then stop right there.
-Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as far as the quality stays high. Each point gets its own commit. What you do not reach today stays for the next run.
+Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as far as the quality stays high. Each point gets its own commit. What you do not reach stays for the next run.
 
 ## What to do with each kind of work
 

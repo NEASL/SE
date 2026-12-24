@@ -2,7 +2,7 @@
 //
 // GitHub looks at every page, and so do we after a change of the code or the design.
 // Is only the content different? Then we look at the tabs, the model lesson, and each lesson and note that changed.
-// So a daily push stays fast, also with hundreds of lessons.
+// So a push with a new lesson stays fast, also with hundreds of lessons.
 
 import { execFileSync } from 'node:child_process';
 import { globSync } from 'node:fs';
