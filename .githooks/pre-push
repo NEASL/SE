@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs before every push: only to "main", and only when every check is green.
+node scripts/check-push.ts || exit 1
+exec node scripts/check.ts --strict

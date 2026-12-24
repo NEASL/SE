@@ -1,0 +1,30 @@
+{
+  "name": "se",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A calm website to learn software, step by step.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "node scripts/build.ts",
+    "check": "node scripts/check.ts",
+    "links": "node scripts/check-links.ts",
+    "look": "node scripts/look.ts",
+    "new": "node scripts/new-lesson.ts",
+    "todo": "node scripts/todo.ts",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "html-validate": "11.30.0",
+    "marked": "18.4.4",
+    "typescript": "7.1.2",
+    "yaml": "2.9.1"
+  }
+}

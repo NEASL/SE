@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs before every commit: all checks that are fast. The browser tests run before a push.
+exec node scripts/check.ts --fast

@@ -1,0 +1,22 @@
+# Private. These stay on the owner's computer and never go to GitHub.
+PROMPT_learning_site.md
+*PROMPT_learning_site*.md
+private/
+private-words.txt
+design-source/
+
+# Made by the tools. Anyone can make these again.
+node_modules/
+dist/
+test-results/
+playwright-report/
+.cache/
+*.log
+
+# Files that computers add by themselves
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
