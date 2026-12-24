@@ -23,11 +23,13 @@ const browser = await chromium.launch(launchOptions);
 
 async function takePicture(width: number, height: number, theme: string): Promise<{ name: string; image: Buffer }> {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(4000);
   await page.addInitScript((name) => localStorage.setItem('rts-theme', name), theme);
-  await page.goto(site + address);
+  const answer = await page.goto(site + address);
+  if (!answer?.ok()) throw new Error(`There is no page "${address}". Did you build the site?`);
   await page.evaluate(() => document.fonts.ready);
   if (part) await page.addStyleTag({ content: '.header { visibility: hidden }' }); // or it would cover a part of the picture
-  for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click({ timeout: 4000 });
+  for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click();
   await page.waitForTimeout(150);
   const name = `${width}-${theme}.png`;
   const path = `${OUT}/${name}`;
@@ -36,7 +38,10 @@ async function takePicture(width: number, height: number, theme: string): Promis
   return { name, image };
 }
 
-const pictures = await Promise.all(['dark', 'light'].flatMap((theme) => SIZES.map(([width, height]) => takePicture(width, height, theme))));
+const pictures = await Promise.all(['dark', 'light'].flatMap((theme) => SIZES.map(([width, height]) => takePicture(width, height, theme)))).catch((error: Error) => {
+  console.error(`No picture. ${error.message.startsWith('There') ? error.message : 'This page does not have the part or the button that you named.'}`);
+  process.exit(1);
+});
 
 // All six in one picture, so one look is enough.
 const sheet = await browser.newPage({ viewport: { width: 2700, height: 1000 } });
