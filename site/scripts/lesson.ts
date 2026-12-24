@@ -12,7 +12,7 @@ export function setUpTerms(): void {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      card.showPopover();
+      card.showPopover({ source: link }); // so the Tab key goes from the word into its card
       const word = [...link.getClientRects()].at(-1)!;
       const page = document.documentElement.getBoundingClientRect();
       const { offsetWidth: width, offsetHeight: height } = card;
