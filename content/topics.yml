@@ -53,7 +53,7 @@
 
 - id: npm
   title: npm
-  short: Installs code that others wrote for Node.js, and runs your scripts
+  short: Installs code that others wrote, and runs the scripts of your project
   also: [package manager, Node.js]
   area: tools
   level: 1
@@ -355,7 +355,7 @@
   related:
     - to: docker-on-mac
       word: instead of
-      why: It does the same job as Docker Desktop, with only open source parts
+      why: It runs your containers like Docker Desktop does, with only open source parts
   place: [750, 380]
 
 - id: alpine
@@ -441,7 +441,7 @@
   related:
     - to: managed-stack
       word: describes
-      why: The files describe the layers that you still run yourself
+      why: The files can describe every layer, also the ones that a provider runs for you
   place: [810, 1150]
 
 - id: bicep
@@ -500,7 +500,7 @@
   needs: [kubernetes]
   related:
     - to: infrastructure-as-code
-      word: is a kind of
+      word: same idea as
       why: A Helm chart also describes in files what must run
   place: [770, 1050]
 
@@ -584,7 +584,7 @@
 
 - id: cloud-foundry
   title: Cloud Foundry
-  short: A platform that takes your code and runs it, without a Dockerfile
+  short: A platform that takes your app and runs it, without a Dockerfile
   also: [cf push, buildpack, platform as a service]
   area: infrastructure
   level: 3
@@ -598,7 +598,7 @@
       why: Both run your app. Cloud Foundry decides more for you, Kubernetes leaves more to you
     - to: spring-boot
       word: runs
-      why: It can run a Spring Boot app from the code alone
+      why: You give it the finished app as one file, and it adds Java and runs it
   place: [1110, 1020]
 
 - id: openshift
