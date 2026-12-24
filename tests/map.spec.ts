@@ -8,9 +8,10 @@ type Topic = { id: string; title: string; track: string; needs: string[]; area: 
 
 const topicsOn = (page: Page): Promise<Topic[]> => page.evaluate(() => JSON.parse(document.querySelector('#map-data')!.textContent!));
 
-/** Where the map is now: how far it moved, and the zoom. */
+/** Where the map is now: how far it moved, and the zoom. The map draws with the next frame of the screen, so this waits for it. */
 const viewOf = (page: Page) =>
-  page.evaluate(() => {
+  page.evaluate(async () => {
+    for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
     const [, x, y, zoom] = /translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)/.exec(document.querySelector('[data-map-shapes]')!.getAttribute('transform')!)!.map(Number);
     return { x: x!, y: y!, zoom: zoom! };
   });
