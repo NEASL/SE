@@ -1,0 +1,68 @@
+// A lesson: the "See it" part, the meaning of a word, and the buttons at the end.
+
+import type { Progress } from '../pages/parts.ts';
+import { play } from '../viz/player.ts';
+import { getMarks, onMarks, setMark } from './progress.ts';
+
+/** Shows the meaning of a word next to that word. Without this, the word is a link to Terms. */
+export function setUpTerms(): void {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.term')) {
+    const card = document.getElementById(`term-${link.dataset.term}`);
+    if (!card?.showPopover) continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      card.showPopover();
+      const word = [...link.getClientRects()].at(-1)!;
+      const page = document.documentElement.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = card;
+      const side = parseFloat(getComputedStyle(document.querySelector('main')!).paddingLeft);
+      const gap = parseFloat(getComputedStyle(card).paddingTop) / 2;
+      const roomBelow = innerHeight - word.bottom - parseFloat(getComputedStyle(document.body).paddingBottom);
+      const top = roomBelow > height + 2 * gap ? word.bottom + gap : word.top - height - gap;
+      card.style.top = `${top - page.top}px`;
+      card.style.left = `${Math.min(Math.max(word.left, side), innerWidth - width - side)}px`;
+    });
+  }
+}
+
+/** Loads the drawing of this lesson and makes it work. */
+export async function setUpSeeIt(box: HTMLElement): Promise<void> {
+  const { default: drawing } = await import(box.dataset.seeIt!);
+  play(box, drawing);
+}
+
+export function setUpLesson(lesson: HTMLElement): void {
+  const id = lesson.dataset.lesson!;
+  const buttons = [...lesson.querySelectorAll<HTMLElement>('[data-set]')];
+  const words: Record<Progress, [off: string, on: string]> = {
+    known: ['I know this now', 'You know this'],
+    read: ['Mark as read', 'Read'],
+  };
+
+  onMarks(() => {
+    const state = getMarks()[id];
+    for (const button of buttons) {
+      const name = button.dataset.set as Progress;
+      const isOn = state === name || (name === 'read' && state === 'known'); // what you know, you also read
+      button.setAttribute('aria-pressed', String(isOn));
+      button.querySelector('[data-set-word]')!.textContent = words[name][isOn ? 1 : 0];
+    }
+  });
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const state = getMarks()[id];
+      if (button.dataset.set === 'known') setMark(id, state === 'known' ? 'read' : 'known');
+      else setMark(id, state ? undefined : 'read');
+    });
+  }
+
+  // Whoever reaches the end has read the lesson. This happens once per visit, so "undo" stays undone.
+  const watcher = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    if (!getMarks()[id]) setMark(id, 'read');
+  });
+  watcher.observe(lesson.querySelector('[data-lesson-end]')!);
+}

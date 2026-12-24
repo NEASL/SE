@@ -1,0 +1,164 @@
+/* The map. It is the only part that leaves the column: it fills the screen
+   between the header and the tab bar, so zooming never fights with scrolling. */
+
+@media (scripting: enabled) {
+  .js .page-map:not(.shows-list) { height: 100vh; height: 100dvh; overflow: hidden; }
+}
+.js .page-map:not(.shows-list) .map-list, .js .page-map:not(.shows-list) .footer { display: none; }
+.js .page-map:not(.shows-list) main { flex: 1; min-height: 0; max-width: none; padding: 0; animation: none; }
+.page-map.shows-list .map { display: none; }
+
+.map { position: relative; height: 100%; overflow: clip; }
+
+.map-top {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--side-right) 0 var(--side-left);
+  pointer-events: none;
+}
+.map-top > * { pointer-events: auto; }
+.map-top .filters { margin: 0; }
+.map-to-list { border-radius: var(--corner-round); font: var(--type-small); color: var(--muted); }
+
+@media (--phone) {
+  /* Two lines instead of three: "As a list" goes next to the switch. */
+  .map-top .filters { display: contents; }
+  .map-top .toggle { order: 1; }
+}
+
+.map-stage { position: absolute; inset: 0; overflow: clip; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.map-stage.is-moving { cursor: grabbing; }
+.map-drawing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-layer { position: absolute; top: 0; left: 0; }
+
+.map-shape, .map-area, .map-topic { --shape: color-mix(in srgb, var(--area) var(--mix-area-shape), var(--bg)); }
+.map-shape { fill: var(--shape); stroke: var(--shape); stroke-linejoin: round; }
+.map-line { fill: none; stroke: var(--control); stroke-width: var(--line-mark); stroke-linecap: round; stroke-linejoin: round; }
+.map-line-thin { stroke-width: var(--line-thin); }
+.map-line-lit { stroke: var(--accent); stroke-width: var(--line-accent); }
+.map-stage.is-quiet .map-line:not(.map-line-lit) { opacity: 0.25; }
+
+/* Everything below is put in its place by site/scripts/map.ts. */
+.map-area, .map-topic, .map-word { position: absolute; top: 0; left: 0; }
+
+/* Every name has a thin border in the colour of its shape. It cuts the lines that run behind the name. */
+.map-area, .map-label {
+  --out: var(--line-accent);
+  --slope: calc(var(--out) * 0.7);
+  text-shadow:
+    var(--out) 0 var(--shape), calc(var(--out) * -1) 0 var(--shape), 0 var(--out) var(--shape), 0 calc(var(--out) * -1) var(--shape),
+    var(--slope) var(--slope) var(--shape), calc(var(--slope) * -1) var(--slope) var(--shape),
+    var(--slope) calc(var(--slope) * -1) var(--shape), calc(var(--slope) * -1) calc(var(--slope) * -1) var(--shape);
+}
+.map-area { width: max-content; color: var(--area); font: var(--type-label); font-weight: var(--strong); line-height: 1.3; pointer-events: none; }
+.map-stage.is-far .map-area { font: var(--type-body); font-weight: var(--strong); line-height: 1.2; text-shadow: none; cursor: pointer; pointer-events: auto; }
+/* The word is small, but the area around it also listens to a finger. */
+.map-stage.is-far .map-area::before { content: ''; position: absolute; inset: calc(-1 * var(--space-12)); }
+
+.map-topic { width: var(--size-tap); height: var(--size-tap); margin: calc(var(--size-tap) / -2) 0 0 calc(var(--size-tap) / -2); cursor: pointer; }
+.map-topic .mark { position: absolute; inset: 0; margin: auto; }
+.map-stage.is-far .map-topic, .map-stage.is-far .map-line, .map-stage.is-far .map-word { display: none; }
+
+.map-label { position: absolute; top: 50%; left: 50%; width: max-content; max-width: calc(var(--space-32) * 5); text-align: left; text-wrap: balance; font: var(--type-label); line-height: 1.3; }
+.map-label[data-side='left'] { text-align: right; }
+.map-label[data-side='below'], .map-label[data-side='above'] { text-align: center; }
+.map-name { display: block; }
+.map-short { display: none; color: var(--muted); }
+.map-stage.is-close .map-label { max-width: calc(var(--space-64) * 3); }
+.map-stage.is-close .map-name { font: var(--type-small); font-weight: var(--strong); line-height: 1.3; }
+.map-stage.is-close .map-short { display: block; }
+/* A name without room stays there for a screen reader. */
+.map-label.has-no-room { opacity: 0; pointer-events: none; }
+
+.map-word { width: max-content; padding: 0 var(--space-4); border-radius: var(--space-4); color: var(--muted); background: var(--bg); font: var(--type-label); line-height: 1.3; pointer-events: none; }
+.map-word.is-lit { color: var(--accent); }
+.map-word.has-no-room { visibility: hidden; }
+
+/* One topic is chosen: its own lines light up, the rest goes quiet. */
+.map-stage.is-quiet .map-topic:not(.is-lit) .map-name { color: var(--muted); }
+.map-stage.is-quiet .map-topic:not(.is-lit) .map-short, .map-stage.is-quiet .map-word:not(.is-lit) { visibility: hidden; }
+.map-topic[aria-pressed='true'] .mark, .map-topic:focus-visible .mark { border-radius: var(--corner-round); outline: var(--line-accent) solid var(--accent); outline-offset: var(--line-focus-gap); }
+.map-topic[aria-pressed='true'] .map-name { color: var(--accent); font-weight: var(--strong); }
+.map-topic:focus-visible { outline: none; }
+.map-topic:focus-visible .map-label { opacity: 1; }
+
+@media (hover: hover) {
+  .map-topic:hover { z-index: 1; }
+  .map-topic:hover .map-name { color: var(--accent); }
+  .map-topic:hover .map-label { opacity: 1; }
+}
+
+/* --- Legend, buttons and card --- */
+
+.map-bottom {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 1fr auto;
+  align-items: end;
+  gap: var(--space-12);
+  max-height: calc(100% - var(--size-tap) - var(--space-16)); /* never over the switch at the top */
+  padding: 0 var(--side-right) var(--space-12) var(--side-left);
+  pointer-events: none;
+}
+.map-bottom > * { max-height: 100%; pointer-events: auto; }
+.map-legend, .map-card { overflow-y: auto; overscroll-behavior: contain; }
+
+.map-legend { justify-self: start; color: var(--muted); font: var(--type-label); }
+.map-legend > summary { justify-content: center; padding: 0 var(--space-16); border-radius: var(--corner-round); background: var(--surface-2); font: var(--type-small); }
+.map-legend[open] { padding: var(--space-4) var(--space-16) var(--space-12); border-radius: var(--corner-box); background: var(--surface-2); }
+.map-legend[open] > summary { justify-content: flex-start; padding: 0; }
+.map-legend ul { display: grid; gap: var(--space-4); padding: 0; list-style: none; }
+.map-legend li { display: flex; align-items: center; gap: var(--space-12); }
+.map-legend li .mark { margin: 0 calc((var(--size-icon) - var(--size-mark)) / 2); color: var(--text); }
+.map-legend p { margin-top: var(--space-8); }
+.map-legend-line { width: var(--size-icon); fill: none; stroke: var(--text); stroke-width: var(--line-mark); stroke-linecap: round; stroke-linejoin: round; }
+.map-legend-thin { stroke-width: var(--line-thin); }
+
+.map-buttons { display: flex; gap: var(--space-8); }
+
+.map-card { position: relative; grid-column: 1 / -1; max-height: 52vh; padding: var(--space-16); border: var(--line-thin) solid var(--rule); border-radius: var(--corner-box); background: var(--surface); }
+.map-card h2 { padding-right: var(--space-32); font: var(--type-heading); letter-spacing: var(--spacing-heading); }
+.map-card .eyebrow { margin-bottom: var(--space-8); }
+.map-card > * + p { margin-top: var(--space-8); }
+.map-card-short, .map-card-first, .map-card .state { color: var(--muted); font: var(--type-small); }
+.map-card-open { padding-top: var(--space-8); }
+.map-card-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: var(--size-tap); height: var(--size-tap); color: var(--muted); }
+/* The space above and below makes a small word big enough for a finger. */
+.map-card .link { display: inline-block; margin: calc(-1 * var(--space-12)) 0; padding: var(--space-12) 0; color: var(--accent); text-align: left; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor var(--mix-link-line), transparent); text-underline-offset: 0.2em; }
+
+@media (--phone) {
+  /* The card and the open legend need the room. Two fingers still zoom. */
+  .map-bottom:has(.map-card:not([hidden])) > :not(.map-card), .map-legend[open] + .map-buttons { display: none; }
+}
+
+@media (--wide) {
+  /* The card stands at the right side. The buttons move to its left. */
+  .map-buttons { flex-direction: column; }
+  .map-bottom { grid-template-columns: 1fr auto auto; padding-bottom: var(--space-24); }
+  .map-card { grid-column: auto; width: var(--size-card); max-height: 100%; padding: var(--space-24); }
+}
+
+/* --- The map as a list --- */
+
+.map-list > p:first-child { margin-bottom: var(--space-32); }
+.map-list section { margin-top: var(--space-48); }
+.map-list-area { display: flex; align-items: center; gap: var(--space-12); }
+.map-list-area .icon { color: var(--area); }
+.map-items { padding: 0; list-style: none; }
+.map-item { padding: var(--space-16) 0; scroll-margin-top: calc(var(--size-header-wide) + var(--space-8)); }
+.map-item + .map-item { border-top: var(--line-thin) solid var(--rule); }
+.map-item h3 { font: var(--type-body); }
+.map-item > p, .map-item dl { max-width: var(--size-text); color: var(--muted); font: var(--type-small); }
+.map-item > p.row-meta { font: var(--type-label); }
+.map-item dl { margin-top: var(--space-8); }
+.map-item dl > div { display: flex; gap: var(--space-8); }
+.map-item dd a { display: inline-block; padding: var(--space-4) 0; }
+.map-item dt { flex: none; padding: var(--space-4) 0; width: calc(var(--space-64) + var(--space-32)); }

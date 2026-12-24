@@ -1,0 +1,14 @@
+/* On paper: light colours, only the text, and every closed block open. */
+
+@media print {
+  .header, .footer, .back, .skip, .copy, .copy-big, .see-it-controls, .lesson-end, .filters, [data-search], .term-card, .map, .chevron, .closed:has(.contents) { display: none !important; }
+  .js .page-map .map-list { display: block !important; }
+  body { padding: 0; background: none; }
+  main { max-width: none; padding: 0; animation: none; }
+  .lesson { max-width: none; }
+  .lesson > section { margin-top: var(--space-32); }
+  .code, .see-it, .drawing, .mistake, .remember, .simplified, .answers > li { break-inside: avoid; }
+  .code pre { white-space: pre-wrap; }
+  h1, h2, h3, summary { break-after: avoid; }
+  details::details-content { display: block; height: auto; content-visibility: visible; }
+}

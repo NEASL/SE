@@ -1,0 +1,142 @@
+/* A lesson and a note. The text is at most 32em wide, so lines stay easy to read. */
+
+.lesson { max-width: var(--size-text); }
+
+.back { margin: 0 0 var(--space-12); font: var(--type-small); }
+.back a { display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--size-tap); margin-left: calc(-1 * var(--space-4)); text-decoration: none; }
+.lesson > .eyebrow { margin-bottom: var(--space-8); }
+.lesson-state { margin: var(--space-12) 0 var(--space-24); color: var(--muted); font: var(--type-small); }
+
+.contents { padding: 0; list-style: none; }
+.contents a { display: flex; align-items: center; min-height: var(--size-tap); text-decoration: none; }
+
+/* --- Space between things --- */
+
+.lesson > section { margin-top: var(--space-64); scroll-margin-top: var(--space-24); }
+.lesson > .note-text { margin-top: var(--space-16); }
+.lesson section > .title { margin-bottom: var(--space-12); }
+.lesson section > * + p, .lesson section > * + ul, .lesson section > * + ol { margin-top: var(--space-16); }
+.lesson section > .title + * { margin-top: 0; }
+.lesson h3 { font: var(--type-heading); letter-spacing: var(--spacing-heading); margin: var(--space-48) 0 var(--space-12); }
+.lesson h3 + * { margin-top: 0 !important; }
+.lesson section > .closed { margin-top: var(--space-32); }
+.lesson section > .closed + .closed { margin-top: 0; }
+
+.lesson section ul:not([class]), .lesson section ol:not([class]) { padding-left: 1.4em; }
+.lesson section li + li { margin-top: var(--space-12); }
+.lesson li::marker { color: var(--muted); }
+.lesson li > p + p { margin-top: var(--space-8); }
+
+@media (--wide) {
+  .lesson > section { scroll-margin-top: calc(var(--size-header-wide) + var(--space-24)); }
+}
+
+/* --- Part 1: In short --- */
+
+.in-short { padding-left: var(--space-16); border-left: var(--line-accent) solid var(--accent); font: var(--type-intro); letter-spacing: var(--spacing-intro); }
+.lesson > .in-short { margin-top: var(--space-32); }
+.in-short h2, .in-short h2 + p { display: inline; }
+.in-short h2 { color: var(--accent); font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
+
+/* --- Words with a meaning --- */
+
+.term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--control); text-decoration-thickness: var(--line-thin); text-underline-offset: 0.25em; }
+.term-card {
+  position: absolute;
+  inset: auto;
+  width: max-content;
+  max-width: min(var(--size-card), 100vw - var(--side-left) - var(--side-right));
+  margin: 0;
+  padding: var(--space-16);
+  border: var(--line-thin) solid var(--control);
+  border-radius: var(--corner-box);
+  color: var(--text);
+  background: var(--surface);
+  font: var(--type-small);
+}
+.term-card p + p { margin-top: var(--space-8); }
+
+/* --- Code --- */
+
+.code { position: relative; margin: var(--space-24) 0; padding: var(--space-16); border-radius: var(--corner-box); background: var(--surface-2); }
+.code figcaption { min-height: 1.55em; padding-right: calc(var(--space-64) + var(--space-32)); color: var(--muted); font: var(--type-label); }
+.code pre { margin: var(--space-8) 0 0; overflow-x: auto; font: var(--type-code); tab-size: 2; }
+.code code { font: inherit; }
+.code-comment { color: var(--muted); }
+.code-key { color: var(--accent); }
+
+.copy { position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--size-tap); padding: 0 var(--space-16); color: var(--muted); font: var(--type-label); }
+
+@media (hover: hover) {
+  .copy:hover { color: var(--text); }
+}
+
+.copy-block pre, .code-prompt pre { white-space: pre-wrap; overflow-wrap: break-word; }
+.copy-big { width: 100%; margin-top: var(--space-16); background: var(--surface); }
+
+:not(pre) > code { padding: 0.1em 0.3em; border-radius: var(--space-4); background: var(--surface-2); font-family: var(--code-font); font-size: 0.88em; overflow-wrap: anywhere; }
+
+/* --- Tables --- */
+
+.table { margin: var(--space-24) 0; overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; font: var(--type-small); }
+.table th, .table td { padding: var(--space-8) var(--space-12) var(--space-8) 0; border-bottom: var(--line-thin) solid var(--rule); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-weight: inherit; }
+
+/* --- Simplified here, and what to remember --- */
+
+.simplified { margin: var(--space-24) 0; padding: var(--space-16); border-radius: var(--corner-box); background: var(--accent-soft); }
+.simplified-title { color: var(--accent); font: var(--type-small); font-weight: var(--strong); }
+.simplified p + p { margin-top: var(--space-4); }
+
+.remember { padding: var(--space-16); border: var(--line-thin) solid var(--rule); border-radius: var(--corner-box); background: var(--surface); }
+.remember ol { padding-left: 1.4em; }
+.remember li + li { margin-top: var(--space-12); }
+
+.sources { margin-top: var(--space-32); padding-top: var(--space-16); border-top: var(--line-thin) solid var(--rule); color: var(--muted); font: var(--type-small); }
+.lesson .sources h3 { margin: 0 0 var(--space-8); font: inherit; }
+.lesson section .sources ul { padding-left: 0; list-style: none; }
+.sources li + li, .sources p { margin-top: var(--space-8); }
+
+@media (--wide) {
+  .simplified, .remember { padding: var(--space-16) var(--space-24); }
+}
+
+/* --- Common mistakes --- */
+
+.mistake dl { display: grid; gap: var(--space-12); }
+.mistake dt { color: var(--muted); font: var(--type-small); }
+.mistake dd > * + * { margin-top: var(--space-12); }
+.mistake + .mistake { margin-top: var(--space-32); padding-top: var(--space-32); border-top: var(--line-thin) solid var(--rule); }
+.mistake + .mistake h3, .lesson .title + .mistake h3 { margin-top: 0; }
+
+@media (--wide) {
+  .mistake dl > div { display: grid; grid-template-columns: calc(var(--space-64) + var(--space-8)) 1fr; align-items: baseline; }
+}
+
+/* --- The six questions --- */
+
+.answers { padding: 0; list-style: none; counter-reset: answer; }
+.answers > li { position: relative; padding: var(--space-16) 0 var(--space-16) var(--space-32); border-top: var(--line-thin) solid var(--rule); counter-increment: answer; }
+.lesson section .answers > li { margin-top: 0; }
+.answers > li::before { content: counter(answer); position: absolute; left: 0; color: var(--muted); font: var(--type-small); }
+.answers-question { color: var(--muted); font: var(--type-small); }
+.answers > li > * + * { margin-top: var(--space-4); }
+
+/* --- How it connects --- */
+
+.connections { padding: 0; list-style: none; }
+.connection { display: flex; gap: var(--space-12); }
+.connection .mark { margin-top: 0.5em; }
+
+/* --- Two questions, and the end --- */
+
+.question .closed { margin-top: 0; }
+
+.lesson-end { padding-top: var(--space-32); border-top: var(--line-thin) solid var(--rule); }
+.lesson-end .button[aria-pressed='false'] .icon-small { display: none; }
+.lesson-end .button-main[aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); }
+.next-lesson { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-12); margin-top: var(--space-48); font: var(--type-heading); letter-spacing: var(--spacing-heading); }
+.next-lesson a { min-width: var(--size-tap); margin: calc(-1 * var(--space-12)) 0; padding: var(--space-12) 0; } /* big enough for a finger, also for a short name */
+.next-lesson span { color: var(--muted); font: var(--type-small); letter-spacing: 0; }
+.next-lesson span:first-child { flex-basis: 100%; }

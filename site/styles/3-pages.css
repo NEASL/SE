@@ -1,0 +1,70 @@
+/* Start, Path, Lessons and Terms. */
+
+/* --- Start --- */
+
+[data-progress-view] > section + section { margin-top: var(--space-64); }
+[data-progress-view] h2 { margin-bottom: var(--space-12); }
+[data-progress-view] .button-main { margin-top: var(--space-12); }
+
+.big-number { display: flex; align-items: baseline; gap: var(--space-12); }
+.display { font: var(--type-display); letter-spacing: var(--spacing-display); margin-left: -0.04em; }
+.unit { color: var(--muted); font: var(--type-intro); letter-spacing: var(--spacing-intro); }
+
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); margin-top: var(--space-24); color: var(--muted); font: var(--type-small); }
+.bar { width: var(--size-bar-width); height: var(--size-bar-height); border: 0; border-radius: var(--corner-round); background: var(--surface-2); overflow: hidden; -webkit-appearance: none; appearance: none; }
+.bar::-webkit-progress-bar { background: none; }
+.bar::-webkit-progress-value { border-radius: var(--corner-round); background: var(--accent); }
+.bar::-moz-progress-bar { border-radius: var(--corner-round); background: var(--accent); }
+
+.stats { margin-top: var(--space-24); }
+.stats div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-top: var(--line-thin) solid var(--rule); }
+.stats div:last-child { border-bottom: var(--line-thin) solid var(--rule); }
+.stats dt { color: var(--muted); font: var(--type-small); }
+
+@media (--wide) {
+  .stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: var(--line-thin) solid var(--rule); border-bottom: var(--line-thin) solid var(--rule); }
+  .stats div, .stats div:last-child { display: block; border: 0; }
+  .stats dd { font: var(--type-intro); letter-spacing: var(--spacing-intro); }
+}
+
+[data-progress-view] ~ * { margin-top: var(--space-64); }
+[data-backup-form] { display: grid; gap: var(--space-12); }
+
+/* --- Path --- */
+
+.level + .level { margin-top: var(--space-64); }
+.level-note { margin-bottom: var(--space-12); color: var(--muted); font: var(--type-small); }
+
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; top: var(--space-24); bottom: var(--space-24); left: calc((var(--size-mark) - var(--line-thin)) / 2); width: var(--line-thin); background: var(--rule); }
+.timeline .row { position: relative; padding-left: var(--space-32); }
+.timeline .row + .row { border-top: 0; }
+/* The mark sits on the line, next to the title. A ring in the colour of the page cuts the line around it. */
+.timeline .mark { position: absolute; top: calc(var(--space-12) + 0.62em); left: 0; font: var(--type-body); border-radius: var(--corner-round); background: var(--bg); outline: var(--space-4) solid var(--bg); }
+.timeline .row-next .mark { background: var(--accent-soft); outline-color: var(--accent-soft); }
+
+/* --- Lessons --- */
+
+.group { border-top: var(--line-thin) solid var(--rule); }
+.group > summary { padding: var(--space-16) 0; }
+.group-icon { color: var(--area); }
+.group-text { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-16); min-width: 0; }
+.group-meta { color: var(--muted); font: var(--type-small); }
+.group .rows { padding-bottom: var(--space-24); }
+
+.numbered { counter-reset: row; }
+.numbered .row { display: flex; counter-increment: row; }
+.numbered .row::before { content: counter(row); flex: none; width: calc(var(--size-icon) + var(--space-16)); padding-top: calc(var(--space-12) + 0.2em); color: var(--muted); font: var(--type-small); }
+.numbered .row-link { flex: 1; min-width: 0; }
+
+.notes { margin-top: var(--space-64); }
+.notes .heading { margin-bottom: var(--space-12); }
+
+/* --- Terms --- */
+
+.letter { padding: var(--space-24) 0 var(--space-12); border-top: var(--line-thin) solid var(--rule); }
+.letter .heading { color: var(--muted); }
+.term-row { padding: var(--space-12) 0; scroll-margin-top: calc(var(--size-header-wide) + var(--space-16)); }
+.term-row dd { max-width: var(--size-text); color: var(--muted); font: var(--type-small); }
+.term-row:target dt { color: var(--accent); }
+.term-also { display: block; margin-top: var(--space-4); font: var(--type-label); }

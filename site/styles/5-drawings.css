@@ -1,0 +1,54 @@
+/* Drawings, and the "See it" part where the reader plays.
+   All drawings use these few parts. See site/viz/kit.ts. */
+
+.see-it { margin-top: var(--space-24); padding: var(--space-16); border: var(--line-thin) solid var(--rule); border-radius: var(--corner-box); background: var(--surface); }
+.see-it-kind { color: var(--muted); font: var(--type-label); }
+.lesson .see-it h3 { margin: 0 0 var(--space-24); }
+.see-it-words { min-height: 6.2em; margin-top: var(--space-24); }
+.see-it-controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-16); }
+.see-it-controls .button { padding: var(--space-8) var(--space-12); font: var(--type-small); }
+.see-it-controls [aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); }
+.see-it-again { grid-column: 1 / -1; color: var(--muted); background: none !important; }
+
+.drawing { margin: var(--space-32) 0; }
+.drawing figcaption { margin-top: var(--space-16); color: var(--muted); font: var(--type-small); }
+
+@media (--wide) {
+  .see-it { padding: var(--space-24); }
+  .see-it-words { min-height: 4.65em; }
+}
+
+/* --- The kit --- */
+
+.d-stage { font: var(--type-label); }
+.d-column { display: flex; flex-direction: column; }
+.d-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-8); }
+.d-group { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.d-group > * { flex: 1 1 auto; }
+.d-stack { display: grid; gap: var(--space-4); }
+.d-part { min-width: 0; }
+.d-part-title { display: block; margin-bottom: var(--space-8); color: var(--muted); }
+
+.d-box { min-width: 0; padding: var(--space-8) var(--space-12); border: var(--line-mark) solid var(--control); border-radius: var(--corner-small); background: var(--surface); line-height: 1.4; }
+.d-label { display: block; font-weight: var(--strong); }
+.d-note { display: block; color: var(--muted); }
+.d-inside { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
+
+.d-box.d-topic { border-color: var(--area); background: color-mix(in srgb, var(--area) var(--mix-area-shape), var(--surface)); }
+.d-box.d-now { border-color: var(--accent); background: var(--accent-soft); }
+.d-box.d-dashed { border-style: dashed; color: var(--muted); background: none; }
+.d-box.d-dashed .d-label { font-weight: inherit; }
+
+.d-arrow { display: flex; align-items: center; justify-content: center; gap: var(--space-12); min-height: var(--size-tap); padding: var(--space-4) 0; color: var(--muted); }
+.d-arrow-line { flex: none; width: var(--space-32); fill: none; stroke: var(--control); stroke-width: var(--line-mark); stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }
+.d-arrow-label { font-family: var(--code-font); }
+.d-arrow.d-now .d-arrow-label { color: var(--accent); }
+.d-arrow.d-now .d-arrow-line { stroke: var(--accent); }
+.d-arrow.d-dashed .d-arrow-line path:first-child { stroke-dasharray: 4 4; }
+
+@media (--wide) {
+  .d-flow { flex-direction: row; align-items: center; }
+  .d-flow > :not(.d-arrow) { flex: 1 1 0; }
+  .d-flow > .d-arrow { flex-direction: column; gap: 0; padding: 0 var(--space-8); }
+  .d-flow > .d-arrow .d-arrow-line { min-width: var(--space-32); transform: none; }
+}
