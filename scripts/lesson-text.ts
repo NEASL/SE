@@ -145,7 +145,9 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         },
         renderer(token) {
           const draw = drawings[token.name] ?? fail(`viz.ts has no drawing with the name "${token.name}".`);
-          return draw().html;
+          const drawing = draw().html;
+          if (!drawing.startsWith('<figure')) fail(`in viz.ts, the drawing "${token.name}" must begin with figure(...). It needs one or two sentences that say the same in words.`);
+          return drawing;
         },
       },
     ],

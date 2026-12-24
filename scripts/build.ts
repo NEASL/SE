@@ -27,7 +27,7 @@ import type { Site, Theme, Topic } from '../site/types.ts';
 import type { SeeIt } from '../site/viz/kit.ts';
 import { Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
-import { formProblems } from './lesson-form.ts';
+import { lessonProblems, vizProblems } from './lesson-form.ts';
 import { countWords, createRenderer, type LessonText } from './lesson-text.ts';
 import { picture } from './pictures.ts';
 import { allStyles, readTokens } from './styles.ts';
@@ -72,14 +72,15 @@ async function check<T>(file: string, work: (fail: (text: string) => never) => T
 
 const readLesson = async (topic: Topic): Promise<Lesson | undefined> => {
   const folder = `content/lessons/${topic.area}/${topic.id}`;
-  const file = `${folder}/lesson.md`;
+  const [file, vizFile] = [`${folder}/lesson.md`, `${folder}/viz.ts`];
   const markdown = readFileSync(file, 'utf8');
-  const wrong = formProblems(markdown);
+  const wrong = lessonProblems(markdown);
+  const wrongInViz = vizProblems(readFileSync(vizFile, 'utf8'));
   for (const problem of wrong) problems.add(file, undefined, problem);
-  if (wrong.length > 0) return undefined;
+  for (const problem of wrongInViz) problems.add(vizFile, undefined, problem);
+  if (wrong.length + wrongInViz.length > 0) return undefined;
 
   return check(file, async (fail) => {
-    const vizFile = `${folder}/viz.ts`;
     const { default: seeIt, drawings = {} } = await import(pathToFileURL(resolve(vizFile)).href);
     if (!seeIt) fail('viz.ts has no "export default seeIt(...)", so the part "See it" is empty.');
     const text = createRenderer({ site, topic, drawings, fail }).lesson(markdown);

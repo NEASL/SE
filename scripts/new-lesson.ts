@@ -1,4 +1,4 @@
-// Starts a new lesson. All parts and titles are there, and each one says in a hint what belongs in it: see scripts/lesson-form.ts.
+// Starts a new lesson. All parts and titles are there, and a hint says what belongs in each one: see scripts/lesson-form.ts.
 //
 //   npm run new -- containers alpine          the lesson for a topic that is in content/topics.yml
 //   npm run new -- containers podman 2        a new topic on level 2, together with its lesson
@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Topic } from '../site/types.ts';
 import { Problems, readAreas, readTopics } from './content.ts';
-import { EMPTY_LESSON } from './lesson-form.ts';
+import { EMPTY_LESSON, EMPTY_VIZ } from './lesson-form.ts';
 
 const TOPICS = 'content/topics.yml';
 const REPORT = 'docs/NOTICED.md';
@@ -79,35 +79,11 @@ if (only === 'topic') process.exit(0);
 
 // --- The lesson --------------------------------------------------------------
 
-const VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
-//
-// The idea of "See it": <one sentence>
-
-import { arrow, box, flow, seeIt } from '../../../../site/viz/kit.ts';
-
-type State = { isOn: boolean };
-
-export default seeIt<State>({
-  kind: 'Switch',
-  title: 'With and without',
-  start: { isOn: false },
-  draw: ({ isOn }) => flow(box({ label: 'Before' }), arrow(), box({ label: isOn ? 'With' : 'Without', look: isOn ? 'topic' : 'dashed' })),
-  words: ({ isOn }) => (isOn ? 'This is the picture with it.' : 'This is the picture without it.'),
-  controls: [
-    { label: 'Without', tap: () => ({ isOn: false }), on: ({ isOn }) => !isOn },
-    { label: 'With', tap: () => ({ isOn: true }), on: ({ isOn }) => isOn },
-  ],
-});
-
-/** Still drawings for the text. "::drawing name" in lesson.md shows them. */
-export const drawings = {};
-`;
-
 const folder = `content/lessons/${area}/${id}`;
 if (existsSync(folder)) stop(`${folder} exists already. I do not write over it.`);
 mkdirSync(folder, { recursive: true });
 writeFileSync(`${folder}/lesson.md`, EMPTY_LESSON);
-writeFileSync(`${folder}/viz.ts`, VIZ);
+writeFileSync(`${folder}/viz.ts`, EMPTY_VIZ);
 
 // The designer looks at every new lesson with fresh eyes. This line tells them.
 writeFileSync(REPORT, `${readFileSync(REPORT, 'utf8').trimEnd()}\n- [visual] ${id}: this lesson is new. Look at its drawings, and at its place on the map, with fresh eyes.\n`);

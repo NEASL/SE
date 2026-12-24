@@ -1,7 +1,7 @@
 // The form of a lesson. It is the same every time, so the reader always knows the way.
 //
-//   npm run new      writes an empty lesson from this list, with a hint at each place
-//   npm run build    compares every lesson with this list, and names everything that is different
+//   npm run new      writes an empty lesson from this file, with a hint at each place
+//   npm run build    compares every lesson with this file, and names everything that is different
 //
 // The titles of the parts are in site/names.ts. What makes a lesson good is in docs/LESSONS.md.
 
@@ -77,7 +77,7 @@ const isBetween = (least: number, most: number, count: number): boolean => count
 type Rule = [must: string, isTrue: (part: Text & { text: string; under: (title: string) => string }) => boolean];
 
 type Part = {
-  /** What stands in an empty lesson. Every hint must be gone when the lesson is ready. */
+  /** What stands in an empty lesson. */
   empty: string;
   rules: Rule[];
 };
@@ -257,10 +257,44 @@ ${NUANCE} <!-- What most people forget. -->
 /** An empty lesson, with a hint at each place. */
 export const EMPTY_LESSON = `${PARTS.map(({ id, title }) => `## ${title}\n\n${FORM[id].empty}`).join('\n\n')}\n`;
 
-const HINTS = EMPTY_LESSON.match(/<!--.*?-->/g)!;
+/** The drawings of an empty lesson. */
+export const EMPTY_VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
+//
+// The idea of "See it": <one sentence>
 
-/** Compares a lesson with the form. Returns everything that is different, in words. */
-export function formProblems(text: string): string[] {
+import { arrow, box, figure, flow, seeIt } from '../../../../site/viz/kit.ts';
+
+type State = { isOn: boolean };
+
+export default seeIt<State>({
+  kind: 'Switch',
+  title: '<a short title>',
+  start: { isOn: false },
+  draw: ({ isOn }) => flow(box({ label: 'Before' }), arrow(), box({ label: isOn ? 'With' : 'Without', look: isOn ? 'topic' : 'dashed' })),
+  words: ({ isOn }) => (isOn ? '<what the reader sees after a tap>' : '<what the reader sees first>'),
+  controls: [
+    { label: 'Without', tap: () => ({ isOn: false }), on: ({ isOn }) => !isOn },
+    { label: 'With', tap: () => ({ isOn: true }), on: ({ isOn }) => isOn },
+  ],
+});
+
+/** Still drawings for the text. "::drawing steps" in lesson.md shows this one. */
+export const drawings = {
+  steps: () => figure(flow(box({ label: '<first>' }), arrow(), box({ label: '<then>' })), '<one or two sentences that say the same>'),
+};
+`;
+
+/** Every hint must be gone when the lesson is ready. */
+const hintLeft = (text: string, hints: string[]): string[] => {
+  const hint = hints.find((item) => text.includes(item));
+  return hint ? [`there is still a hint in the file. Write the real text there: ${hint}`] : [];
+};
+
+/** The types check the form of the drawings. So here we only look for hints. */
+export const vizProblems = (code: string): string[] => hintLeft(code, EMPTY_VIZ.match(/<[a-z][^<>]*>/g)!);
+
+/** Compares lesson.md with the form. Returns everything that is different, in words. */
+export function lessonProblems(text: string): string[] {
   const { before, sections } = cutAt('##', text);
   if (before !== '') return [`the first line must be "## ${PARTS[0].title}", but there is a text before it. The page writes the title by itself.`];
 
@@ -269,8 +303,8 @@ export function formProblems(text: string): string[] {
   if (wrongTitle >= 0) return [`part ${wrongTitle + 1} must be "## ${PARTS[wrongTitle]!.title}", but I found "${titles[wrongTitle] ?? 'nothing'}".`];
   if (sections.length > PARTS.length) return [`there is an extra part: "${titles[PARTS.length]}".`];
 
-  const left = HINTS.find((hint) => text.includes(hint));
-  if (left) return [`there is still a hint in the text. Write the real text there: ${left}`];
+  const hint = hintLeft(text, EMPTY_LESSON.match(/<!--.*?-->/g)!);
+  if (hint.length > 0) return hint;
 
   return PARTS.flatMap(({ id, title }, index) => {
     const { body } = sections[index]!;
