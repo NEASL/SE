@@ -41,12 +41,12 @@ All this is one commit. Push it, and run `npm run todo -- lesson` once more, bec
 4. **Begin** with `npm run new -- <area> <id>`. It makes both files with a hint for every part. Keep this form: the build stops when a lesson looks different from the others.
 5. **Write** as `docs/LESSONS.md` says: the idea, the problem, the old ways, why this won, and then deeper step by step.
 6. **Run every command yourself,** in the order of the lesson, in an empty folder. Copy the real output. Can this machine not run it? Say so in the lesson, and name the source.
-7. **Build "See it"** in `viz.ts`: one idea, and something that surprises the reader a little.
+7. **Build "See it"** in `viz.ts`: one idea, and something that surprises the reader a little. Choose the kind first, see "Drawings" in `docs/DESIGN.md`. Do things happen one after the other, like a request and its answer? Then build a sequence that the reader can play, forward and back.
 8. **Connect it:** the terms, the lines in `content/topics.yml`, and part 9. Then set `status: ready`, `checked` and `added`. Read the wish once more: does the lesson answer it? Then tick it.
 
 ## 3. Is it good enough?
 
-Look at it: `npm run build`, and then `npm run look -- lessons/<id>/ "#see-it"`. Read the whole text once more, slowly, as the reader. Then answer each question. One "no" means that the lesson is not ready.
+Look at it: `npm run build`, and then `npm run look -- lessons/<id>/ "#see-it"`. A sequence shows all its steps in this picture. Read the whole text once more, slowly, as the reader. Then answer each question. One "no" means that the lesson is not ready.
 
 1. Can a beginner say what this is after part 1, in 30 seconds?
 2. Is every new word explained the first time? Are there at most five new terms?

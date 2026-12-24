@@ -28,9 +28,10 @@ Otherwise read `AGENTS.md`, then `docs/DESIGN.md`, then this file, and the lesso
 2. After each tap: do my eyes go to the one thing that changed?
 3. Is there a box, a word or a colour that I can take away?
 4. Does a tap answer a question that the reader really has? Does it train a choice?
-5. Do the words under the drawing say the same, in one or two sentences?
-6. Is it from the coffee shop, and does it use the same words as the text?
-7. Is it good at 320 px, with a finger, with the keyboard, and in both themes?
+5. Is it the right kind? Things that happen one after the other are a sequence, with one new thing in each step. See "Steps" in `docs/DESIGN.md`.
+6. Do the words under the drawing say the same, in one or two sentences?
+7. Is it from the coffee shop, and does it use the same words as the text?
+8. Is it good at 320 px, with a finger, with the keyboard, and in both themes?
 
 Is every answer yes? Then change nothing in the drawing. Do only step 5, and go on with the next line of your list.
 

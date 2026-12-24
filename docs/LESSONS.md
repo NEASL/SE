@@ -27,7 +27,7 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 |---|---|
 | 1. In short | One paragraph: the answer in 1 to 3 sentences, and one everyday comparison |
 | 2. The problem | What hurts, what people did before, why this was the solution, and the picture to keep |
-| 3. See it | One idea to play with. The reader changes something, and sees what happens |
+| 3. See it | One idea to play with. The reader changes something and sees what happens, or plays a sequence step by step, forward and back |
 | 4. How it works | What really happens, step by step, with at least one clear drawing |
 | 5. Example | The coffee shop gets one new piece. Real code that works, then "Try it in 15 minutes" |
 | 6. Common mistakes | 3 to 5. For each: what you see, why it happens, how to repair it |

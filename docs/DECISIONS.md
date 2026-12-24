@@ -129,6 +129,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A lesson has 11 parts, and the reader often comes back to one of them. The line and the icon are the signs on the way. The page draws both by itself, so no lesson can forget them.
 - **What else:** Emojis. But they look different on every device and bring their own colours. A screen reader also reads their names aloud.
 
+### "See it" can be a sequence
+
+- **What:** The reader plays things that happen one after the other, and goes one step forward or back. All lessons share one player, and all steps are in the page. The owner asked for it. Since 24 December 2026.
+- **Why:** Many ideas are an order of things, like a request and its answer. Whoever can play the steps in the head has the right picture. And with all steps in the page, they are also there on paper and without JavaScript.
+- **What else:** A video. But it does not wait for the reader, it is heavy, and nobody can repair one word in it.
+
 ### The browser refuses files from other servers
 
 - **What:** Every page tells the browser to load only our own files, and to run only our own scripts. It is one line in `site/pages/layout.ts`, with the name Content-Security-Policy.

@@ -75,6 +75,20 @@ All drawings use the parts in `site/viz/kit.ts`, so they look like one family.
 4. Text in a drawing has at least 13 px. No line covers it, and nothing is cut off at 320 px.
 5. Does the device ask for less motion? Then the drawing changes without movement.
 
+### Steps: a sequence that the reader can play
+
+Does the idea live in an order, like "first this, then that"? Then it is a sequence. Does it live in a choice or a change? Then it is one of the other five kinds.
+
+The page adds the buttons Back, Play, Next and Start again. So the reader watches it once, goes back to the hard step, and can soon play it in the head.
+
+1. It has 3 to 7 steps. One thing happens in each step, and the name of the step says it: "The shell looks for the program".
+2. The scene stays. Every thing keeps its place from the first step to the last, and an empty place is a dashed box.
+3. Only what happens now has the accent colour. What moves has a `key`, so it travels from its old place to the new one.
+4. The drawing shows what happens. The words say why, in one or two sentences.
+5. It uses the names from "Keep this picture in your head", and the last step shows the result.
+
+Write it with `sequence`, and the other kinds with `seeIt`. Both are in `site/viz/kit.ts`, and `tests/demo.ts` is a complete sequence. The build stops when a step shows nothing new.
+
 ## The map
 
 1. **Far away:** only the areas. **Nearer:** every topic with its name. **Close:** also the meaning, and words on the lines.

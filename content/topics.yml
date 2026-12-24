@@ -27,6 +27,7 @@
 - id: terminal
   title: Terminal and shell
   short: The window where you type commands, and the program that runs them
+  hint: '"See it" is a sequence: what happens after you press Enter.'
   also: [command line, bash, zsh]
   area: tools
   level: 1
@@ -67,6 +68,7 @@
 - id: http-and-apis
   title: HTTP and APIs
   short: "How two programs talk over a network: one asks, the other answers"
+  hint: '"See it" is a sequence: one request travels to the order service, and the answer comes back.'
   also: [request, response, REST]
   area: foundations
   level: 1
@@ -271,6 +273,7 @@
 - id: jwt
   title: JWT
   short: A signed ticket that tells a service who you are, with every request
+  hint: '"See it" is a sequence: a guest logs in, gets the ticket, and shows it with the next request.'
   also: [JSON Web Token, token, login, authentication]
   area: backend
   level: 2
@@ -509,6 +512,7 @@
 - id: ci-cd
   title: CI/CD pipelines
   short: Automatic steps that build, test and deliver every change in the same way
+  hint: '"See it" is a sequence: one change goes through the pipeline, and a red test stops it.'
   also: [GitHub Actions, build server, deployment]
   area: tools
   level: 2
