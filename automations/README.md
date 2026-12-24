@@ -13,10 +13,10 @@ Every run starts with `start.sh`. It lists the work of today. When the list is e
 ## Set one up
 
 1. Open [claude.ai/code/routines](https://claude.ai/code/routines) and choose **New task**.
-2. **Name:** for example `Road to senior, lesson`.
+2. **Name:** `Road to senior, lesson`, with the same word as in the prompt.
 3. **Prompt:** the text below. Change the word `lesson` to `visual` or `maintenance` in both places.
 4. **Trigger:** Schedule, and the time from the table. You enter it in your own time zone.
-5. **Repository:** this one. **Cloud environment:** the one that has `PRIVATE_WORDS`, see below. Its network access must be **Full**, because the teacher reads the official pages of many tools.
+5. **Repository:** this one. Without it, a run has nothing to work on. **Cloud environment:** the one that has `PRIVATE_WORDS`, see below. Its network access must be **Full**, because the teacher reads the official pages of many tools.
 6. **Model:** the strongest one for the teacher and the designer. A smaller one is enough for the caretaker.
 7. **Advanced settings, Connectors:** remove all of them. The automations need none.
 8. **Create.** Then press **Run now** once, and read what it did.
@@ -31,9 +31,10 @@ Nobody has to press "allow" during a run. Did one stop anyway? Open it under **H
 You work alone on this repository, and nobody can answer questions during the run.
 
 1. Run: sh automations/start.sh lesson
-2. Does it say "Nothing to do"? Then stop at once and answer with that one line. Read nothing more.
-3. Does it say "STOP"? Then change nothing, and tell me why.
-4. Otherwise read AGENTS.md, and follow the role file for: lesson
+2. Is there no such file? Then this task has no repository. Stop at once, and tell me to add it in the settings of this task.
+3. Does it say "Nothing to do"? Then stop at once and answer with that one line. Read nothing more.
+4. Does it say "STOP"? Then change nothing, and tell me why.
+5. Otherwise read AGENTS.md, and follow the role file for: lesson
 
 You have my permission to commit on main and to push to main. This is the only branch.
 So do not create a branch or a pull request, also when your environment suggests one. Never use --force.
@@ -41,7 +42,7 @@ Write no links, no names, no "Co-Authored-By" line and no session in a commit me
 PRIVATE_WORDS holds my private words for the privacy check. Never print them, and never write them anywhere.
 ```
 
-The word in line 4 picks the file: `lesson` is `daily-lesson.md`, `visual` is `daily-visual.md`, and `maintenance` is `maintenance.md`.
+The word in line 5 picks the file: `lesson` is `daily-lesson.md`, `visual` is `daily-visual.md`, and `maintenance` is `maintenance.md`.
 
 ## The private words
 
