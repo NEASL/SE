@@ -134,6 +134,13 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         if (/^https:\/\//.test(href)) return `<a href="${escapeHtml(href)}" rel="noopener">${text}</a>`;
         return fail(`the link "${href}" must start with "topic:", "term:" or "https://".`);
       },
+      // Only Markdown and our own blocks. So no script and no file from another server can get into a page.
+      html({ text }: Tokens.HTML | Tokens.Tag) {
+        return fail(`there is HTML in the text: "${text.trim().slice(0, 40)}". Is it a part of a command? Then put it between backticks.`);
+      },
+      image({ href }: Tokens.Image) {
+        return fail(`there is a picture in the text: "${href}". Make a drawing in viz.ts, with the parts from site/viz/kit.ts.`);
+      },
       code({ text, lang }: Tokens.Code) {
         const [language = 'text', ...title] = (lang ?? '').split(' ');
         const name = title.join(' ') || (['bash', 'sh', 'zsh'].includes(language) ? 'Terminal' : 'Code');
