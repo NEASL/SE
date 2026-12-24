@@ -7,7 +7,7 @@
 // The answer costs almost nothing: a few lines, the most important first. When there is no work, it says so,
 // and the run stops. So an automation never works only to look busy.
 //
-// It remembers nothing. It reads the content, the shared report (docs/NOTICED.md) and the log (docs/LOG.md).
+// It remembers nothing. It reads the content, the shared report (docs/NOTICED.md) and the log (docs/LOG.md and docs/log/).
 
 import { execFile } from 'node:child_process';
 import { globSync, readFileSync } from 'node:fs';
@@ -45,8 +45,10 @@ const noticedFor = (role: string): string[] =>
 /** The owner answers a question behind the arrow at the end of its line. */
 const isAnswered = (line: string): boolean => /→\s*\S/.test(line);
 
-/** One line for each run: "- 2026-12-24, lesson: what changed" */
-const log = [...readFileSync('docs/LOG.md', 'utf8').matchAll(/^- (\d{4}-\d{2}-\d{2}), ([\w ]+): (.+)$/gm)].map(([, day, role, text]) => ({ day: day!, role: role!, text: text! }));
+/** One line for each finished thing: "- 2026-12-24, lesson: what changed" */
+const readLog = (file: string) => [...readFileSync(file, 'utf8').matchAll(/^- (\d{4}-\d{2}-\d{2}), ([\w ]+): (.+)$/gm)].map(([, day, role, text]) => ({ day: day!, role: role!, text: text! }));
+const newLog = readLog('docs/LOG.md');
+const log = [...newLog, ...globSync('docs/log/*.md').flatMap(readLog)];
 
 /** Some work comes back after some days. The log says when it happened last. */
 const isDue = (work: string, days: number, role?: string): boolean =>
@@ -159,7 +161,7 @@ async function maintenance(): Promise<string[]> {
     ...old.map((topic) => `Read the sources of "${topic.id}" again. The last time was ${topic.checked}.`),
     ...(updates.length > 0 ? [`Packages. There are newer versions: ${updates.join(', ')}. Write "Packages" in the log.`] : []),
     ...(isDue('Path check', MONTH) ? ['Path check. Is the path still the shortest way to think like a senior? See automations/maintenance.md. Write "Path check" in the log.'] : []),
-    ...(log.length > MOST_LOG_ENTRIES ? [`docs/LOG.md has ${log.length} entries. Move the oldest ${log.length - MOST_LOG_ENTRIES} to docs/log/<year>.md.`] : []),
+    ...(newLog.length > MOST_LOG_ENTRIES ? [`docs/LOG.md has ${newLog.length} entries. Move the oldest ${newLog.length - MOST_LOG_ENTRIES} to docs/log/<year>.md, word for word.`] : []),
   ];
   return work.length > 0 ? work : freshLook('maintenance');
 }
