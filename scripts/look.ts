@@ -22,13 +22,16 @@ mkdirSync(OUT, { recursive: true });
 const site = await serve(4200);
 const browser = await chromium.launch(launchOptions);
 
-async function takePicture(width: number, height: number, theme: string): Promise<{ name: string; image: Buffer }> {
+async function takePicture(width: number, height: number, theme: string): Promise<{ name: string; image: Buffer; isLong: boolean }> {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(4000);
   await page.addInitScript(([key, name]) => localStorage.setItem(key!, name!), [KEYS.theme, theme]);
   const answer = await page.goto(site + address);
   if (!answer?.ok()) throw new Error(`There is no page "${address}". Did you build the site?`);
   await page.evaluate(() => document.fonts.ready);
+  // A picture cannot play. So without a tap, a sequence shows all its steps below each other, like on paper.
+  const isLong = !!part && taps.length === 0 && (await page.locator(part).locator('[data-sequence]').count()) > 0;
+  if (isLong) await page.evaluate(() => document.documentElement.classList.remove('js'));
   if (part) await page.evaluate(() => { document.querySelector<HTMLElement>('.header')!.style.visibility = 'hidden'; }); // or it would cover a part of the picture
   for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click();
   await page.waitForTimeout(150);
@@ -36,7 +39,7 @@ async function takePicture(width: number, height: number, theme: string): Promis
   const path = `${OUT}/${name}`;
   const image = await (part ? page.locator(part).first().screenshot({ path }) : page.screenshot({ path }));
   await page.close();
-  return { name, image };
+  return { name, image, isLong };
 }
 
 const pictures = await Promise.all(['dark', 'light'].flatMap((theme) => SIZES.map(([width, height]) => takePicture(width, height, theme)))).catch((error: Error) => {
@@ -44,9 +47,10 @@ const pictures = await Promise.all(['dark', 'light'].flatMap((theme) => SIZES.ma
   process.exit(1);
 });
 
-// All six in one picture, so one look is enough.
+// All six in one picture, so one look is enough. Long ones stand next to each other, so their words stay big enough to read.
+const columns = pictures.some(({ isLong }) => isLong) ? pictures.length : SIZES.length;
 const sheet = await browser.newPage({ viewport: { width: 2700, height: 1000 } });
-await sheet.setContent(`<body style="display: inline-grid; grid-template-columns: repeat(${SIZES.length}, auto); gap: 12px; margin: 0; padding: 12px; background: gray">
+await sheet.setContent(`<body style="display: inline-grid; grid-template-columns: repeat(${columns}, auto); gap: 12px; margin: 0; padding: 12px; background: gray">
 ${pictures.map(({ image }) => `<img src="data:image/png;base64,${image.toString('base64')}">`).join('')}</body>`);
 await sheet.locator('body').screenshot({ path: `${OUT}/all.png` });
 await browser.close();
