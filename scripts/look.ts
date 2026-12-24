@@ -1,0 +1,49 @@
+// Takes pictures of a page on a phone, a tablet and a computer, dark and light. So you see your work like the reader does.
+//
+//   npm run look -- lessons/docker/                               the first screen of the page
+//   npm run look -- lessons/docker/ "#see-it"                     only one part of the page
+//   npm run look -- lessons/docker/ "#see-it" "Build an image"    the same, after a tap on these buttons
+//
+// Run "npm run build" first. The pictures go to .cache/look/, and never into the repo.
+
+import { mkdirSync, rmSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+import { launchOptions } from './browser.ts';
+import { serve } from './serve.ts';
+
+const SIZES = [[320, 640], [820, 1180], [1440, 900]] as const;
+const OUT = '.cache/look';
+
+const [address = '', part, ...taps] = process.argv.slice(2);
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+
+const site = await serve(4200);
+const browser = await chromium.launch(launchOptions);
+
+async function takePicture(width: number, height: number, theme: string): Promise<{ name: string; image: Buffer }> {
+  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+  await page.addInitScript((name) => localStorage.setItem('rts-theme', name), theme);
+  await page.goto(site + address);
+  await page.evaluate(() => document.fonts.ready);
+  if (part) await page.addStyleTag({ content: '.header { visibility: hidden }' }); // or it would cover a part of the picture
+  for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click({ timeout: 4000 });
+  await page.waitForTimeout(150);
+  const name = `${width}-${theme}.png`;
+  const path = `${OUT}/${name}`;
+  const image = await (part ? page.locator(part).first().screenshot({ path }) : page.screenshot({ path }));
+  await page.close();
+  return { name, image };
+}
+
+const pictures = await Promise.all(['dark', 'light'].flatMap((theme) => SIZES.map(([width, height]) => takePicture(width, height, theme))));
+
+// All six in one picture, so one look is enough.
+const sheet = await browser.newPage({ viewport: { width: 2700, height: 1000 } });
+await sheet.setContent(`<body style="display: inline-grid; grid-template-columns: repeat(${SIZES.length}, auto); gap: 12px; margin: 0; padding: 12px; background: gray">
+${pictures.map(({ image }) => `<img src="data:image/png;base64,${image.toString('base64')}">`).join('')}</body>`);
+await sheet.locator('body').screenshot({ path: `${OUT}/all.png` });
+await browser.close();
+
+console.log(`All in one: ${OUT}/all.png\nOne by one: ${pictures.map(({ name }) => name).join(', ')}`);
+process.exit(0); // also stops the server
