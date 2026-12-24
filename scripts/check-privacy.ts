@@ -20,6 +20,9 @@ type Finding = { what: string; where: string };
 
 const GIT_LIMIT = 1024 ** 3; // git may print a lot of text, so allow up to 1 GB
 
+/** A computer can write a letter like "é" in two ways. This gives both the same form. */
+const oneForm = (text: string): string => text.normalize('NFC');
+
 // --- The private words -------------------------------------------------------
 
 /**
@@ -30,8 +33,8 @@ function readPrivateWords(): string[] {
   const fromFile = existsSync('private-words.txt') ? readFileSync('private-words.txt', 'utf8').split('\n') : [];
   const fromSecret = (process.env.PRIVATE_WORDS ?? '').split(/[\n,]/);
   return [...fromFile, ...fromSecret]
-    .map((line) => line.trim())
-    .filter((line) => line.length > 1 && !line.startsWith('#'));
+    .map((line) => oneForm(line.trim().replace(/^["']+|["']+$/g, '')))
+    .filter((line) => line.length > 1 && !line.startsWith('#') && /[\p{L}\p{N}]/u.test(line));
 }
 
 /**
@@ -49,9 +52,6 @@ const privateWords = readPrivateWords();
 const privatePattern = privateWords.length
   ? new RegExp(privateWords.map(wordPattern).join('|'), 'giu')
   : null;
-
-/** Hides private words in our own output. */
-const mask = (text: string) => (privatePattern ? text.replace(privatePattern, '•••') : text);
 
 // --- What we look for --------------------------------------------------------
 
@@ -89,8 +89,13 @@ const NOT_IN_COMMITS: [RegExp, string][] = [
   [/\bgenerated (?:with|by)\b|^\s*claude-session:/im, 'a line about AI'],
 ];
 
+/** Hides in our own output what we found. A file name, for example, can hold a private word. */
+const mask = (text: string): string =>
+  [privatePattern, EMAIL, ...KEYS, ...COMPUTER_PATHS].reduce((result, pattern) => (pattern ? result.replace(new RegExp(pattern, 'giu'), '•••') : result), oneForm(text));
+
 /** Checks one line of text. Returns what is wrong with it. */
-function problemsInLine(line: string): string[] {
+function problemsInLine(text: string): string[] {
+  const line = oneForm(text);
   const found: string[] = [];
   if ((line.match(EMAIL) ?? []).some((email) => !isSafeEmail(email))) found.push('email address');
   if (KEYS.some((pattern) => pattern.test(line))) found.push('key or token');
@@ -143,6 +148,10 @@ function checkFilesOnDisk(): number {
 
 /** Reads every version of every file that git knows, also deleted ones. */
 function checkHistory(): number {
+  // Two files with the same content are one version for git. So the names need their own look.
+  const allNames = gitLines(['log', '--all', '-m', '--no-renames', '--name-only', '-z', '--format='], '\0');
+  for (const name of new Set(allNames)) checkName(name.trim(), 'file name in the history');
+
   const names = new Map<string, string>(); // id of a version -> file name
   for (const line of gitLines(['rev-list', '--objects', '--all'])) {
     const space = line.indexOf(' ');
@@ -163,9 +172,7 @@ function checkHistory(): number {
     const start = endOfLine + 1;
     const end = start + Number(size);
     if (type === 'blob') {
-      const name = names.get(id!) ?? '';
-      checkName(name, 'file name in the history');
-      checkContent(all.subarray(start, end), `${name} (version ${id!.slice(0, 7)} in the history)`);
+      checkContent(all.subarray(start, end), `${names.get(id!) ?? 'a file'} (version ${id!.slice(0, 7)} in the history)`);
       count += 1;
     }
     at = end + 1;
