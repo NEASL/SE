@@ -44,6 +44,8 @@ test('the search finds lessons, notes and terms, and Esc brings the list back', 
     await field.fill(title);
     await expect(page.locator('[data-search-results] a').first(), `${kind}: ${title}`).toHaveAttribute('href', address);
   }
+  await field.fill('|');
+  await expect(page.locator('[data-search-results] a[href$="/terms/#pipe"]'), 'a sign finds the term that explains it').toBeVisible();
   await field.fill('xyzxyz');
   await expect(page.locator('[data-search-results]')).toContainText('Nothing found');
   await field.press('Escape');

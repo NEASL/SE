@@ -88,6 +88,12 @@
   meaning: Code that someone else wrote and that your app uses. For Node.js, you install packages with npm.
   topic: npm
 
+- id: pipe
+  name: Pipe
+  also: ["|"]
+  meaning: The sign | between two commands. It hands the answer of the left program to the right one, so small programs can work together.
+  topic: terminal
+
 - id: port
   name: Port
   meaning: A numbered door of a machine. A request needs the right address and the right port to reach a program.
@@ -104,6 +110,11 @@
   meaning: The part of a computer that runs programs. Two common types are ARM, as in newer Macs, and x86, as in many servers.
   topic: vm-or-container
 
+- id: prompt
+  name: Prompt
+  meaning: The short text that the shell shows when it is ready for your next line. It often ends with % or $.
+  topic: terminal
+
 - id: registry
   name: Registry
   also: [container registry]
@@ -115,6 +126,12 @@
   also: [superuser]
   meaning: The user with the most rights on Linux and macOS. A program that runs as root can also do the most damage.
   topic: security-basics
+
+- id: script
+  name: Script
+  also: [shell script]
+  meaning: A file with commands. A shell runs them from top to bottom, without a person who types.
+  topic: zshrc
 
 - id: secret
   name: Secret
@@ -136,7 +153,6 @@
   name: Signal
   also: [SIGTERM, SIGKILL]
   meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
-  topic: terminal
 
 - id: terminal
   name: Terminal
