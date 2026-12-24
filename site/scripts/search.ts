@@ -25,12 +25,15 @@ function points(entry: SearchEntry, word: string): number {
   if (title.startsWith(word)) return 12;
   if (title.split(/[^\p{L}\p{N}]+/u).some((part) => part.startsWith(word))) return 8;
   if (plain(entry.also).split(/[^\p{L}\p{N}]+/u).some((part) => part.startsWith(word))) return 6;
+  if (plain(entry.also).split(/\s+/).includes(word)) return 6; // a sign, like "|"
   if (title.includes(word)) return 4;
   return plain(entry.text).split(/[^\p{L}\p{N}]+/u).some((part) => part.startsWith(word)) ? 2 : 0;
 }
 
 export function find(entries: SearchEntry[], query: string): SearchEntry[] {
-  const words = plain(query).split(/\s+/).map((word) => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean);
+  const typed = plain(query).split(/\s+/).filter(Boolean);
+  const clean = typed.map((word) => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean);
+  const words = clean.length > 0 ? clean : typed; // Only signs? Then the reader looks for a sign, like "|".
   if (words.length === 0) return [];
   return entries
     .map((entry) => {

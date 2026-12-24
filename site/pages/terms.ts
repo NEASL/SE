@@ -5,12 +5,12 @@ import { KINDS, TABS } from '../names.ts';
 import type { Term } from '../types.ts';
 import { searchField, type TopicView } from './parts.ts';
 
-const NUMBERS = '0 to 9';
+const NO_LETTER = 'Numbers and signs';
 
-/** The heading that a name belongs under. Names like "127.0.0.1" come after Z. */
+/** The heading that a name belongs under. Names like "127.0.0.1" and "|" come after Z. */
 function firstLetter(name: string): string {
   const letter = name.replace(/^[^\p{L}\p{N}]+/u, '').charAt(0).toUpperCase();
-  return /\d/.test(letter) ? NUMBERS : letter;
+  return /\p{L}/u.test(letter) ? letter : NO_LETTER;
 }
 
 type Entry = { name: string; term: Term; isOtherName: boolean };
@@ -41,7 +41,7 @@ function entryRow({ name, term, isOtherName }: Entry, topics: TopicView[]): Html
 
 export function termsPage(terms: Term[], topics: TopicView[]): Html {
   const all = entries(terms);
-  const letters = [...new Set(all.map((entry) => firstLetter(entry.name)))].sort((a, b) => Number(a === NUMBERS) - Number(b === NUMBERS));
+  const letters = [...new Set(all.map((entry) => firstLetter(entry.name)))].sort((a, b) => Number(a === NO_LETTER) - Number(b === NO_LETTER));
   return html`<h1 class="title" tabindex="-1">${TABS.terms}</h1>
 <p class="lead">Every word that the lessons explain, in two sentences or less.</p>
 ${searchField('Search terms, lessons and notes')}
