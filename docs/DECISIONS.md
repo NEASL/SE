@@ -47,6 +47,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A robot that opens pull requests does not fit to one branch. Security problems do not wait: `todo` looks for them in every maintenance run.
 - **What else:** Automatic pull requests from Dependabot.
 
+### Three new lessons a week
+
+- **What:** `lessons_per_week` is 3, and not one lesson a day. Since 24 December 2026.
+- **Why:** A lesson takes about 10 minutes to read and 15 minutes to try, and then it needs some days to settle. A pile of unread lessons helps nobody, and it costs tokens.
+- **What else:** One lesson a day. Then the whole path is ready in six weeks and not in fourteen, but the reader cannot follow. The number is one line in `site.config.yml`.
+
 ## The site
 
 ### Plain HTML, CSS and TypeScript

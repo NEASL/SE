@@ -17,7 +17,7 @@ base: /SE/
 default_theme: dark
 
 # How many new lessons the automations may write in seven days. 0 means: no new lessons for now.
-lessons_per_week: 7
+lessons_per_week: 3
 
 # When an automation has no work, it may look at one older lesson with fresh eyes.
 # This is the number of days between two of these looks. 0 means never, and that uses the fewest tokens.
