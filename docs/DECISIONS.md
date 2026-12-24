@@ -1,0 +1,127 @@
+# Decisions
+
+Every real choice gets three lines: what, why, and what else was possible. New ones go to the end of their part, with a date. The ones without a date are from the first build in December 2026.
+Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
+
+## How we work
+
+### One branch and no pull requests
+
+- **What:** Everybody works on `main`, one run after the other.
+- **Why:** There is one owner, and the runs never overlap. All checks run before a push, and again on GitHub before the site changes. A second branch would only add waiting.
+- **What else:** A pull request for each run. That is the better way when people work at the same time.
+
+### A script says if there is work
+
+- **What:** Every run begins with `npm run todo`. When it finds nothing, the run stops.
+- **Why:** An agent that looks for work always finds some. A script uses the same rules every day, and it costs almost nothing.
+- **What else:** Each agent reads the whole repo and decides. That costs many tokens, and slowly fills the site with things that nobody needs.
+
+### The shared report is a file
+
+- **What:** Agents leave work for each other in `docs/NOTICED.md`.
+- **Why:** Every run starts without a memory. A file in the repo is always there, and everyone sees who changed it.
+- **What else:** Issues on GitHub. But strangers can write there, and their words would land in the work list of an agent.
+
+### The private words are in one variable
+
+- **What:** Cloud agents get the words for the privacy check from the variable `PRIVATE_WORDS` of their cloud environment.
+- **Why:** The check finds them by itself, also right before a push. They are in one place, and in no prompt.
+- **What else:** Copy them into the prompt of each automation. Then there are three copies to keep the same.
+
+### Fast checks before a commit, all checks before a push
+
+- **What:** A commit runs everything except the browser tests. A push also runs those. When only the content changed, they look at the tabs, the model lesson and the pages that changed. GitHub always looks at every page, and also in Safari.
+- **Why:** With 100 lessons, a push takes 20 seconds this way, and not three minutes. Nothing goes online before GitHub looked at all of it.
+- **What else:** Everything, every time. A slow check is a check that people begin to skip.
+
+### Packages have one way in
+
+- **What:** Every package has a fixed version. The caretaker looks once a month, reads the change notes, and updates.
+- **Why:** A robot that opens pull requests does not fit to one branch. Security problems do not wait: `todo` looks for them in every maintenance run.
+- **What else:** Automatic pull requests from Dependabot.
+
+## The site
+
+### Plain HTML, CSS and TypeScript
+
+- **What:** A small build of our own makes the pages. There is no framework.
+- **Why:** The pages are mostly text, and the whole build is a few files that a junior can read. Few packages also means few updates.
+- **What else:** Astro or Eleventy. Both are good, and they would save some code. But they bring many packages and their own rules.
+
+### Every page is a real page
+
+- **What:** Each lesson, note and tab has its own small HTML file. The text is there without JavaScript.
+- **Why:** It is fast on a phone, every address works, and one page never gets heavier when the site grows.
+- **What else:** One page that loads everything, like many web apps. We would need code for things that a browser does by itself.
+
+### The limit of 250 KB counts what travels
+
+- **What:** The check adds up a page with its font, styles and scripts, in the compressed form.
+- **Why:** This is what a phone really downloads. GitHub Pages compresses the files.
+- **What else:** The size on the disk. It is easier to count, but it says little about the waiting time.
+
+### The mouse wheel does not zoom the map in Safari
+
+- **What:** In Safari, the wheel moves the map. The buttons, a double click, two fingers and the keys still zoom.
+- **Why:** Safari does not tell us if it is a wheel or a trackpad. Moving with two fingers matters more than zooming with a wheel.
+- **What else:** Zoom in both cases. Then the map would jump when somebody wants to move it.
+
+### The build draws the icons and the preview pictures
+
+- **What:** The app icons and the pictures for shared links come from the brand mark and the area colours.
+- **Why:** After a change of a colour or an area, all pictures follow. There is no picture in the repo that gets old.
+- **What else:** Draw them once in a design tool.
+
+### The full address of the site is not in the repo
+
+- **What:** Preview pictures and the feed need the full address. GitHub tells it to the build, in the variable `SITE_ORIGIN`.
+- **Why:** A new account name needs no change in the code.
+- **What else:** Write it into `site.config.yml`.
+
+## The path and the lessons
+
+### Every lesson starts with the clean idea
+
+- **What:** Part 2 always goes the same way: the problem, what people did before, and why this was the solution.
+- **Why:** A tool makes sense when you know what hurt before it. This order helps the reader to choose tools later.
+- **What else:** Start with the tool and its commands. That is faster to write and faster to forget.
+
+### Every fifth lesson is about the engineering mindset
+
+- **What:** These lessons come also when their topic is marked Later.
+- **Why:** Agents write more and more of the code. Thinking like an engineer is the main goal, so it cannot wait until the end.
+- **What else:** One block of mindset lessons after all the tools.
+
+### The order service starts with Node.js
+
+- **What:** The coffee shop begins with Node.js. The lesson about Spring Boot builds the same service again in Java.
+- **Why:** npm comes before Docker on the path, so the reader knows these files. And two versions of one service show what a framework changes.
+- **What else:** Java from the first day. That needs more tools before the first result.
+
+### Lima and Nexus belong to Tools
+
+- **What:** Both are in the area "Tools and workflow", not in "Containers".
+- **Why:** Lima runs any small Linux machine. Nexus stores packages of every kind. Lines on the map show how they work with containers.
+- **What else:** Put them into "Containers", because many people meet them there first.
+
+### JWT comes after HTTP
+
+- **What:** JWT is in "Backend", on level 2, right after Spring Boot.
+- **Why:** The token travels in a request, so the reader needs HTTP first. And a backend is the place that checks it.
+- **What else:** Make it a part of "Security basics". But it has enough inside for its own lesson.
+
+### Eight bridges at the start
+
+These topics were not in the inbox. Each one closes a gap:
+
+| Bridge | Why the path needs it |
+|---|---|
+| Terminal and shell | Almost every lesson has commands |
+| HTTP and APIs | Postman, Spring Boot and JWT are about requests |
+| VM or container | Docker makes sense only next to a virtual machine |
+| Kinds of tests | Playwright, Postman and Pact are three different kinds |
+| Git basics | Small commits, code review and pipelines build on it |
+| Images and registries | Nexus and Kubernetes get images from a registry |
+| Infrastructure as code | Bicep is one tool for this idea |
+| CI/CD pipelines | They connect the code, the tests, the images and the servers |

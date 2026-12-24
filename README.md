@@ -1,0 +1,69 @@
+# Road to senior
+
+A calm website to learn software in small steps, from the first command to the view of a senior engineer.
+
+- **Every lesson has 11 parts.** It starts with one clean idea, then the problem, and then it goes deeper. In each one there is something to play with.
+- **One map** shows how all topics connect. You can zoom from the areas down to every single line.
+- **You decide, the agent types.** Agents write more and more code. So each lesson trains what stays with you: what to choose, what can go wrong, and how to check.
+- **Your progress stays in your browser.** There is no login, no tracking, and nothing from other servers.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.18 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open `http://localhost:4000/SE/`. After each change, load the page again.
+
+## How to change things
+
+You do not need to read code for this. Each file explains itself in its first lines.
+
+| I want to | File | Example |
+|---|---|---|
+| Learn something new | `content/inbox.md` | Add the line `- [ ] Redis` under Now or Later |
+| Not learn something | `content/inbox.md` | Delete its line |
+| Change the order | `content/topics.yml` | Move a topic up, and it moves up on the path |
+| Say what a lesson should show | `content/topics.yml` | Add `hint: Show it with two shops` to the topic |
+| Rename or colour an area | `content/areas.yml` | Change `name: Containers` |
+| Get more or fewer lessons | `site.config.yml` | `lessons_per_week: 3` |
+| Change colours, sizes and spaces | `design/tokens.yml` | Change the value of `accent` |
+| Give work to an agent | `docs/NOTICED.md` | `- [visual] docker: the second arrow is hard to see` |
+| Change what an agent does | `automations/` | One file for each role |
+| Change the rules for all agents | `AGENTS.md` | They are the same for every role |
+
+You can also edit these files on GitHub, in the browser or on your phone. Is something wrong in your change? Then the old site stays online, and the check says in one sentence which line to repair.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Builds the site, shows it, and builds again after each change |
+| `npm run check` | Runs all checks. Git also does this before every push |
+| `npm run links` | Looks for dead links to other websites |
+| `npm run look -- lessons/docker/ "#see-it"` | Takes pictures of a page on three screens, dark and light |
+| `npm run new -- containers alpine` | Makes the files for a new lesson |
+| `npm run todo -- lesson` | Says what there is to do. Also with `visual` and `maintenance` |
+
+## Where is what
+
+```text
+content/       what the site says: wishes, topics, lessons, notes, terms, areas
+design/        every colour, size and space
+site/          how the site looks and works: pages, styles, scripts, map
+  viz/         the kit of parts for all drawings
+scripts/       the build, the checks and the small helpers
+tests/         what a real browser checks
+automations/   the three roles that keep the site growing and clean
+docs/          how a good lesson works, the design, the decisions and the log
+```
+
+A change goes one way: your computer or an agent, all checks, `main`, all checks once more, and then the website.
+
+## Private words
+
+This repo is public. So a check looks for names, email addresses, keys and paths before every commit and every push.
+It can also look for your own words, like the name of a company. Write them into the file `private-words.txt`, one on each line. Git never takes this file along.
