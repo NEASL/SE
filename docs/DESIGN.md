@@ -31,6 +31,7 @@ Every part begins in the same way: a thin line, an icon and the title. So the ey
 1. A line over the whole width has one meaning: a new part begins here. Inside a part, space splits the things. Only the rows of a list, a table or a closed block have their own lines.
 2. The icons are next to the titles in `site/names.ts`, and their shapes are in `site/icons/icons.ts`. They have the colour of the area. "On this page" shows the same icons, smaller.
 3. An icon shows one thing that everybody knows, like a cup for the example from the coffee shop. The title says the rest.
+4. Only "In short" looks different, because it is the first thing to read. Its line is on the left, and it has the accent colour.
 
 ## Marks
 

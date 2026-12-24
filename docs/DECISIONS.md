@@ -55,9 +55,9 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 
 ### Two licences
 
-- **What:** Everybody may use the code (MIT), and the texts and drawings (CC BY 4.0). Who uses a text names the site. Since 24 December 2026.
+- **What:** Everybody may use the code (MIT), and the texts and drawings (CC BY 4.0). Whoever uses a text names the site. Since 24 December 2026.
 - **Why:** Without a licence, nobody may use anything from a public repo, not even one useful drawing. MIT is made for code, and CC BY is made for texts.
-- **What else:** A licence that forbids to earn money with the texts. But then a teacher with a paid course may not use them either.
+- **What else:** A licence that does not let people earn money with the texts. But then a teacher with a paid course may not use them either.
 
 ## The site
 
