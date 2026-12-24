@@ -57,12 +57,16 @@ for (const id of LESSONS) {
   test(`${id}: "See it" also works with movement and with the keyboard`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(address);
-    const button = page.locator('[data-control]').first();
     const words = page.locator('.see-it-words');
     const before = await words.textContent();
-    await button.focus();
-    await page.keyboard.press('Enter');
-    await expect(words).not.toHaveText(before!);
+    let after = before;
+    for (const button of await page.locator('[data-control]').all()) {
+      if (after !== before) break; // in a switch, the first button is on already, so only the next one can change something
+      await button.focus();
+      await page.keyboard.press('Enter');
+      after = await words.textContent();
+    }
+    expect(after, 'the words after a key').not.toBe(before);
   });
 
   test(`${id}: every word opens its meaning on the screen`, async ({ page }) => {
