@@ -125,7 +125,7 @@ find('[data-map-back]').addEventListener('click', () => {
 
 /** The address says what to show: #list, a topic like #docker, or nothing. */
 function followAddress(): void {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = location.hash.slice(1);
   // Inside the list, a link like #npm goes to that topic in the list. The map marks its own steps with "map".
   const isInList = showsList() && topicOf.has(id) && history.state !== 'map';
   if (id === 'list' || isInList) return showList(true);

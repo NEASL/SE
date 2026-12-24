@@ -28,7 +28,7 @@ for (const [file, text] of texts) {
 
 /** The file in dist/ that belongs to an address like "/SE/map/". */
 function fileOf(address: string): string {
-  const path = `dist/${decodeURIComponent(address.slice(base.length))}`;
+  const path = `dist/${address.slice(base.length)}`;
   return path.endsWith('/') ? `${path}index.html` : path;
 }
 
