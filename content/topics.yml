@@ -20,6 +20,7 @@
 #   place     where it is on the map: [from the left, from the top]
 #   checked   the month the sources were last checked
 #   added     the day the lesson went online
+#   viewed    the day the designer looked at its drawings
 
 # --- Level 1 ------------------------------------------------------------------
 
@@ -157,6 +158,7 @@
   place: [770, 570]
   checked: 2026-12
   added: 2026-12-24
+  viewed: 2026-12-24
 
 - id: find-the-cause
   title: Find the cause of a bug

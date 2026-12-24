@@ -1,7 +1,7 @@
 // What is there to do now? Every automation asks this first:  npm run todo -- lesson
 //
 //   lesson        the teacher: new wishes, and the next lessons
-//   visual        the designer: drawings and the map
+//   visual        the designer: the drawings of new lessons, and the map
 //   maintenance   the caretaker: everything that gets old or breaks
 //
 // The answer costs almost nothing: a few lines, the most important first. When there is no work, it says so,
@@ -135,9 +135,13 @@ function describe(topic: Topic): string {
 
 // --- The designer ------------------------------------------------------------
 
+/** The designer looks at every new lesson once. One more in each run than the teacher writes, so the list never gets longer. */
 function visual(): string[] {
-  const lines = noticedFor('visual').map((line) => `From the report: ${line}`);
-  return lines.length > 0 ? lines : freshLook('visual');
+  const work = [
+    ...noticedFor('visual').map((line) => `From the report: ${line}`),
+    ...ready.filter((topic) => !topic.viewed).map((topic) => `The lesson "${topic.id}" is new. Look at its drawings, and at its place on the map, with fresh eyes. Then write the day at "viewed" in content/topics.yml.`),
+  ];
+  return work.length > 0 ? work.slice(0, config.lessons_per_run + 1) : freshLook('visual');
 }
 
 // --- The caretaker -----------------------------------------------------------

@@ -12,7 +12,6 @@ import { Problems, readAreas, readTopics } from './content.ts';
 import { EMPTY_LESSON, EMPTY_VIZ } from './lesson-form.ts';
 
 const TOPICS = 'content/topics.yml';
-const REPORT = 'docs/NOTICED.md';
 
 const [area = '', id = '', level = '', only = ''] = process.argv.slice(2);
 const problems = new Problems();
@@ -85,8 +84,4 @@ mkdirSync(folder, { recursive: true });
 writeFileSync(`${folder}/lesson.md`, EMPTY_LESSON);
 writeFileSync(`${folder}/viz.ts`, EMPTY_VIZ);
 
-// The designer looks at every new lesson with fresh eyes. This line tells them.
-writeFileSync(REPORT, `${readFileSync(REPORT, 'utf8').trimEnd()}\n- [visual] ${id}: this lesson is new. Look at its drawings, and at its place on the map, with fresh eyes.\n`);
-
 console.log(`${folder}: fill in lesson.md and viz.ts. Then change the topic in ${TOPICS}: "status: ready", "checked" and "added".`);
-console.log(`${REPORT}: there is a line for the designer.`);

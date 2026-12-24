@@ -1,6 +1,6 @@
 # The three automations
 
-They keep the site growing and clean. Each one is a scheduled task in the Claude account of the owner, and it works in the cloud. They run one after the other, always on `main`.
+They keep the site growing and clean. Each one is a scheduled task in the Claude account of the owner, and it works in the cloud. All of them work on `main`.
 
 | Automation | Role file | What it brings |
 |---|---|---|
@@ -17,11 +17,11 @@ Every run starts with `start.sh`. It lists the work. When the list is empty, the
 1. Open [claude.ai/code/routines](https://claude.ai/code/routines) and choose **New task**.
 2. **Name:** the name of the site, and the same word as in the prompt. So you find all three together.
 3. **Prompt:** the text below. Change the word `lesson` to `visual` or `maintenance` in both places.
-4. **Trigger:** Schedule. Take the days and times that fit you and your tokens. Leave some hours between two tasks, so each one starts with the finished work of the last one.
+4. **Trigger:** Schedule. Take the days and times that fit you and your tokens. Leave some hours between two tasks, so each one starts with the finished work of the last one. Two at the same time also work, but then the designer sees the newest lesson one run later.
 5. **Repository:** this one. Without it, a run has nothing to work on. **Cloud environment:** the one that has `PRIVATE_WORDS`, see below. Its network access must be **Full**, because the teacher reads the official pages of many tools.
 6. **Model:** the strongest one for the teacher and the designer. A smaller one is enough for the caretaker.
 7. **Advanced settings, Connectors:** remove all of them. The automations need none.
-8. **Create.** Then press **Run now** once, and read what it did.
+8. **Create.** Then press **Run now** once, and read what it did. Do not press it while the same task still works, or both write the same lesson.
 
 Nobody has to press "allow" during a run. Did one stop anyway? Open it under **History**, because it may wait for an answer.
 

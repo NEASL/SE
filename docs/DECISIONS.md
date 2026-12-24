@@ -10,6 +10,7 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** Everybody works on `main`, one run after the other.
 - **Why:** There is one owner, and the runs never overlap. All checks run before a push, and again on GitHub before the site changes. A second branch would only add waiting.
 - **What else:** A pull request for each run. That is the better way when people work at the same time.
+- **Changed on 24 December 2026:** Two runs can overlap now, because a run writes more than one lesson. Each finished thing goes to `main` at once, and whoever comes second takes the newest version first. The two hardly ever change the same line. In the log, Git keeps the lines of both by itself, see `.gitattributes`. And a new lesson itself says if the designer looked at it: `viewed` in `content/topics.yml`.
 
 ### A script says if there is work
 

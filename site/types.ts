@@ -41,6 +41,7 @@ export type Topic = {
   place: [number, number];
   checked?: string;
   added?: string;
+  viewed?: string;
 };
 
 export type Term = {

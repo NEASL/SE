@@ -1,7 +1,7 @@
 # Rules for every agent
 
 This repo is a calm website to learn software. It goes in small steps, from the first command to the view of a senior engineer.
-Three automations keep it growing and clean. They run one after the other, always on `main`.
+Three automations keep it growing and clean. All of them work on `main`, and sometimes two of them at the same time.
 These rules are the same for every role. What you do yourself is in your role file in `automations/`.
 
 ## The goal
@@ -55,7 +55,7 @@ You cannot finish it well? Take your change back. Write one line in `docs/NOTICE
 3. Read your whole diff like a stranger. Is there anything private, half done, or hard to understand?
 4. Every commit is small and has one subject. The message says what changed and why, in plain words.
 5. **A commit message never holds** a link, a name, an email address, a "Co-Authored-By" line, a session, or a word about AI.
-6. `git pull --rebase origin main`, and then `git push origin main`. Git runs all checks once more, and stops a bad push. Two changes in the same place? Keep both. If you cannot, stop and tell the owner.
+6. `git pull --rebase origin main`, and then `git push origin main`. Git runs all checks once more, and stops a bad push. Is there a newer version on GitHub now? Then do this step again. Did somebody else change the same place? Keep what each of you did. If you cannot, stop and tell the owner.
 
 After the push, GitHub checks everything again and puts the site online. When that fails, `todo` shows it to the next agent, and that agent repairs it first.
 
@@ -64,7 +64,7 @@ After the push, GitHub checks everything again and puts the site online. When th
 | What | Who | What watches it |
 |---|---|---|
 | Wishes, path, lessons, notes, terms: `content/` | Teacher | `build`, `text` |
-| Drawings and the map: every `viz.ts`, `site/viz/`, `place` in `content/topics.yml` | Designer | `browser`, `design` |
+| Drawings and the map: every `viz.ts`, `site/viz/`, `place` and `viewed` in `content/topics.yml` | Designer | `browser`, `design` |
 | Pages, styles and code: `site/`, `scripts/`, `tests/`, `.github/` | Caretaker | `types`, `pages`, `design`, `browser` |
 | Old facts, dead links, packages, and these docs | Caretaker | `npm run todo -- maintenance` |
 | Settings, names, areas and design: `site.config.yml`, `site/names.ts`, `content/areas.yml`, `design/tokens.yml` | Owner | `build`, `design` |

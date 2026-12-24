@@ -58,6 +58,7 @@ export function readYaml(file: string, problems: Problems): YamlFile {
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
 const isItem = (value: unknown): value is object => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isDay = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 const isColour = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 const orList = (words: readonly (string | number)[]): string => words.map((word) => `"${word}"`).join(' or ');
 
@@ -161,7 +162,7 @@ export function readAreas(problems: Problems): Area[] {
 
 /** Two topics on the map stay at least this far from each other, so a finger can choose one. */
 const LEAST_ROOM = 80;
-const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'place', 'checked', 'added'];
+const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'place', 'checked', 'added', 'viewed'];
 
 export function readTopics(areas: Area[], problems: Problems): Topic[] {
   const { yaml, items: topics } = readItems<Topic>('content/topics.yml', problems);
@@ -219,8 +220,9 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
         if (!existsSync(`${folder}/${file}`)) wrong(['status'], `"${topic.id}" is ready, but ${folder}/${file} does not exist.`);
       }
       if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(topic.checked ?? '')) wrong(['checked'], `"${topic.id}" is ready, so it needs the month of the last check, like "checked: 2026-12".`);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(topic.added ?? '')) wrong(['added'], `"${topic.id}" is ready, so it needs the day it went online, like "added: 2026-12-24".`);
+      if (!isDay(topic.added)) wrong(['added'], `"${topic.id}" is ready, so it needs the day it went online, like "added: 2026-12-24".`);
     }
+    if (topic.viewed !== undefined && !isDay(topic.viewed)) wrong(['viewed'], `"viewed" of "${topic.id}" must be a day, like 2026-12-24.`);
   });
 
   for (const file of globSync('content/lessons/*/*/lesson.md')) {
