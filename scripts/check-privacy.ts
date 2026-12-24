@@ -239,7 +239,7 @@ if (unique.length > 0) {
 }
 
 if (privateWords.length === 0) {
-  const text = 'There is no list of private words. The owner fills in private-words.txt, or the variable PRIVATE_WORDS. Never invent words to get past this check.';
+  const text = 'There is no list of private words. The owner adds it, see "The private words" in automations/README.md. Never invent words to get past this check.';
   if (strict) {
     console.error(`Privacy check: STOP. ${text}`);
     process.exit(1);
