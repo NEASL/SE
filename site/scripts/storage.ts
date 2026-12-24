@@ -1,6 +1,6 @@
 // Keeps small things in this browser: the theme, the filter and my marks. Nothing leaves the browser.
 // Some browsers block storage, for example in private mode. Then everything still works,
-// but only until the page closes.
+// but only until you leave the page.
 
 const memory = new Map<string, string>();
 

@@ -43,7 +43,7 @@ ${after.length > 0 && html`<section>
 
 export const startPage = (topics: TopicView[]): Html => html`<h1 class="visually-hidden" tabindex="-1">Start</h1>
 <div data-progress-view>${progressView(topics, {})}</div>
-<p class="quiet-line" data-storage-note hidden>Your browser does not keep data for this site, so your marks stay only until you close this page.</p>
+<p class="quiet-line" data-storage-note hidden>Your browser does not keep data for this site, so your marks stay only until you leave this page.</p>
 <section class="needs-js">
 ${closedBlock('Backup', html`<p>Your marks live only in this browser. With a short code you can move them to another device.</p>
 <p><button class="button" type="button" data-backup-copy>${icon('copy', 'icon-small')}<span data-copy-word>Copy my progress</span></button></p>

@@ -70,7 +70,7 @@ export function emptyState(name: IconName, title: string, text: Html | string): 
 }
 
 /** Shown when a filter hides everything. */
-export const nothingLeft = html`<div class="needs-js" data-nothing-left hidden>${emptyState('check', 'Nothing here', 'The filter hides every topic. Choose "All" to see them again.')}</div>`;
+export const nothingLeft = html`<div class="needs-js" data-nothing-left hidden>${emptyState('check', 'Nothing here', 'The filters hide every topic. Choose "All", and switch off "Hide what I know".')}</div>`;
 
 /** The search field on Lessons and Terms. The results take the place of the list. */
 export const searchField = (label: string): Html => html`<div class="needs-js" data-search>

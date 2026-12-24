@@ -11,7 +11,7 @@ ${([1, 2, 3] as Level[]).map((level) => {
   const steps = topics.filter((topic) => topic.level === level);
   return steps.length > 0 && html`<section class="level" data-group>
 <h2 class="heading">${LEVEL_NAMES[level]}</h2>
-<p class="level-note">Level ${level} · ${steps.length} topics</p>
+<p class="level-note">Level ${level} · ${steps.length} ${steps.length === 1 ? 'topic' : 'topics'}</p>
 <ol class="rows timeline" data-timeline>${steps.map((topic) => topicRow(topic, { about: topic.areaName }))}</ol>
 </section>`;
 })}

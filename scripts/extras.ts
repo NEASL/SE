@@ -60,7 +60,7 @@ ${addresses.map((address) => `<url><loc>${escapeHtml(address)}</loc></url>`).joi
 </urlset>
 `;
 
-/** Search engines may visit every page. */
+/** Search engines may visit every page. They look for this file only at the start of a domain, so it works when the site has its own domain. */
 export const robots = (home: string): string => `User-agent: *\nAllow: /\nSitemap: ${home}sitemap.xml\n`;
 
 /** With this file, a phone can put the site on its home screen like an app. */
