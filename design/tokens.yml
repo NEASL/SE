@@ -1,0 +1,94 @@
+# Design tokens
+#
+# What this file does: every colour, size and space of the site. The build turns them into CSS.
+# Example: change "accent" and run "npm run build". All links, tabs and main buttons follow.
+# Do not: write a colour or a size anywhere else. The colours of the areas live in content/areas.yml.
+#
+# All numbers are pixels, unless there is another unit behind them.
+
+colours:
+  bg:          { dark: "#151412", light: "#F6F4EF" }   # page, header, tab bar
+  surface:     { dark: "#1D1C19", light: "#FFFFFF" }   # the few boxes
+  surface-2:   { dark: "#262420", light: "#EDEAE3" }   # quiet fills: code, tracks, round buttons
+  text:        { dark: "#ECE9E3", light: "#1C1B18" }   # text and titles
+  muted:       { dark: "#A39E95", light: "#67625A" }   # labels, notes, tabs that are not active
+  rule:        { dark: "#2C2A26", light: "#E3DFD6" }   # thin lines
+  control:     { dark: "#7A756C", light: "#8C867C" }   # outlines you must see: fields, rings, dashes
+  accent:      { dark: "#7DC2AE", light: "#22675A" }   # links, active tab, main button
+  accent-soft: { dark: "#1B2A25", light: "#E0ECE7" }   # behind accent: tab pill, badge, tip box
+  on-accent:   { dark: "#0E1714", light: "#FFFFFF" }   # text on an accent fill
+  warn:        { dark: "#E8B07A", light: "#8A4A10" }   # warnings
+  warn-soft:   { dark: "#2D2319", light: "#F7E9D8" }   # behind a warning
+
+# How strong a colour is when it is mixed with the page. Used for soft shapes and see-through bars.
+mix:
+  area-shape: 12%      # the soft shape of an area on the map
+  header: 88%          # the header, over the page that scrolls under it
+  tab-bar: 94%         # the tab bar on a phone
+  link-line: 40%       # the line under a link
+
+font: "'Inter', system-ui, sans-serif"
+code-font: "ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+
+type:
+  display: { size: "clamp(80px, 24vw, 120px)", line: 0.9, weight: 300, spacing: -0.04em }   # one big number
+  title:   { size: 28, line: 1.15, weight: 600, spacing: -0.02em }   # title of a section or a lesson
+  heading: { size: 20, line: 1.3,  weight: 600, spacing: -0.01em }   # sub title
+  intro:   { size: 20, line: 1.3,  weight: 400, spacing: -0.01em }   # key values, intro lines
+  body:    { size: 17, line: 1.55, weight: 400, spacing: 0 }         # text, rows, fields
+  small:   { size: 15, line: 1.45, weight: 400, spacing: 0 }         # notes, labels, tables, header tabs
+  label:   { size: 13, line: 1.55, weight: 400, spacing: 0 }         # tab bar, eyebrow, badge, names in drawings
+  code:    { size: 15, line: 1.55, weight: 400, spacing: 0, font: code }
+
+strong: 600             # the weight of titles and a rare key word
+
+space: [4, 8, 12, 16, 24, 32, 48, 64]
+
+corners:
+  box: 16
+  small: 8              # badge, field, button
+  round: 999            # pills and dots
+
+lines:
+  thin: 1               # only to split items
+  mark: 1.5             # outline of a mark and of an arrow
+  accent: 2             # active tab, eyebrow, focus ring
+  focus-gap: 3          # between a thing and its focus ring
+  icon: 1.75            # the lines of an icon
+
+sizes:
+  tap: 44               # the smallest area for a finger
+  column: 680           # the page
+  text: 544             # a line of text (32 letters wide)
+  side: 24              # space at the left and right
+  side-wide: 32         # the same, from the breakpoint
+  side-narrow: 16       # the same, on very small phones
+  header: 56
+  header-wide: 64
+  tab-bar: 60
+  tab-pill-width: 56
+  tab-pill-height: 32
+  icon: 24
+  icon-small: 18
+  chevron: 8
+  brand: 22
+  round-button: 32
+  mark: 11
+  badge: 22
+  bar-width: 160
+  bar-height: 4
+  empty-circle: 64
+  empty-icon: 28
+  card: 320             # the card on the map, from the breakpoint
+  blur: 20
+
+breakpoints:
+  wide: 720             # the only breakpoint of the layout
+  narrow: 360           # under this width the side space is smaller
+
+motion:
+  quick: 160ms          # buttons, chevrons, colours
+  view: 180ms           # a new view fades in
+  drawing: 480ms        # things that travel inside a drawing
+  curve: cubic-bezier(0.2, 0.7, 0.2, 1)
+  rise: 4               # how far a new view moves up
