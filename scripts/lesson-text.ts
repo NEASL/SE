@@ -141,6 +141,11 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
       image({ href }: Tokens.Image) {
         return fail(`there is a picture in the text: "${href}". Make a drawing in viz.ts, with the parts from site/viz/kit.ts.`);
       },
+      // An option like --pull stays in one piece. At the end of a line, a browser would cut it after the hyphens.
+      codespan({ text }: Tokens.Codespan) {
+        const words = text.split(' ').map((word) => (/^-\S{1,20}$/.test(word) ? `<span class="option">${escapeHtml(word)}</span>` : escapeHtml(word)));
+        return `<code>${words.join(' ')}</code>`;
+      },
       code({ text, lang }: Tokens.Code) {
         const [language = 'text', ...title] = (lang ?? '').split(' ');
         const name = title.join(' ') || (['bash', 'sh', 'zsh'].includes(language) ? 'Terminal' : 'Code');
