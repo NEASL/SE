@@ -2,6 +2,8 @@
 
 A calm website to learn software in small steps, from the first command to the view of a senior engineer.
 
+**Open the site: [neasl.github.io/SE](https://neasl.github.io/SE/)**
+
 - **Every lesson has 11 parts.** It starts with one clean idea, then the problem, and then it goes deeper. In each one there is something to play with.
 - **One map** shows how all topics connect. You can zoom from the areas down to every single line.
 - **You decide, the agent types.** Agents write more and more code. So each lesson trains what stays with you: what to choose, what can go wrong, and how to check.
