@@ -93,7 +93,7 @@
     - to: code-review
       word: ends with
       why: Work from an agent ends with a review, like any other change
-  place: [150, 1030]
+  place: [190, 1000]
 
 - id: postman
   title: Postman
@@ -172,7 +172,7 @@
     - to: read-code
       word: leads to
       why: To find a cause, you often read code from someone else
-  place: [490, 1060]
+  place: [460, 1070]
 
 - id: on-prem
   title: On-prem
@@ -235,7 +235,7 @@
   status: coming
   origin: inbox
   needs: [git-basics]
-  place: [190, 940]
+  place: [300, 810]
 
 - id: storybook
   title: Storybook
@@ -328,7 +328,7 @@
   status: coming
   origin: inbox
   needs: [git-basics]
-  place: [370, 910]
+  place: [270, 900]
 
 - id: lima
   title: Lima
@@ -396,7 +396,7 @@
   status: coming
   origin: inbox
   needs: [small-commits, read-code]
-  place: [340, 1000]
+  place: [330, 1010]
 
 - id: nexus
   title: Nexus Repository
@@ -470,7 +470,7 @@
     - to: trade-offs
       word: is a
       why: Choosing tests is a trade-off between safety and time
-  place: [110, 1130]
+  place: [60, 1090]
 
 - id: kubernetes
   title: Kubernetes
@@ -548,7 +548,7 @@
     - to: ci-cd
       word: protects
       why: A pipeline holds secrets, so it needs the same care as a server
-  place: [450, 820]
+  place: [460, 820]
 
 - id: docker-hardened-images
   title: Docker Hardened Images
@@ -627,7 +627,7 @@
     - to: managed-stack
       word: seen in
       why: Who runs which layer is a trade-off between control and work
-  place: [380, 1190]
+  place: [500, 1190]
 
 - id: kata-containers
   title: Kata Containers
@@ -659,7 +659,7 @@
     - to: kubernetes
       word: watches
       why: In a cluster the copies come and go, so you need logs that stay
-  place: [570, 910]
+  place: [630, 920]
 
 - id: design-note
   title: Good questions and a short design note
@@ -675,4 +675,4 @@
     - to: work-with-agents
       word: helps with
       why: A clear note is also a good task for an agent
-  place: [300, 1100]
+  place: [250, 1190]
