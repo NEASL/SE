@@ -25,11 +25,14 @@ const CHECKS: Check[] = [
   { name: 'browser', does: 'screens, access, lessons, map, progress', command: ['node_modules/@playwright/test/cli.js', 'test', '--trace', 'off'], isSlow: true },
 ];
 
+/** Only the privacy check gets the private words. The others also run code from packages, and that code must not see them. */
+const { PRIVATE_WORDS, ...env } = process.env;
+
 const run = (check: Check): Promise<Result> =>
   new Promise((done) => {
     const started = performance.now();
     let output = '';
-    const work = spawn(process.execPath, check.command);
+    const work = spawn(process.execPath, check.command, { env: check.name === 'privacy' ? { ...env, PRIVATE_WORDS } : env });
     for (const stream of [work.stdout, work.stderr]) stream.on('data', (data) => { output += data; });
     work.on('close', (code) => done({ check, isGood: code === 0, output: output.trim(), seconds: (performance.now() - started) / 1000 }));
   });
