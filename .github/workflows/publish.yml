@@ -1,0 +1,55 @@
+# Checks every push to main. When everything is green, the site goes online.
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # the button "Run workflow" on GitHub
+
+# Two pushes right after each other wait for each other, so the newest version always wins.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions: {} # each job asks only for what it needs
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # Every step from others has a fixed version: the long number is the exact commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the privacy check reads the whole history
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run check -- --strict
+        env:
+          PRIVATE_WORDS: ${{ secrets.PRIVATE_WORDS }} # the check never prints them
+          SAFARI: 1 # also test with the browser engine of iPhone and iPad
+          SITE_ORIGIN: https://${{ github.repository_owner }}.github.io
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
