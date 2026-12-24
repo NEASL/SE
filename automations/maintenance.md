@@ -25,7 +25,7 @@ Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as fa
 
 **Old sources.** Read all sources of that lesson again. Compare every fact, command and version. Run the commands again when you can. Change what is old, and then change the month in `checked`, also when nothing else changed.
 
-**Packages.** Read the change notes first. Update one package at a time, always with its exact version, and run all checks. `@types/node` follows the version of Node.js. For a step in `.github/workflows/`, change the long number and the version behind it together.
+**Packages.** Read the change notes first. Take a version only when it is at least one week old: a bad version is often found in its first days. Does it repair a security problem? Then do not wait. Update one package at a time, always with its exact version, and run all checks. `@types/node` follows the version of Node.js. For a step in `.github/workflows/`, change the long number and the version behind it together.
 
 **Path check.** Once a month, look at the whole path like a teacher. Read the titles and meanings in `content/topics.yml`, and part 7, part 8 and the second question of the last five lessons.
 

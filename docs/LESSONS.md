@@ -72,7 +72,7 @@ Each lesson adds or improves one piece. Did a fact change? Change it here too.
 2. **Short.** 8 to 12 minutes of reading, without the closed blocks. The build stops when it is longer.
 3. **At most five new terms.** Each one is explained the first time, and is in `content/terms.yml` with this lesson as its `topic`. A word that belongs to another lesson gets a link.
 4. **Honest.** Is something simpler here than in real life? A `::: simplified` box says so.
-5. **Real.** Code and commands really work, on a new computer, in the order of the text. The output is real too.
+5. **Real.** Code and commands really work: on a new computer, in the order of the text, and when you paste a whole block at once. The output is real too.
 6. **Sources.** 2 to 5 official pages, with the versions. The month goes into `checked`.
 
 ## Notes
