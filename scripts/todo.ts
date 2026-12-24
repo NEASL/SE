@@ -15,7 +15,7 @@ import { promisify } from 'node:util';
 import { CONNECTIONS, KINDS, LEVELS, PARTS, STATES, TRACKS } from '../site/names.ts';
 import type { Topic } from '../site/types.ts';
 import { checkLinks } from './check-links.ts';
-import { Problems, readAreas, readConfig, readInbox, readTopics } from './content.ts';
+import { checkInbox, Problems, readAreas, readConfig, readInbox, readTopics, readWishes } from './content.ts';
 
 const EVERY_FIFTH = 5;
 const MONTH = 30;
@@ -28,7 +28,7 @@ const problems = new Problems();
 const config = readConfig(problems);
 const areas = readAreas(problems);
 const topics = readTopics(areas, problems);
-const wishes = readInbox(areas, topics, problems);
+const wishes = readWishes(readInbox(), topics);
 problems.stopIfAny();
 const ready = topics.filter((topic) => topic.status === 'ready');
 
@@ -78,13 +78,31 @@ async function redOnGitHub(): Promise<string[]> {
 // --- The teacher -------------------------------------------------------------
 
 function lesson(): string[] {
-  const inInbox = new Set(wishes.flatMap((wish) => wish.ids));
+  const repairs = new Problems();
+  checkInbox(readInbox(), topics, repairs);
   return [
-    ...wishes.filter((wish) => wish.ids.length === 0 && !wish.isDone).map((wish) => `New wish under "${wish.track}": ${wish.words}. Make it a topic, or connect it to a topic that covers it.`),
-    ...topics.filter((topic) => topic.status === 'coming' && topic.origin === 'inbox' && !inInbox.has(topic.id)).map((topic) => `The owner took the wish for "${topic.id}" out of the inbox. Take the topic off the path.`),
+    ...repairs.list.map((repair) => `Repair the inbox. ${repair}`),
+    ...wishes.filter((wish) => wish.ids.length === 0).map((wish) => `New wish in the inbox, line ${wish.line}: ${wish.words}`),
+    ...goneWishes(),
     ...nextLessons(),
     ...noticedFor('lesson').map((line) => `From the report: ${line}`),
   ];
+}
+
+/** Topics on the path without a wish. The owner deleted the line, and maybe that was an accident. */
+function goneWishes(): string[] {
+  const wanted = new Set(wishes.flatMap((wish) => wish.ids));
+  const gone = topics.filter((topic) => topic.status === 'coming' && topic.origin === 'inbox' && !wanted.has(topic.id));
+  if (gone.length > wishes.length) return [`${gone.length} wishes are gone from the inbox at once, more than there are left. That looks like an accident. Take no topic off the path, and ask the owner.`];
+  return gone.map((topic) => `The wish for "${topic.id}" is gone from the inbox. Does no new wish mean the same? Then take the topic off the path.`);
+}
+
+/** The wishes that begin with "first:", and the lessons that must come before them. */
+function wantedFirst(): Set<string> {
+  const ids = new Set(wishes.filter((wish) => wish.isFirst).flatMap((wish) => wish.ids));
+  // The list grows during this walk, so it also finds what a need needs. It ends at a lesson that is online.
+  for (const id of ids) topics.find((topic) => topic.id === id && topic.status === 'coming')?.needs.forEach((need) => ids.add(need));
+  return ids;
 }
 
 /**
@@ -92,12 +110,13 @@ function lesson(): string[] {
  * The second lesson is chosen as if the first one were online already.
  */
 function nextLessons(): string[] {
+  const first = wantedFirst();
   const done = new Set(ready.map((topic) => topic.id));
   const lines: string[] = [];
   while (lines.length < config.lessons_per_run) {
     const open = topics.filter((topic) => !done.has(topic.id) && topic.needs.every((id) => done.has(id)));
     const mindset = (done.size + 1) % EVERY_FIFTH === 0 ? open.find((topic) => topic.area === 'mindset') : undefined;
-    const next = mindset ?? open.find((topic) => topic.track === 'now') ?? open[0];
+    const next = mindset ?? open.find((topic) => first.has(topic.id)) ?? open.find((topic) => topic.track === 'now') ?? open[0];
     if (!next) break;
     lines.push(`${lines.length === 0 ? 'Write the lesson' : 'Then write the lesson'} ${describe(next)}${mindset ? '\n     Every fifth lesson comes from Engineering mindset, and this is one.' : ''}`);
     done.add(next.id);

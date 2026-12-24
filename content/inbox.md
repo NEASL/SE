@@ -1,33 +1,41 @@
 # Inbox
-Anything to learn, in any words. One line is enough.
-Write only the topic. Never why, never where, never who.
 
-An agent turns every new line into a topic, and writes its name behind the arrow. A tick means that the lesson is online.
-Do you no longer want something? Delete the line.
+> **Anything to learn, in any words.** One line is enough.
+> **Write only the topic.** Never why, never where, never who.
+
+## New: write here
+
+
+
+
+> **How?** Write a topic or a whole question, like "What is Redis?". Typing mistakes are fine.
+> **Do you want it soon?** Begin the line with "first:".
+> **What happens then?** The next lesson run puts it on the path, and moves your line down. A tick means that the lesson is online.
+> **Do you no longer want it?** Delete its line.
 
 ## Now
 
-Tools and workflow
+### Tools and workflow
 - [ ] What is this file: `.zshrc` → zshrc
 - [ ] npm → npm
 - [ ] Nexus Cloud (Nexus Repository and Nexus Repository Cloud) → nexus
 - [ ] Lima → lima
 
-Frontend
+### Frontend
 - [ ] Bootstrap in UI → bootstrap
 - [ ] State management → state-management
 - [ ] Storybook → storybook
 
-Backend
+### Backend
 - [ ] Spring Boot as a backend → spring-boot
 - [ ] JWT token → jwt
 
-Testing
+### Testing
 - [ ] Playwright (in computer science / TypeScript) → playwright
 - [ ] Postman → postman
 - [ ] Pact and contract-driven testing → pact
 
-Containers
+### Containers
 - [x] Docker → docker
 - [ ] Alpine → alpine
 - [ ] Docker on Mac → docker-on-mac
@@ -35,7 +43,7 @@ Containers
 - [ ] Docker Hardened Images → docker-hardened-images
 - [ ] Docker in Docker → docker-in-docker
 
-Infrastructure and deployment
+### Infrastructure and deployment
 - [ ] What "on-prem" means → on-prem
 - [ ] What "managed stack applications" means in a company → managed-stack
 - [ ] Bicep → bicep
@@ -47,7 +55,7 @@ Infrastructure and deployment
 
 ## Later
 
-Engineering mindset (ideas from an agent, delete what you do not want)
+### Engineering mindset (ideas from an agent, delete what you do not want)
 - [ ] How to find the cause of a bug, not only the symptom → find-the-cause
 - [ ] How to read code that I did not write → read-code
 - [ ] Git: small changes and clean commits → small-commits

@@ -54,11 +54,23 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What else:** One lesson a day. Then the whole path is ready in six weeks and not in fourteen, but the reader cannot follow. The number is one line in `site.config.yml`.
 - **Changed on 24 December 2026:** The owner wants two lessons in every run, and decides with the runs how fast the path grows. So `lessons_per_week` is gone, and `lessons_per_run` is 2.
 
+### A wish is any line
+
+- **What:** The owner writes a word or a question into the inbox, in the browser and in any form. Every line counts, and the build on GitHub never stops because of it. An agent does the rest. Since 24 December 2026.
+- **Why:** An idea comes at any moment, often on a phone. A form with boxes and arrows would stop it. A wrong sign must not make a wish disappear, so `tests/inbox.spec.ts` tries many of them.
+- **What else:** A form in the Issues of GitHub. It looks nicer, but it is one more place, and strangers can write there.
+
 ### The rules for commit messages are for agents
 
 - **What:** Every commit made with Git has no link, no co-author and no word about AI in its message. In a commit from the website of GitHub, the check looks only for private things. Since 24 December 2026.
 - **Why:** The owner adds wishes there. Nothing can warn them before the commit, and a public commit cannot change later. So a harmless word like "asp.net" would keep the check red forever.
 - **What else:** Tell the owner to never touch the message. That works until somebody forgets it.
+
+### New wishes take their normal place
+
+- **What:** A new wish gets its place by what it needs and by its level. Only a line that begins with `first:` jumps ahead, together with what it needs. Since 24 December 2026.
+- **Why:** The path stays without gaps. And the owner can still get an answer soon, with one word.
+- **What else:** Every new wish comes first. Then a day with ten ideas stops the path for a week.
 
 ### Two licences
 
@@ -174,3 +186,11 @@ These topics were not in the inbox. Each one closes a gap:
 | Images and registries | Nexus and Kubernetes get images from a registry |
 | Infrastructure as code | Bicep is one tool for this idea |
 | CI/CD pipelines | They connect the code, the tests, the images and the servers |
+
+## What a wish means
+
+Some wishes can mean more than one thing. Each line here says what an agent understood. Is it wrong? Tell an agent, or change the `hint` in `content/topics.yml`.
+
+- **Nexus Cloud:** the store for packages from Sonatype. Not the network switches with the same name.
+- **Managed stack applications:** the words have no fixed meaning. So the lesson asks who looks after which layer of an app.
+- **Bootstrap in UI:** the CSS framework. Not the start of an app, which has the same name.

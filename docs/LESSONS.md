@@ -83,7 +83,7 @@ A note is smaller than a lesson. The title is one question. The text is an answe
 
 ## Topics and the map
 
-The meaning of every word is at the top of `content/topics.yml`. Does a topic have a `hint`? Follow it, because it often holds a choice of the owner. Three more rules:
+The meaning of every word is at the top of `content/topics.yml`. Does a topic have a `hint`? Follow it, because it often holds a question or a choice of the owner. Three more rules:
 
 1. `needs` holds only the step right before the topic, so the map stays clean.
 2. `related` says in one sentence why two topics work together. The word on the line is one to three words long.

@@ -17,18 +17,21 @@ Otherwise read `AGENTS.md`, then `docs/LESSONS.md`, then this file. For the firs
 
 ## 1. New wishes
 
-For each new wish in the inbox:
+The owner writes them in the browser, in `content/inbox.md` under "New: write here". A wish is a word or a whole question, often with typing mistakes. For each one:
 
-1. Does a topic cover it already? Then write the arrow and the id behind the wish, like `→ docker`.
-2. Is it new? `npm run new -- <area> <id> <level> topic` adds it to `content/topics.yml`, with a free place on the map. Fill in the title, the meaning and the connections. Then move it to its best place on the path, and write the arrow.
-3. Is it not clear? Take the most likely meaning, and write it as `hint` into the topic. Tell the owner what you chose.
-4. Does it look private, like a name or a company? Do not use it. Ask the owner to take it out, and do not repeat the words.
+1. **Understand it.** Is it not clear? Take the most likely meaning. Write one line about it in "What a wish means" in `docs/DECISIONS.md`, and tell the owner.
+2. **Does a topic cover it already?** Then the question still needs its answer. Is the lesson not written yet? Add the question to the `hint` of the topic. Is the lesson online, but without this answer? Write a note, see "Notes" in `docs/LESSONS.md`. Then go to step 4.
+3. **Is it new?** `npm run new -- <area> <id> <level> topic` adds it to `content/topics.yml`, with a free place on the map. Fill in the meaning and the connections, and move it to its best place on the path. The title is a short name. The question of the owner goes into the `hint`, so the lesson answers it. Two big ideas in one question become two topics.
+4. **Move the line down** to its area under "Now", or under "Later" when the owner says later. Every word stays as it is, also the mistakes. Add only the box and the arrow, like `- [ ] waht is redis → redis`. With two topics: `→ redis, cache`. The place to write stays, with its empty lines.
+5. **Does it look private,** like a name or a company? Then do not use it. Ask the owner to take it out, and do not repeat the words.
 
-Do this in its own commit. You never add a topic that nobody asked for.
+**A wish is gone?** The owner does not want it any more, so take its topic off the path. Does another topic need it? Then it stays as a bridge: `origin: bridge`.
+
+All this is one commit. Push it, and run `npm run todo -- lesson` once more, because a new wish can change which lessons come next. You never add a topic that nobody asked for.
 
 ## 2. The lessons
 
-`todo` chose them by the rules. What a lesson needs is ready, and Now comes before Later. Every fifth lesson is about the engineering mindset. The owner sets how many lessons one run writes: `lessons_per_run` in `site.config.yml`.
+`todo` chose them by the rules. What a lesson needs is ready, and Now comes before Later. A wish with "first:" comes before the others, together with what it needs. Every fifth lesson is about the engineering mindset. The owner sets how many lessons one run writes: `lessons_per_run` in `site.config.yml`.
 
 **Write one lesson completely, from step 1 to the push. Only then begin the next one.** Would the next one be weaker, because this run is long already? Then stop, and say so. The next run takes it. Never ask `todo` for more lessons after these.
 
@@ -39,7 +42,7 @@ Do this in its own commit. You never add a topic that nobody asked for.
 5. **Write** as `docs/LESSONS.md` says: the idea, the problem, the old ways, why this won, and then deeper step by step.
 6. **Run every command yourself,** in the order of the lesson, in an empty folder. Copy the real output. Can this machine not run it? Say so in the lesson, and name the source.
 7. **Build "See it"** in `viz.ts`: one idea, and something that surprises the reader a little.
-8. **Connect it:** the terms, the lines in `content/topics.yml`, and part 9. Then set `status: ready`, `checked` and `added`. Then tick the wish.
+8. **Connect it:** the terms, the lines in `content/topics.yml`, and part 9. Then set `status: ready`, `checked` and `added`. Read the wish once more: does the lesson answer it? Then tick it.
 
 ## 3. Is it good enough?
 

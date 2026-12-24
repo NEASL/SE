@@ -4,7 +4,7 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { isNode, LineCounter, parseDocument } from 'yaml';
 import { isIcon } from '../site/icons/icons.ts';
-import type { Area, Config, Term, Topic } from '../site/types.ts';
+import type { Area, Config, Term, Topic, Track } from '../site/types.ts';
 
 type Path = (string | number)[];
 type YamlFile = { file: string; data: any; line: (path: Path) => number };
@@ -234,32 +234,64 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
 
 // --- content/inbox.md --------------------------------------------------------
 
-export type Wish = { words: string; track: string; isDone: boolean; ids: string[] };
+export const INBOX = 'content/inbox.md';
+
+/** One line from the owner. An agent adds the arrow with the topics, and the tick. */
+export type Wish = { line: number; words: string; list: 'new' | Track; isFirst: boolean; ids: string[]; isDone: boolean };
+
+/** The titles in the inbox, and the list that begins there. Inside "Now" and "Later", a title with "###" is the name of an area. */
+const INBOX_TITLES: Record<string, Wish['list']> = { '# Inbox': 'new', '## New: write here': 'new', '## Now': 'now', '## Later': 'later' };
+
+/** What an agent writes behind a wish: "→ docker", or "→ docker, npm". */
+const ARROW = /→\s*([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)$/;
 
 /**
- * Reads the wishes of the owner. Any line is good: "- [ ] Podman", "- Podman" or "Podman".
- * An agent writes "→ podman" behind a wish when its topic is on the path, and ticks it when the lesson is online.
+ * Finds the wishes. The owner writes them in a browser, so every line is good: "Redis", "- Redis" or a whole question.
+ * Nothing gets lost: a wish in the wrong place, or a title that somebody changed, counts as a wish too. Then an agent looks at it.
+ * An explanation is not a wish. It starts with "> **" and ends with a full stop.
  */
-export function readInbox(areas: Area[], topics: Topic[], problems: Problems): Wish[] {
-  const file = 'content/inbox.md';
+export function readWishes(text: string, topics: Topic[]): Wish[] {
   const wishes: Wish[] = [];
-  let track = '';
-  readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
-    if (line.startsWith('#')) {
-      track = line.startsWith('## ') ? line.slice(3).trim().toLowerCase() : '';
-      return;
-    }
-    const [, tick = '', words = '', after = ''] = /^\s*(?:[-*]\s+)?(?:\[(.)\]\s*)?(.*?)(?:\s*→\s*(.*))?$/.exec(line)!;
-    const isAreaName = !line.trim().startsWith('-') && areas.some((area) => words.startsWith(area.name));
-    if (!track || !words.trim() || isAreaName) return;
+  let list: Wish['list'] = 'new';
+  text.split('\n').map((line) => line.trim()).forEach((line, index) => {
+    const nextList = INBOX_TITLES[line];
+    if (nextList) list = nextList;
+    if (nextList || (list !== 'new' && line.startsWith('### ')) || /^> \*\*.+\.$/.test(line)) return;
 
-    const wish = { words, track, isDone: tick.toLowerCase() === 'x', ids: after.split(',').map((id) => id.trim()).filter(Boolean) };
-    wishes.push(wish);
-    const found = wish.ids.map((id) => topics.find((topic) => topic.id === id));
-    if (found.includes(undefined)) problems.add(file, index + 1, `"→ ${after}" leads to a topic that does not exist.`);
-    else if (found.length > 0 && wish.isDone !== found.every((topic) => topic!.status === 'ready')) problems.add(file, index + 1, wish.isDone ? 'this line has a tick, but the lesson is not online yet.' : 'the lesson is online, so tick this line: "- [x]".');
+    const [, tick = '', words = ''] = /^(?:[-*+]\s+)?(?:\[([ x]?)\]\s*)?(.*)$/i.exec(line)!;
+    if (!/[\p{L}\p{N}]/u.test(words)) return;
+
+    // An arrow counts only when all its topics exist. If not, it is a part of what the owner wrote.
+    const ids = ARROW.exec(words)?.[1]!.split(/\s*,\s*/) ?? [];
+    const allExist = ids.every((id) => topics.some((topic) => topic.id === id));
+    wishes.push({ line: index + 1, words, list, isFirst: /^\P{L}*first\s*:/iu.test(words), ids: allExist ? ids : [], isDone: tick.toLowerCase() === 'x' });
   });
   return wishes;
+}
+
+export const readInbox = (): string => (existsSync(INBOX) ? readFileSync(INBOX, 'utf8') : '');
+
+/** Compares the inbox with the topics: the titles, the place of a line, its tick, and Now or Later. Each message says what to do. */
+export function checkInbox(text: string, topics: Topic[], problems: Problems): void {
+  const lines = text.split('\n').map((line) => line.trim());
+  const gone = Object.keys(INBOX_TITLES).filter((title) => !lines.includes(title));
+  for (const title of gone) problems.add(INBOX, undefined, `the title "${title}" is gone. Write it again at its old place. This shows the old versions: git log -p ${INBOX}`);
+  if (gone.length > 0) return; // without the titles, nobody can say which line belongs to which list
+
+  const wishes = readWishes(text, topics);
+  for (const { line, words, list, ids, isDone } of wishes) {
+    if (list !== 'new' && ids.length === 0 && ARROW.test(words)) problems.add(INBOX, line, 'the arrow leads to a topic that does not exist.');
+    if (ids.length === 0) continue; // a new wish, and `todo` tells the teacher
+    const isOnline = ids.every((id) => topics.some((topic) => topic.id === id && topic.status === 'ready'));
+    if (list === 'new') problems.add(INBOX, line, 'this wish has its topic. So move the line down, to "Now" or "Later".');
+    if (isOnline && !isDone) problems.add(INBOX, line, 'the lesson is online, so tick this line: "- [x]".');
+    if (isDone && !isOnline) problems.add(INBOX, line, 'this line has a tick, but its lesson is not online yet. So take the tick away: "- [ ]".');
+  }
+  for (const topic of topics) {
+    const own = wishes.filter((wish) => wish.list !== 'new' && wish.ids.includes(topic.id));
+    const wish = own.find((item) => item.list === 'now') ?? own[0];
+    if (wish && wish.list !== topic.track) problems.add(INBOX, wish.line, `this wish is in the list "${wish.list}". So write "track: ${wish.list}" at "${topic.id}" in content/topics.yml.`);
+  }
 }
 
 // --- content/terms.yml -------------------------------------------------------

@@ -25,7 +25,7 @@ import { startPage } from '../site/pages/start.ts';
 import { termsPage } from '../site/pages/terms.ts';
 import type { Site, Theme, Topic } from '../site/types.ts';
 import type { SeeIt } from '../site/viz/kit.ts';
-import { Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
+import { checkInbox, Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
 import { lessonProblems, vizProblems } from './lesson-form.ts';
 import { countWords, createRenderer, type LessonText } from './lesson-text.ts';
@@ -43,7 +43,9 @@ const config = readConfig(problems);
 const areas = readAreas(problems);
 const topics = readTopics(areas, problems);
 const terms = readTerms(topics, problems);
-readInbox(areas, topics, problems);
+// Does the inbox agree with the topics? An agent repairs it at once. But when the owner writes a wish on the website,
+// only GitHub builds, and a wish must never stop a new version. The next agent does the rest.
+if (!process.env.GITHUB_ACTIONS) checkInbox(readInbox(), topics, problems);
 const tokens = readTokens(problems);
 problems.stopIfAny();
 

@@ -9,6 +9,16 @@ A calm website to learn software in small steps, from the first command to the v
 - **You decide, the agent types.** Agents write more and more code. So each lesson trains what stays with you: what to choose, what can go wrong, and how to check.
 - **Your progress stays in your browser.** There is no login, no tracking, and nothing from other servers.
 
+## Add something to learn
+
+This is for the owner. It works in every browser, also on a phone.
+
+1. **[Open the inbox](https://github.com/NEASL/SE/edit/main/content/inbox.md)** for editing.
+2. Write a topic or a whole question under "New: write here", one on each line. Typing mistakes are fine.
+3. Press **Commit changes...**, and then **Commit changes**.
+
+The next lesson run puts it on the path. Do you want it soon? Begin the line with `first:`.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 22.18 or newer.
@@ -26,8 +36,9 @@ You do not need to read code for this. Each file explains itself in its first li
 
 | I want to | File | Example |
 |---|---|---|
-| Learn something new | `content/inbox.md` | Add the line `- [ ] Redis` under Now or Later |
+| Learn something new | `content/inbox.md` | Write `What is Redis?` under "New: write here" |
 | Not learn something | `content/inbox.md` | Delete its line |
+| Learn it later, or now | `content/inbox.md` | Move its line to the other list |
 | Change the order | `content/topics.yml` | Move a topic up, and it moves up on the path |
 | Say what a lesson should show | `content/topics.yml` | Add `hint: Show it with two shops` to the topic |
 | Rename or colour an area | `content/areas.yml` | Change `name: Containers` |
@@ -65,7 +76,7 @@ site/          how the site looks and works: pages, styles, scripts, map
   names.ts     every name that stands in more than one place
   viz/         the kit of parts for all drawings
 scripts/       the build, the checks and the small helpers
-tests/         what a real browser checks
+tests/         what a real browser checks, and how the inbox is read
 automations/   the three roles that keep the site growing and clean
 docs/          how a good lesson works, the design, the decisions and the log
 ```
