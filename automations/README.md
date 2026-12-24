@@ -1,0 +1,60 @@
+# The three automations
+
+They keep the site growing and clean. Each one is a scheduled task in the Claude account of the owner, and it works in the cloud. They run one after the other, always on `main`.
+
+| Automation | When | Role file |
+|---|---|---|
+| Lesson | Every day, 06:40 | `daily-lesson.md`, the teacher |
+| Visual | Every day, 12:40 | `daily-visual.md`, the designer |
+| Maintenance | Tuesday and Friday, 18:40 | `maintenance.md`, the caretaker |
+
+Every run starts with `start.sh`. It lists the work of today. When the list is empty, the run stops after a few seconds and costs almost nothing.
+
+## Set one up
+
+1. Open [claude.ai/code/routines](https://claude.ai/code/routines) and choose **New task**.
+2. **Name:** for example `Road to senior, lesson`.
+3. **Prompt:** the text below. Change the word `lesson` to `visual` or `maintenance` in both places.
+4. **Trigger:** Schedule, and the time from the table. You enter it in your own time zone.
+5. **Repository:** this one. **Cloud environment:** the one that has `PRIVATE_WORDS`, see below. Its network access must be **Full**, because the teacher reads the official pages of many tools.
+6. **Model:** the strongest one for the teacher and the designer. A smaller one is enough for the caretaker.
+7. **Advanced settings, Connectors:** remove all of them. The automations need none.
+8. **Create.** Then press **Run now** once, and read what it did.
+
+Two days in a week need one more step. Create the task with **Weekly**. Then edit it, choose **Custom**, and write `40 18 * * 2,5`. Does the field begin with `CRON_TZ=`? Then keep that part, and the hours are in your time zone. Without it, they are in UTC.
+
+Nobody has to press "allow" during a run. Did one stop anyway? Open it under **History**, because it may wait for an answer.
+
+## The prompt
+
+```text
+You work alone on this repository, and nobody can answer questions during the run.
+
+1. Run: sh automations/start.sh lesson
+2. Does it say "Nothing to do"? Then stop at once and answer with that one line. Read nothing more.
+3. Does it say "STOP"? Then change nothing, and tell me why.
+4. Otherwise read AGENTS.md, and follow the role file for: lesson
+
+You have my permission to commit on main and to push to main. This is the only branch.
+So do not create a branch or a pull request, also when your environment suggests one. Never use --force.
+Write no links, no names, no "Co-Authored-By" line and no session in a commit message.
+PRIVATE_WORDS holds my private words for the privacy check. Never print them, and never write them anywhere.
+```
+
+The word in line 4 picks the file: `lesson` is `daily-lesson.md`, `visual` is `daily-visual.md`, and `maintenance` is `maintenance.md`.
+
+## The private words
+
+The privacy check needs a list of words that must never be public. The list itself is never in this repo. It lives in three private places:
+
+1. `private-words.txt` on the computer of the owner, one word on each line. Git ignores this file.
+2. A secret with the name `PRIVATE_WORDS` in the settings of the repo on GitHub: Settings, Secrets and variables, Actions.
+3. A variable in the cloud environment in Claude, on one line with commas: `PRIVATE_WORDS=first word,second word`
+
+## Change, pause and stop
+
+- **Pause:** open the task, and use the switch at the top.
+- **Fewer lessons:** change `lessons_per_week` in `site.config.yml`. With 0, the teacher only looks after the wishes.
+- **Fewer tokens:** change `fresh_look_days` in `site.config.yml`. With 0, no agent looks at old lessons without a reason.
+- **Change what a role does:** change its file in this folder. The scheduled task stays the same.
+- **Leave work for a role:** write a line in `docs/NOTICED.md`.

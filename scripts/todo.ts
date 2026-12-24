@@ -1,0 +1,162 @@
+// What is there to do today? Every automation asks this first:  npm run todo -- lesson
+//
+//   lesson        the teacher: new wishes, and the next lesson
+//   visual        the designer: drawings and the map
+//   maintenance   the caretaker: everything that gets old or breaks
+//
+// The answer costs almost nothing: a few lines, the most important first. When there is no work, it says so,
+// and the run stops. So an automation never works only to look busy.
+//
+// It remembers nothing. It reads the content, the shared report (docs/NOTICED.md) and the log (docs/LOG.md).
+
+import { execFile } from 'node:child_process';
+import { globSync, readFileSync } from 'node:fs';
+import { promisify } from 'node:util';
+import { checkLinks } from './check-links.ts';
+import { Problems, readAreas, readConfig, readInbox, readTopics } from './content.ts';
+
+const EVERY_FIFTH = 5;
+const MONTH = 30;
+const MOST_LOG_ENTRIES = 60;
+
+const TODAY = new Date(process.env.TODAY ?? Date.now()); // TODAY=2027-01-31 shows what comes later
+const daysSince = (day: string): number => Math.floor((TODAY.getTime() - new Date(day).getTime()) / 86_400_000);
+
+const problems = new Problems();
+const config = readConfig(problems);
+const areas = readAreas(problems);
+const topics = readTopics(areas, problems);
+const wishes = readInbox(areas, topics, problems);
+problems.stopIfAny();
+const ready = topics.filter((topic) => topic.status === 'ready');
+
+/** Runs a program and returns what it prints, also when it ends with an error. */
+const run = (program: string, args: string[]): Promise<string> =>
+  promisify(execFile)(program, args, { maxBuffer: 1024 ** 3 }).then(({ stdout }) => stdout, (error) => error.stdout ?? '');
+
+// --- The shared report and the log -------------------------------------------
+
+/** The open lines for one role. They look like this: "- [visual] docker: what is wrong, and why it matters" */
+const noticedFor = (role: string): string[] =>
+  readFileSync('docs/NOTICED.md', 'utf8').split('\n').filter((line) => line.startsWith(`- [${role}] `)).map((line) => line.slice(`- [${role}] `.length));
+
+/** The owner answers a question behind the arrow at the end of its line. */
+const isAnswered = (line: string): boolean => /→\s*\S/.test(line);
+
+/** One line for each run: "- 2026-12-24, lesson: what changed" */
+const log = [...readFileSync('docs/LOG.md', 'utf8').matchAll(/^- (\d{4}-\d{2}-\d{2}), ([\w ]+): (.+)$/gm)].map(([, day, role, text]) => ({ day: day!, role: role!, text: text! }));
+
+/** Some work comes back after some days. The log says when it happened last. */
+const isDue = (work: string, days: number, role?: string): boolean =>
+  days > 0 && !log.some((entry) => (!role || entry.role === role) && entry.text.includes(work) && daysSince(entry.day) < days);
+
+/** One older lesson to look at again. Every lesson gets its turn. */
+function freshLook(role: string): string[] {
+  const days = config.fresh_look_days;
+  const older = ready.filter((topic) => daysSince(topic.added!) >= days);
+  if (older.length === 0 || !isDue('Fresh look', days, role)) return [];
+  const lesson = older[Math.floor(TODAY.getTime() / 86_400_000 / days) % older.length]!;
+  return [`Fresh look at "${lesson.id}". Is one thing clearly better in another way? Then change it. If not, change nothing. Write "Fresh look at ${lesson.id}" in the log, in both cases.`];
+}
+
+// --- GitHub ------------------------------------------------------------------
+
+/** When the check on GitHub is red, the new version is not online. Without an answer from GitHub, the list goes on. */
+async function redOnGitHub(): Promise<string[]> {
+  const [, repo] = /([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/.exec(await run('git', ['remote', 'get-url', 'origin'])) ?? [];
+  const answer = await run('gh', ['api', `repos/${repo}/actions/runs?branch=main&status=completed&per_page=1`]);
+  try {
+    const [last] = JSON.parse(answer).workflow_runs;
+    return last?.conclusion === 'failure' ? [`FIRST OF ALL: the last check on GitHub is red, so the site is not up to date. Run "npm run check" here. To see the reason there: gh api repos/${repo}/actions/runs/${last.id}/jobs`] : [];
+  } catch {
+    return [];
+  }
+}
+
+// --- The teacher -------------------------------------------------------------
+
+function lesson(): string[] {
+  const inInbox = new Set(wishes.flatMap((wish) => wish.ids));
+  return [
+    ...wishes.filter((wish) => wish.ids.length === 0 && !wish.isDone).map((wish) => `New wish under "${wish.track}": ${wish.words}. Make it a topic, or connect it to a topic that covers it.`),
+    ...topics.filter((topic) => topic.status === 'coming' && topic.origin === 'inbox' && !inInbox.has(topic.id)).map((topic) => `The owner took the wish for "${topic.id}" out of the inbox. Take the topic off the path.`),
+    ...nextLesson(),
+    ...noticedFor('lesson').map((line) => `From the report: ${line}`),
+  ];
+}
+
+/** What it needs is ready, Now comes before Later, and a low level comes before a high one. */
+function nextLesson(): string[] {
+  const thisWeek = ready.filter((topic) => daysSince(topic.added!) < 7).length;
+  if (thisWeek >= config.lessons_per_week) return [];
+  const open = topics.filter((topic) => topic.status === 'coming' && topic.needs.every((id) => ready.some((other) => other.id === id)));
+  const mindset = (ready.length + 1) % EVERY_FIFTH === 0 ? open.find((topic) => topic.area === 'mindset') : undefined;
+  const next = mindset ?? open.find((topic) => topic.track === 'now') ?? open[0];
+  if (!next) return [];
+  const together = [...next.related.map((link) => link.to), ...topics.filter((topic) => topic.related.some((link) => link.to === next.id)).map((topic) => topic.id)];
+  const after = topics.filter((topic) => topic.needs.includes(next.id)).map((topic) => topic.id);
+  const list = (ids: string[]) => ids.join(', ') || 'nothing';
+  return [`Write the lesson "${next.title}": npm run new -- ${next.area} ${next.id}\n     Level ${next.level}. Learn first: ${list(next.needs)}. Together with: ${list(together)}. Comes after: ${list(after)}.${mindset ? '\n     This is the fifth lesson, so it comes from Engineering mindset.' : ''}${next.hint ? `\n     Hint: ${next.hint}` : ''}`];
+}
+
+// --- The designer ------------------------------------------------------------
+
+function visual(): string[] {
+  const lines = noticedFor('visual').map((line) => `From the report: ${line}`);
+  return lines.length > 0 ? lines : freshLook('visual');
+}
+
+// --- The caretaker -----------------------------------------------------------
+
+async function maintenance(): Promise<string[]> {
+  const [links, audit, updates] = await Promise.all([checkLinks(), run('npm', ['audit', '--json']), isDue('Packages', MONTH) ? findUpdates() : []]);
+  const danger = JSON.parse(audit || '{}').metadata?.vulnerabilities?.total ?? 0;
+  const old = ready.filter((topic) => daysSince(`${topic.checked}-01`) > 6 * MONTH);
+  const work = [
+    ...(danger > 0 ? [`npm audit names ${danger} security problems in the packages. Update them now.`] : []),
+    ...links.gone.map((line) => `Dead link: ${line}`),
+    ...noticedFor('owner').filter(isAnswered).map((line) => `The owner answered. Do it, and take the line out of the report: ${line}`),
+    ...noticedFor('maintenance').map((line) => `From the report: ${line}`),
+    ...old.map((topic) => `Read the sources of "${topic.id}" again. The last time was ${topic.checked}.`),
+    ...(updates.length > 0 ? [`Packages. There are newer versions: ${updates.join(', ')}. Write "Packages" in the log.`] : []),
+    ...(isDue('Path check', MONTH) ? ['Path check. Is the path still the shortest way to think like a senior? See automations/maintenance.md. Write "Path check" in the log.'] : []),
+    ...(log.length > MOST_LOG_ENTRIES ? [`docs/LOG.md has ${log.length} entries. Move the oldest ${log.length - MOST_LOG_ENTRIES} to docs/log/<year>.md.`] : []),
+  ];
+  return work.length > 0 ? work : freshLook('maintenance');
+}
+
+/** Newer versions of the npm packages, and of the steps that GitHub runs. */
+async function findUpdates(): Promise<string[]> {
+  const node = process.versions.node.split('.')[0];
+  const outdated = JSON.parse((await run('npm', ['outdated', '--json'])) || '{}') as Record<string, { current: string; latest: string }>;
+  const packages = Object.entries(outdated)
+    .filter(([name, { latest }]) => name !== '@types/node' || latest.startsWith(`${node}.`)) // the types follow the version of Node.js
+    .map(([name, { current, latest }]) => `${name} ${current} to ${latest}`);
+
+  const steps = [...globSync('.github/workflows/*.yml').map((file) => readFileSync(file, 'utf8')).join('\n').matchAll(/uses: ([\w-]+\/[\w-]+)@\w+ # v([\d.]+)/g)];
+  const newer = await Promise.all(steps.map(async ([, name, version]) => {
+    const tags = [...(await run('git', ['ls-remote', '--tags', `https://github.com/${name}`])).matchAll(/^(\w{40})\s+refs\/tags\/v(\d+\.\d+\.\d+)(\^\{\})?$/gm)];
+    const latest = tags.sort((a, b) => a[2]!.localeCompare(b[2]!, 'en', { numeric: true }) || (a[3] ? 1 : -1)).at(-1);
+    return latest && latest[2] !== version ? [`${name} v${version} to v${latest[2]} (${latest[1]})`] : [];
+  }));
+  return [...packages, ...new Set(newer.flat())];
+}
+
+// --- The answer --------------------------------------------------------------
+
+const roles: Record<string, () => string[] | Promise<string[]>> = { lesson, visual, maintenance };
+const role = process.argv[2] ?? '';
+if (!roles[role]) {
+  console.error(`Say who asks: npm run todo -- ${Object.keys(roles).join(' | ')}`);
+  process.exit(1);
+}
+
+const [red, work] = await Promise.all([redOnGitHub(), roles[role]()]);
+const all = [...red, ...work];
+if (all.length === 0) {
+  console.log('Nothing to do. Stop here: read nothing more, change nothing, write nothing.');
+} else {
+  console.log(all.map((line, index) => `${index + 1}. ${line}`).join('\n'));
+  const waiting = noticedFor('owner').filter((line) => !isAnswered(line));
+  if (waiting.length > 0) console.log(`\nThese lines wait for the owner. Name them in your summary:\n${waiting.map((line) => `   ${line}`).join('\n')}`);
+}
