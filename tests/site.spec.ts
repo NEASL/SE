@@ -90,8 +90,8 @@ test.describe('without JavaScript', () => {
 
   test('a lesson shows its drawing, and the map is a list', async ({ page }) => {
     await page.goto(`lessons/${LESSONS[0]}/`);
-    await expect(page.locator('.see-it .d-stage')).toBeVisible();
-    await expect(page.locator('.see-it-words')).not.toBeEmpty();
+    await expect(page.locator('.see-it .d-stage').first()).toBeVisible();
+    await expect(page.locator('.see-it-words, .step-words').first()).not.toBeEmpty();
     await page.goto('map/');
     await expect(page.locator('.map-item').first()).toBeVisible();
   });

@@ -66,5 +66,5 @@ const lesson = document.querySelector<HTMLElement>('[data-lesson]');
 if (lesson) setUpLesson(lesson);
 setUpLists();
 
-const seeIt = document.querySelector<HTMLElement>('[data-see-it]');
+const seeIt = document.querySelector<HTMLElement>('.see-it');
 if (seeIt) void setUpSeeIt(seeIt);

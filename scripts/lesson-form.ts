@@ -7,6 +7,7 @@
 
 import { marked, type Token, type Tokens } from 'marked';
 import { CONNECTIONS, PARTS, SUB_TITLES, type PartId } from '../site/names.ts';
+import type { Sequence } from '../site/viz/kit.ts';
 import { countSentences } from './content.ts';
 
 /** Part 7 asks the same six questions in every lesson. The lesson holds only the answers. */
@@ -261,6 +262,7 @@ export const EMPTY_LESSON = `${PARTS.map(({ id, title }) => `## ${title}\n\n${FO
 export const EMPTY_VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
 //
 // The idea of "See it": <one sentence>
+// <choose: "seeIt" when the reader changes something, or "sequence" when things happen one after the other, like in tests/demo.ts>
 
 import { arrow, box, figure, flow, seeIt } from '../../../../site/viz/kit.ts';
 
@@ -292,6 +294,18 @@ const hintLeft = (text: string, hints: string[]): string[] => {
 
 /** The types check the form of the drawings. So here we only look for hints. */
 export const vizProblems = (code: string): string[] => hintLeft(code, EMPTY_VIZ.match(/<[a-z][^<>]*>/g)!);
+
+/** The reader wants to keep a sequence in the head. So it has a few steps, and each one shows something new. */
+export function sequenceProblems({ steps }: Sequence): string[] {
+  const problems = isBetween(3, 7, steps.length) ? [] : [`the sequence has ${steps.length} steps. It needs 3 to 7, so the reader can keep them in the head.`];
+  steps.forEach(({ name, drawing, words }, index) => {
+    const step = `step ${index + 1}, "${name}"`;
+    if (/[.!?:]$/.test(name)) problems.push(`${step}: write the name without a sign at the end. The page adds a full stop.`);
+    if (countSentences(words) > 2) problems.push(`${step}: the words have more than two sentences. Keep the two best ones, or make two steps.`);
+    if (index > 0 && drawing.html === steps[index - 1]!.drawing.html) problems.push(`${step}: the drawing is the same as in the step before. The reader must see what happens.`);
+  });
+  return problems;
+}
 
 /** Compares lesson.md with the form. Returns everything that is different, in words. */
 export function lessonProblems(text: string): string[] {

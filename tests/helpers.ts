@@ -1,6 +1,9 @@
 // What the tests share: the screen sizes, and a few small helpers.
 
 import { expect, test as plainTest, type Page } from '@playwright/test';
+import { sequenceBox } from '../site/pages/see-it.ts';
+import { DEMO } from './demo.ts';
+import { MODEL } from './pages.ts';
 
 /** Phones, a split screen, an iPad in both directions, a computer, and a phone on its side. */
 export const SIZES: [width: number, height: number][] = [[320, 640], [390, 844], [600, 960], [820, 1180], [1180, 820], [1440, 900], [844, 390]];
@@ -38,6 +41,17 @@ export class Report {
 export const setTheme = (page: Page, theme: string): Promise<void> => page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
 
 export const openAllBlocks = (page: Page): Promise<void> => page.evaluate(() => document.querySelectorAll('details').forEach((block) => { block.open = true; }));
+
+/** Opens the model lesson, but with the sequence of demo.ts in its "See it". So the tests do not need a lesson that has one. */
+export async function openDemo(page: Page): Promise<void> {
+  const box = sequenceBox(DEMO, 180).html;
+  await page.route(`**/${MODEL}`, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/<div class="see-it"[\s\S]*?(?=<\/section>)/, () => box);
+    await route.fulfill({ response, body });
+  });
+  await page.goto(MODEL);
+}
 
 /** Remembers what the page copies. A test may not read the real clipboard in every browser. */
 export async function watchClipboard(page: Page): Promise<() => Promise<string>> {

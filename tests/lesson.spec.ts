@@ -1,8 +1,8 @@
-// Every lesson: its 11 parts, the box where the reader plays, the words with a meaning, the copy buttons, and paper.
+// Every lesson: its 11 parts, the words with a meaning, the copy buttons, and paper. "See it" has its own tests in see-it.spec.ts.
 
 import { expect } from '@playwright/test';
 import { PARTS } from '../site/names.ts';
-import { openAllBlocks, Report, test, watchClipboard, whatDoesNotFit } from './helpers.ts';
+import { openAllBlocks, test, watchClipboard } from './helpers.ts';
 import { LESSONS } from './pages.ts';
 
 for (const id of LESSONS) {
@@ -24,49 +24,6 @@ for (const id of LESSONS) {
       await expect(title).toBeInViewport({ ratio: 1 });
       expect((await title.boundingBox())!.y, `"${part.title}" is not under the header`).toBeGreaterThanOrEqual(header.height);
     }
-  });
-
-  test(`${id}: every button of "See it" answers`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto(address);
-    const box = page.locator('.see-it');
-    const buttons = box.locator('[data-control]');
-    const now = async () => `${await box.locator('.d-stage').innerHTML()} ${await box.locator('.see-it-words').textContent()}`;
-    const first = await now();
-    const report = new Report();
-    const silent = new Set(await buttons.allTextContents());
-
-    // Three rounds, forward and back, so the drawing also comes in unusual states.
-    const order = [...Array(await buttons.count()).keys()];
-    for (const at of [...order, ...order.toReversed(), ...order]) {
-      const button = buttons.nth(at);
-      const label = (await button.textContent())!;
-      const before = await now();
-      await button.click();
-      if ((await now()) !== before) silent.delete(label);
-      report.add(`after "${label}"`, await whatDoesNotFit(page));
-      await expect(button, 'the button keeps the focus').toBeFocused();
-    }
-    report.expectNothing();
-    expect([...silent], 'buttons that never change anything').toEqual([]);
-
-    await box.locator('[data-again]').click();
-    expect(await now(), '"Start again" brings the first drawing back').toBe(first);
-  });
-
-  test(`${id}: "See it" also works with movement and with the keyboard`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(address);
-    const words = page.locator('.see-it-words');
-    const before = await words.textContent();
-    let after = before;
-    for (const button of await page.locator('[data-control]').all()) {
-      if (after !== before) break; // in a switch, the first button is on already, so only the next one can change something
-      await button.focus();
-      await page.keyboard.press('Enter');
-      after = await words.textContent();
-    }
-    expect(after, 'the words after a key').not.toBe(before);
   });
 
   test(`${id}: every word opens its meaning on the screen`, async ({ page }) => {

@@ -4,7 +4,7 @@ import { html, type Html } from '../html.ts';
 import { icon, mark } from '../icons/icons.ts';
 import { CONNECTIONS, END_BUTTONS, KINDS, PARTS, STATES, SUB_TITLES, TABS, type Part, type PartId } from '../names.ts';
 import type { Term, Topic } from '../types.ts';
-import { arrow, box, figure, flow, part, stack, type SeeIt } from '../viz/kit.ts';
+import { arrow, box, figure, flow, part, stack } from '../viz/kit.ts';
 import { closedBlock, eyebrow, markName, stateWord, type TopicView } from './parts.ts';
 
 type LessonPage = {
@@ -15,9 +15,8 @@ type LessonPage = {
   parts: Record<PartId, Html>;
   sources: Html;
   terms: Term[];
-  /** The interactive part, and the address of its script. */
-  seeIt: SeeIt<any>;
-  script: string;
+  /** The box where the reader plays. */
+  seeIt: Html;
   next: TopicView | undefined;
   base: string;
 };
@@ -25,18 +24,6 @@ type LessonPage = {
 /** The month of the last check, in words: "2026-12" becomes "December 2026". */
 export const monthInWords = (month: string): string =>
   new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-
-/** The box where the reader plays. The first drawing and its words are there without JavaScript. */
-const seeItBox = ({ kind, title, start, draw, words, controls }: SeeIt<any>, script: string): Html => html`<div class="see-it" data-see-it="${script}">
-<p class="see-it-kind">${kind}</p>
-<h3>${title}</h3>
-<div class="d-stage">${draw(start)}</div>
-<p class="see-it-words" aria-live="polite">${words(start)}</p>
-<div class="see-it-controls needs-js" role="group" aria-label="Play with the drawing">
-${controls.map((control) => html`<button class="button" type="button" data-control${control.on ? html` aria-pressed="${control.on(start)}"` : ''}>${control.label}</button>`)}
-<button class="button see-it-again" type="button" data-again>${icon('again', 'icon-small')}Start again</button>
-</div>
-</div>`;
 
 /** The small map in "How it connects". It comes from topics.yml, like the big map. */
 function neighbours(topic: Topic, topics: Topic[]): Html {
@@ -76,7 +63,7 @@ function partSection({ id, title, icon: name }: Part, page: LessonPage): Html {
 /** Three parts get something from the page around their text: the box to play with, the small map, and the sources. */
 function partBody(id: PartId, page: LessonPage): Html {
   const text = page.parts[id];
-  if (id === 'see-it') return html`${text}${seeItBox(page.seeIt, page.script)}`;
+  if (id === 'see-it') return html`${text}${page.seeIt}`;
   if (id === 'how-it-connects') return html`${neighbours(page.topic, page.topics)}${text}<p><a href="${page.base}map/#${page.topic.id}">See it on the map</a></p>`;
   if (id === 'take-it-with-you') {
     return html`<div class="remember">${text}</div>

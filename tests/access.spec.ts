@@ -4,8 +4,8 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { expect, type Page } from '@playwright/test';
-import { openAllBlocks, Report, setTheme, test, THEMES } from './helpers.ts';
-import { LESSONS, PAGES } from './pages.ts';
+import { openAllBlocks, openDemo, Report, setTheme, test, THEMES } from './helpers.ts';
+import { LESSONS, MODEL, PAGES } from './pages.ts';
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -32,6 +32,8 @@ const STATES: State[] = [
   { name: 'map from close by', address: 'map/', act: async (page) => { for (let i = 0; i < 4; i += 1) await page.locator('[data-zoom=in]').click(); } },
   { name: 'map as a list', address: 'map/#list' },
   { name: 'a word with its meaning', address: `lessons/${LESSONS[0]}/`, act: (page) => page.locator('.term').first().click() },
+  { name: 'a sequence', address: MODEL, act: openDemo },
+  { name: 'a sequence that plays', address: MODEL, act: async (page) => { await openDemo(page); await page.locator('[data-play]').click(); } },
   { name: 'a lesson that I know', address: `lessons/${LESSONS[0]}/`, act: (page) => page.locator('[data-set=known]').click() },
 ];
 

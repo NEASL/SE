@@ -30,9 +30,14 @@ export function box({ label, note, look = 'quiet', inside, key, from }: BoxOptio
   return html`<div class="d-box d-${look}"${names}><span class="d-label">${label}</span>${note && html`<span class="d-note">${note}</span>`}${inside && html`<div class="d-inside">${inside}</div>`}</div>`;
 }
 
+const drawArrow = (looks: string, label: string): Html =>
+  html`<div class="d-arrow ${looks}">${label && html`<span class="d-arrow-label">${label}</span>`}<svg class="d-arrow-line" viewBox="0 0 40 12" aria-hidden="true" focusable="false"><path d="M1 6h36"/><path d="m32 1.5 5 4.5-5 4.5"/></svg></div>`;
+
 /** An arrow to the next thing. It points down, or to the right inside a wide flow. */
-export const arrow = (label = '', look: Look = 'quiet'): Html =>
-  html`<div class="d-arrow d-${look}">${label && html`<span class="d-arrow-label">${label}</span>`}<svg class="d-arrow-line" viewBox="0 0 40 12" aria-hidden="true" focusable="false"><path d="M1 6h36"/><path d="m32 1.5 5 4.5-5 4.5"/></svg></div>`;
+export const arrow = (label = '', look: Look = 'quiet'): Html => drawArrow(`d-${look}`, label);
+
+/** The way back, for example an answer. It points up, or to the left inside a wide flow. */
+export const arrowBack = (label = '', look: Look = 'quiet'): Html => drawArrow(`d-${look} d-back`, label);
 
 /** Steps from top to bottom, on every screen. */
 export const column = (...items: Html[]): Html => html`<div class="d-column">${items}</div>`;
@@ -61,8 +66,11 @@ export const figure = (drawing: Html, words: string, { textSaysIt = false } = {}
   html`<figure class="drawing"><div class="d-stage">${drawing}</div><figcaption${textSaysIt && raw(' class="visually-hidden"')}>${words}</figcaption></figure>`;
 
 // --- Drawings that you can play with -----------------------------------------
+//
+//   seeIt      the reader changes something, and sees what happens
+//   sequence   things happen one after the other. The reader plays them, or goes one step forward or back
 
-export type Kind = 'Steps' | 'Switch' | 'Layers' | 'Slider' | 'Build it' | 'Break it';
+export type Kind = 'Switch' | 'Layers' | 'Slider' | 'Build it' | 'Break it';
 
 export type Control<State> = {
   label: string;
@@ -86,3 +94,22 @@ export type SeeIt<State> = {
 };
 
 export const seeIt = <State>(drawing: SeeIt<State>): SeeIt<State> => drawing;
+
+export type Step = {
+  /** What happens, in a few words: "The shell looks for the program". */
+  name: string;
+  /** The whole drawing at this moment. Things that stay keep their place, and what happens now has the accent colour. */
+  drawing: Html;
+  /** One or two sentences about this step. */
+  words: string;
+};
+
+/**
+ * A sequence. The page adds everything else: the buttons, the number of each step, and the time to read it.
+ * A box with a "key" travels from its place in one step to its place in the next one.
+ */
+export type Sequence = { title: string; steps: Step[] };
+
+export const sequence = (drawing: Sequence): Sequence => drawing;
+
+export const isSequence = (drawing: SeeIt<any> | Sequence): drawing is Sequence => 'steps' in drawing;

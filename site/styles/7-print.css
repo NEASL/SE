@@ -3,10 +3,12 @@
 @media print {
   .header, .footer, .back, .skip, .copy, .copy-big, .see-it-controls, .lesson-end, .filters, [data-search], .term-card, .map, .chevron, .closed:has(.contents) { display: none !important; }
   .js .page-map .map-list { display: block !important; }
+  .js .steps, .js .step { visibility: visible; display: block; }
+  .js .step + .step { margin-top: var(--space-32); }
   body { padding: 0; background: none; }
   main { max-width: none; padding: 0; animation: none; }
   .lesson { max-width: none; }
-  .code, .see-it, .drawing, .mistake, .remember, .simplified, .answers > li { break-inside: avoid; }
+  .code, .see-it:not([data-sequence]), .step, .drawing, .mistake, .remember, .simplified, .answers > li { break-inside: avoid; }
   .code pre { white-space: pre-wrap; }
   h1, h2, h3, summary { break-after: avoid; }
   details::details-content { display: block; height: auto; content-visibility: visible; }

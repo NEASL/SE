@@ -21,13 +21,14 @@ import { notFoundPage } from '../site/pages/not-found.ts';
 import { notePage } from '../site/pages/note.ts';
 import type { TopicView } from '../site/pages/parts.ts';
 import { pathPage } from '../site/pages/path.ts';
+import { seeItBox, sequenceBox } from '../site/pages/see-it.ts';
 import { startPage } from '../site/pages/start.ts';
 import { termsPage } from '../site/pages/terms.ts';
 import type { Site, Theme, Topic } from '../site/types.ts';
-import type { SeeIt } from '../site/viz/kit.ts';
+import { isSequence, type SeeIt, type Sequence } from '../site/viz/kit.ts';
 import { checkInbox, Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
-import { lessonProblems, vizProblems } from './lesson-form.ts';
+import { lessonProblems, sequenceProblems, vizProblems } from './lesson-form.ts';
 import { countWords, createRenderer, type LessonText } from './lesson-text.ts';
 import { picture } from './pictures.ts';
 import { allStyles, readTokens } from './styles.ts';
@@ -55,7 +56,7 @@ const ready = topics.filter((topic) => topic.status === 'ready');
 
 // --- 2. Lessons and notes ----------------------------------------------------
 
-type Lesson = LessonText & { topic: Topic; seeIt: SeeIt<any>; vizFile: string };
+type Lesson = LessonText & { topic: Topic; seeIt: SeeIt<any> | Sequence; vizFile: string };
 type Note = { view: NoteView; topic: Topic; text: Html; terms: string[] };
 
 /** Something in a text is wrong. The message goes into the list of problems. */
@@ -84,7 +85,8 @@ const readLesson = async (topic: Topic): Promise<Lesson | undefined> => {
 
   return check(file, async (fail) => {
     const { default: seeIt, drawings = {} } = await import(pathToFileURL(resolve(vizFile)).href);
-    if (!seeIt) fail('viz.ts has no "export default seeIt(...)", so the part "See it" is empty.');
+    if (!seeIt) fail('viz.ts has no "export default seeIt(...)" or "export default sequence(...)", so the part "See it" is empty.');
+    if (isSequence(seeIt)) for (const problem of sequenceProblems(seeIt)) problems.add(vizFile, undefined, problem);
     const text = createRenderer({ site, topic, drawings, fail }).lesson(markdown);
     return { ...text, topic, seeIt, vizFile };
   });
@@ -150,7 +152,8 @@ const { metafile } = await bundle({
     main: 'site/scripts/main.ts',
     map: 'site/scripts/map.ts',
     search: 'site/scripts/search.ts',
-    ...Object.fromEntries(lessons.map((lesson) => [`see-it-${lesson.topic.id}`, lesson.vizFile])),
+    // A sequence needs no script of its own: all its steps are in the page.
+    ...Object.fromEntries(lessons.filter(({ seeIt }) => !isSequence(seeIt)).map((lesson) => [`see-it-${lesson.topic.id}`, lesson.vizFile])),
     styles: 'all-styles',
   },
   plugins: [{
@@ -228,8 +231,7 @@ for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
       parts,
       sources,
       terms: termsOf(used),
-      seeIt,
-      script: assetOf(`see-it-${topic.id}`),
+      seeIt: isSequence(seeIt) ? sequenceBox(seeIt, config.reading_speed) : seeItBox(seeIt, assetOf(`see-it-${topic.id}`)),
       next: topics[at + 1] && viewOf(topics[at + 1]!),
       base,
     }),

@@ -2,7 +2,7 @@
 
 import { END_BUTTONS } from '../names.ts';
 import type { Progress } from '../pages/parts.ts';
-import { play } from '../viz/player.ts';
+import { playSeeIt, playSequence } from '../viz/player.ts';
 import { getMarks, onMarks, setMark } from './progress.ts';
 
 /** Shows the meaning of a word next to that word. Without this, the word is a link to Terms. */
@@ -27,10 +27,14 @@ export function setUpTerms(): void {
   }
 }
 
-/** Loads the drawing of this lesson and makes it work. Without a connection, the first drawing stays, and the buttons go. */
+/**
+ * Makes "See it" work. A sequence has all its steps in the page already. The other drawings bring their own script:
+ * without a connection, the first drawing stays, and the buttons go.
+ */
 export async function setUpSeeIt(box: HTMLElement): Promise<void> {
+  if (box.hasAttribute('data-sequence')) return playSequence(box);
   const loaded = await import(box.dataset.seeIt!).catch(() => undefined);
-  if (loaded) play(box, loaded.default);
+  if (loaded) playSeeIt(box, loaded.default);
   else box.querySelector<HTMLElement>('.see-it-controls')!.hidden = true;
 }
 

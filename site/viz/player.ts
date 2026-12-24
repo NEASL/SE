@@ -1,4 +1,4 @@
-// Makes a "See it" part work in the browser: it listens to the buttons, draws the new state,
+// Makes a "See it" part work in the browser. It listens to the buttons, shows the next drawing,
 // and lets boxes travel from their old place to their new place.
 
 import type { SeeIt } from './kit.ts';
@@ -34,7 +34,8 @@ function travel(stage: HTMLElement, before: Map<string, DOMRect>): void {
   }
 }
 
-export function play<State>(root: HTMLElement, { start, draw, words, controls }: SeeIt<State>): void {
+/** The reader changes something: each button makes a new state, and the stage shows it. */
+export function playSeeIt<State>(root: HTMLElement, { start, draw, words, controls }: SeeIt<State>): void {
   const stage = root.querySelector<HTMLElement>('.d-stage')!;
   const text = root.querySelector<HTMLElement>('.see-it-words')!;
   const buttons = root.querySelectorAll<HTMLButtonElement>('[data-control]');
@@ -54,4 +55,47 @@ export function play<State>(root: HTMLElement, { start, draw, words, controls }:
 
   buttons.forEach((button, index) => button.addEventListener('click', () => show(controls[index]!.tap(state))));
   root.querySelector('[data-again]')!.addEventListener('click', () => show(start));
+}
+
+/** Things happen one after the other: one step forward, one step back, or all of them by themselves. */
+export function playSequence(root: HTMLElement): void {
+  const steps = [...root.querySelectorAll<HTMLElement>('.step')];
+  const button = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const last = steps.length - 1;
+  let at = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  function show(next: number): void {
+    const before = places(steps[at]!);
+    steps[at]!.removeAttribute('aria-current');
+    at = Math.min(Math.max(next, 0), last);
+    steps[at]!.setAttribute('aria-current', 'step');
+    button('back').setAttribute('aria-disabled', String(at === 0));
+    button('next').setAttribute('aria-disabled', String(at === last));
+    button('spoken').textContent = steps[at]!.querySelector('.step-words')!.textContent;
+    if (!lessMotion.matches) travel(steps[at]!, before);
+  }
+
+  function pause(): void {
+    clearTimeout(timer);
+    timer = undefined;
+    root.removeAttribute('data-playing');
+  }
+
+  /** Shows the next step at once, waits until the reader has read it, and goes on. At the last step it stops, and from there it begins again. */
+  function play(): void {
+    show(at === last ? 0 : at + 1);
+    if (at === last) return pause();
+    timer = setTimeout(play, Number(steps[at]!.dataset.seconds) * 1000);
+    root.setAttribute('data-playing', '');
+  }
+
+  /** Whoever goes to a step by hand takes over, so nothing moves on alone. */
+  const goTo = (step: () => number) => () => { pause(); show(step()); };
+
+  button('play').addEventListener('click', () => (timer ? pause() : play()));
+  button('back').addEventListener('click', goTo(() => at - 1));
+  button('next').addEventListener('click', goTo(() => at + 1));
+  button('again').addEventListener('click', goTo(() => 0));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 }
