@@ -34,7 +34,7 @@ Version 1 of the order service is running. Now you change the code. How does the
 ## How it works
 
 1. **You write the steps.** The Dockerfile starts from a [base image](term:base-image). Ours brings a small Linux with Node.js. The next lines say which files to copy and which commands to run.
-2. **Docker builds the image.** It runs the steps from top to bottom. Each step that changes files adds a [layer](term:layer), which holds only the new and changed files. All layers together are the image.
+2. **Docker builds the image.** It runs the steps from top to bottom. Each step that changes files adds a [layer](term:layer), which holds only what that step changed. The image is all layers together, plus a few settings, like the command that starts the app.
 3. **The image travels.** You send it to a [registry](term:registry), a store for images. The server gets it from there. Nobody has to install Node.js on the server.
 4. **Docker starts a container.** It puts one thin, empty layer on top of the image, for the files that the app writes. Then it starts your program.
 
@@ -44,14 +44,14 @@ Version 1 of the order service is running. Now you change the code. How does the
 
 Your app sees its own files, its own network and its own list of programs. From the inside, it looks like a separate machine. But it is a normal [process](term:process) on the [host](term:host), the machine that runs it. Docker only puts walls around it.
 
-There is no second operating system in there. All containers use the one [kernel](term:kernel) of the host. The kernel is the core that you read about in part 2.
+The small Linux from the base image is only a set of files and tools. The [kernel](term:kernel), the core that you read about in part 2, is not in there. All containers use the one kernel of the host.
 
 ::: simplified
 Our container needs a Linux kernel, but macOS and Windows have a different one. So on those computers, Docker runs a small Linux machine in the background. The lesson [Docker on Mac](topic:docker-on-mac) opens that box.
 :::
 
 ::: closed Why is the second build so fast?
-Docker keeps the layers of earlier builds. When the input of a step is the same, Docker does not run it again. This is a second build, after one change in `server.js`:
+Docker keeps the layers of earlier builds. When a step, its files and all steps before it are the same as last time, Docker does not run it again. This is a second build, after one change in `server.js`:
 
 ```text Output
 => CACHED [2/5] WORKDIR /app
@@ -65,7 +65,7 @@ After the first step that changed, all later steps run again. So the order in a 
 
 ## Example
 
-The order service gets its own package. This is the complete Dockerfile:
+The order service gets its own image. This is the complete Dockerfile:
 
 ```dockerfile Dockerfile
 # Node.js 26 on a small Linux
@@ -88,7 +88,7 @@ USER node
 CMD ["node", "server.js"]
 ```
 
-`npm ci` installs exactly the versions from `package-lock.json`. With `--omit=dev` it leaves out the tools that only developers need.
+`npm ci` installs the [packages](term:package) in exactly the versions from `package-lock.json`. With `--omit=dev` it leaves out the tools that only developers need.
 
 A second file says what must stay out of the image:
 
@@ -98,12 +98,17 @@ node_modules
 .env
 ```
 
-Now build the image, start a container, and order a latte:
+Now build the image, and start a container:
 
 ```bash
 docker build -t order-service:1 .
 docker run -d --name orders \
   -p 127.0.0.1:3000:3000 order-service:1
+```
+
+The second command is done at once, but the app inside needs a moment to start. Then you can order a latte:
+
+```bash
 curl --json '{"drink":"latte"}' \
   http://localhost:3000/orders
 ```
@@ -112,15 +117,15 @@ curl --json '{"drink":"latte"}' \
 {"id":1,"drink":"latte"}
 ```
 
-A `\` at the end of a line means that the command goes on in the next line. The second command says a lot:
+A `\` at the end of a line means that the command goes on in the next line. `docker run` says a lot in one command:
 
 - `-d` runs the container in the background.
 - `--name orders` gives it a name, so you can find it again.
 - `-p 127.0.0.1:3000:3000` connects [port](term:port) 3000 of your computer to port 3000 of the container. With `127.0.0.1` in front, only your own computer can use it.
-- `order-service:1` is the image. The part after the colon is the version.
+- `order-service:1` is the image. The part after the colon is called the tag. We use it for the version.
 
 ::: closed Try it in 15 minutes
-You need Docker on your computer. The page [Get Docker](https://docs.docker.com/get-docker/) shows how to install it.
+You need Docker and Node.js on your computer. The pages [Get Docker](https://docs.docker.com/get-docker/) and [Download Node.js](https://nodejs.org/en/download) show how to install them.
 
 **1. Make the app.** These commands create a small Node.js project:
 
@@ -155,7 +160,7 @@ app.post('/orders', (request, response) => {
 app.listen(3000, () => console.log('Order service listens on port 3000'));
 ```
 
-**2. Pack it and run it.** Add the `Dockerfile` and the `.dockerignore` from above. Then build the image, start the container, and order a latte with the three commands from above.
+**2. Pack it and run it.** Add the `Dockerfile` and the `.dockerignore` from above. Then build the image, start the container, and order a latte with the commands from above.
 
 **3. Change the code.** Give every order a status:
 
@@ -202,7 +207,7 @@ Fix: Remove the container and start it with `-p 127.0.0.1:3000:3000`. The first 
 
 You see: The app wrote a file yesterday. After today's update the file is not there.
 Why: New files go into the thin layer of the container. When you remove the container, that layer goes too.
-Fix: Treat every container as something that you can throw away. Keep the data outside, for example in the database.
+Fix: Treat every container as something that you can throw away. Keep the data outside: in a database, or in a [volume](term:volume), a folder that stays when the container goes.
 
 ### There is a password in my image
 
@@ -229,7 +234,7 @@ One example surprises many people. You build the image on a new Mac, and the ser
 exec /usr/local/bin/docker-entrypoint.sh: exec format error
 ```
 
-`exec format error` means that this program is made for another type of processor. The image holds programs for the ARM processor of the Mac, but the server has an x86 processor. So you build for the server:
+`exec format error` usually means that the program is made for another type of processor. The image holds programs for the ARM processor of the Mac, but the server has an x86 processor. So you build for the server:
 
 ```bash
 docker build --platform linux/amd64 -t order-service:1 .
@@ -240,10 +245,10 @@ The lesson behind it: when an image works here and fails there, do not start wit
 ### The six questions
 
 1. Docker Engine is open source. Docker Desktop needs a paid plan in larger companies. The bigger cost is work: you must rebuild every image when a security fix comes out.
-2. For a small script that only you run. Or when a platform already packs the code for you, like [Cloud Foundry](topic:cloud-foundry).
+2. For a small script that only you run. Or when a platform already packs the app for you, like [Cloud Foundry](topic:cloud-foundry).
 3. The start. A container that stops after one second is not in the list of `docker ps`. But `docker ps -a` shows it, and `docker logs orders` says why.
 4. Start the old version again. The image `order-service:1` is still there, so this takes seconds. It does not bring back data: what version 2 changed in the database stays changed.
-5. No secrets in the image, and no app that runs as [root](term:root). Rebuild often, so you get the fixes of the base image. And whoever may start containers on a machine can take over that machine.
+5. No secrets in the image, and no app that runs as [root](term:root). Rebuild often with `--pull`, so you get the newest fixes of the base image. And whoever may start containers on a machine can take over that machine.
 6. The people who run the servers. The image is now the thing that you hand over. So agree on its name, its port, its settings and where its logs go.
 
 ## You and the agent

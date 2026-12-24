@@ -13,7 +13,7 @@
 - id: api
   name: API
   also: [interface]
-  meaning: The questions that a program answers for other programs, in a fixed form. The menu page of our shop uses the API of the order service.
+  meaning: "The agreed way for one program to use another: which requests it takes, and what it answers. The menu page of our shop uses the API of the order service."
   topic: http-and-apis
 
 - id: base-image
@@ -44,7 +44,7 @@
 
 - id: http
   name: HTTP
-  meaning: The rules for a talk between a browser and a server. One side sends a request, the other side sends an answer.
+  meaning: The rules for how programs talk on the web. One program, like a browser, sends a request, and the server sends an answer.
   topic: http-and-apis
 
 - id: image
@@ -61,7 +61,7 @@
 - id: layer
   name: Layer
   also: [image layer]
-  meaning: One set of new and changed files inside an image. An image is a stack of layers, and many images can share the same one.
+  meaning: What one step of a build changed in the files. An image is a stack of layers, and many images can share the same one.
   topic: docker
 
 - id: localhost
@@ -113,7 +113,7 @@
 - id: root
   name: Root
   also: [superuser]
-  meaning: The user on Linux and macOS who may do everything. A program that runs as root can also do the most damage.
+  meaning: The user with the most rights on Linux and macOS. A program that runs as root can also do the most damage.
   topic: security-basics
 
 - id: secret
@@ -129,13 +129,13 @@
 - id: shell
   name: Shell
   also: [zsh, bash]
-  meaning: The program that reads your commands and starts them. On a Mac it is zsh.
+  meaning: The program that reads your commands and starts them. On a Mac, the standard one is zsh.
   topic: terminal
 
 - id: signal
   name: Signal
   also: [SIGTERM, SIGKILL]
-  meaning: A short message from the operating system to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
+  meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
   topic: terminal
 
 - id: terminal
@@ -149,3 +149,8 @@
   also: [VM]
   meaning: A whole computer made of software, with its own operating system. It runs on a real computer.
   topic: vm-or-container
+
+- id: volume
+  name: Volume
+  also: [Docker volume]
+  meaning: A folder that Docker keeps outside of the containers. Its files stay when a container is removed.

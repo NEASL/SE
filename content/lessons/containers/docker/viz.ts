@@ -26,8 +26,9 @@ const isOld = (state: State) => (container: Container) => container.version < st
 
 function draw(state: State) {
   const { code, image, containers, last } = state;
-  // The drawing shows an older image as long as a container uses it.
-  const olderImages = [...new Set(containers.map((container) => container.version))].filter((version) => version < image).sort((a, b) => a - b);
+  // An older image stays. The drawing shows the one before the newest, and every one that a container still uses.
+  const older = new Set([image - 1, ...containers.map((container) => container.version)]);
+  const olderImages = [...older].filter((version) => version > 0 && version < image).sort((a, b) => a - b);
 
   return column(
     part(
@@ -78,7 +79,7 @@ function words(state: State): string {
       return `You changed the code once more. Version ${code} is still only in your folder. Build an image to pack it.`;
     case 'build':
       return containers.some(isOld(state))
-        ? `Docker packed version ${image} into a new image. The containers that were running still use the old one.`
+        ? `Docker packed version ${image} into a new image. The containers that were running still use an older one.`
         : `Docker packed version ${image} into a new image. No container runs it yet.`;
     case 'nothing-new':
       return 'Nothing changed since the last build. So Docker takes its work from last time, and you get the same image again.';
@@ -144,7 +145,7 @@ export const drawings = {
           inside: [box({ label: 'Order service', look: 'topic' }), box({ label: 'Node.js 18', look: 'now' }), box({ label: 'No packages', look: 'dashed' })],
         }),
       ),
-      'The code is the same on both machines. The server has an older Node.js, and the packages are missing.',
+      'The code is the same on both machines. The server has an older Node.js, and the packages that the app uses are missing.',
     ),
 
   /** How it works: two containers share one image and one kernel. */
