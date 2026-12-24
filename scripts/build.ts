@@ -256,7 +256,10 @@ write('sitemap.xml', sitemap(addresses.map((address) => ORIGIN + base + address)
 write('robots.txt', robots(ORIGIN + base));
 write('manifest.webmanifest', manifest(config, tokens.colours));
 write('favicon.svg', favicon(tokens.colours));
-write('licences/inter-font.txt', readFileSync('site/font/OFL.txt', 'utf8'));
+
+/** What other people may do with the texts, the code and the font. The footer has a link to each one. */
+const LICENCES = { 'texts.txt': 'content/LICENSE.txt', 'code.txt': 'LICENSE', 'inter-font.txt': 'site/font/OFL.txt' };
+for (const [name, file] of Object.entries(LICENCES)) write(`licences/${name}`, readFileSync(file, 'utf8'));
 for (const [from, to] of Object.entries(config.moved)) {
   if (addresses.includes(from)) problems.add('site.config.yml', undefined, `"moved" has the old address "${from}", but there is still a page with that address.`);
   write(`${from}index.html`, movedPage(base + to));

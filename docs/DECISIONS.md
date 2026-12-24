@@ -53,6 +53,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A lesson takes about 10 minutes to read and 15 minutes to try, and then it needs some days to settle. A pile of unread lessons helps nobody, and it costs tokens.
 - **What else:** One lesson a day. Then the whole path is ready in six weeks and not in fourteen, but the reader cannot follow. The number is one line in `site.config.yml`.
 
+### Two licences
+
+- **What:** Everybody may use the code (MIT), and the texts and drawings (CC BY 4.0). Who uses a text names the site. Since 24 December 2026.
+- **Why:** Without a licence, nobody may use anything from a public repo, not even one useful drawing. MIT is made for code, and CC BY is made for texts.
+- **What else:** A licence that forbids to earn money with the texts. But then a teacher with a paid course may not use them either.
+
 ## The site
 
 ### Plain HTML, CSS and TypeScript

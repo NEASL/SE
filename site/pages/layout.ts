@@ -109,7 +109,7 @@ ${(Object.keys(TABS) as Tab[]).map((tab) => html`<a class="tab" href="${base}${a
 <main id="content">
 ${page.body}
 </main>
-<footer class="footer"><p><a href="${base}feed.xml">New lessons feed</a><span>Font: <a href="${base}licences/inter-font.txt">Inter, OFL</a></span></p></footer>
+<footer class="footer"><p><a href="${base}feed.xml">New lessons feed</a><span>Texts: <a href="${base}licences/texts.txt">CC BY 4.0</a></span><span>Code: <a href="${base}licences/code.txt">MIT</a></span><span>Font: <a href="${base}licences/inter-font.txt">Inter, OFL</a></span></p></footer>
 </body>
 </html>
 `.html;

@@ -72,6 +72,14 @@ docs/          how a good lesson works, the design, the decisions and the log
 
 A change goes one way: your computer or an agent, all checks, `main`, all checks once more, and then the website.
 
+## May I use this?
+
+Yes, please.
+
+- **Texts and drawings** in `content/`: the licence is CC BY 4.0, see `content/LICENSE.txt`. Share them and change them. Name this site, link to it, and say what you changed.
+- **Code,** also the small pieces of code inside the lessons: the licence is MIT, see `LICENSE`.
+- **Font:** Inter has its own licence, see `site/font/OFL.txt`.
+
 ## Private words
 
 This repo is public. So a check looks for names, email addresses, keys and paths before every commit and every push.
