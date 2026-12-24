@@ -1,5 +1,6 @@
 // The frame around every page: head, header with the five tabs, and footer.
 
+import { createHash } from 'node:crypto';
 import { html, raw, type Html } from '../html.ts';
 import { brandMark, icon, markShapes, type IconName } from '../icons/icons.ts';
 import type { Config } from '../types.ts';
@@ -44,23 +45,43 @@ export type Page = {
  * Runs before the page is drawn, so the right theme is there from the start.
  * It also tells the styles that JavaScript works.
  */
-const themeScript = (assets: Assets): Html =>
-  raw(`<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('rts-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}document.querySelector('meta[name=theme-color]').content=${JSON.stringify(assets.themeColours)}[d.dataset.theme]})(document.documentElement)</script>`);
+const themeScript = (assets: Assets): string =>
+  `(function(d){d.classList.add('js');try{var t=localStorage.getItem('rts-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}document.querySelector('meta[name=theme-color]').content=${JSON.stringify(assets.themeColours)}[d.dataset.theme]})(document.documentElement)`;
+
+/**
+ * Tells the browser: load only files of this site, and run only our own scripts.
+ * So nothing from another server gets into a page, also when somebody makes a mistake later.
+ * The one script inside the page gets a fingerprint, so the browser knows that it is ours.
+ */
+const allowed = (script: string): string =>
+  [
+    "default-src 'none'",
+    `script-src 'self' 'sha256-${createHash('sha256').update(script).digest('base64')}'`,
+    "style-src 'self'",
+    "img-src 'self'",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ');
 
 export function layout(page: Page, config: Config, assets: Assets, origin: string): string {
   const { base, name } = config;
   const title = page.address === '' ? name : `${page.title} · ${name}`;
   const address = `${origin}${base}${page.address}`;
+  const script = themeScript(assets);
 
   return html`${raw('<!DOCTYPE html>')}
 <html lang="en" data-theme="${config.default_theme}">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${allowed(script)}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${page.description}">
 <meta name="theme-color" content="${assets.themeColours[config.default_theme]}">
-${themeScript(assets)}
+<script>${raw(script)}</script>
 <link rel="preload" href="${assets.font}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets.styles}">
 <link rel="canonical" href="${address}">

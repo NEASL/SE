@@ -1,7 +1,7 @@
 // What the whole site shares: the theme, the search, the keys, and reading without JavaScript.
 
 import { readFileSync } from 'node:fs';
-import { expect } from '@playwright/test';
+import { expect, test as plainTest } from '@playwright/test';
 import { test } from './helpers.ts';
 import { LESSONS, PAGES } from './pages.ts';
 
@@ -18,6 +18,17 @@ test('dark is the first theme, and the browser remembers my choice', async ({ pa
   await page.goto('terms/');
   expect(await page.evaluate(pageColour)).toBe(light);
   await expect(page.locator('meta[name=theme-color]')).not.toHaveAttribute('content', '#151412');
+});
+
+// This test makes an error in the browser on purpose. So it is a plain test, without our watch for errors.
+plainTest('the browser refuses a file from another server', async ({ page }) => {
+  await page.goto('');
+  const refused = await page.evaluate(() => new Promise((done) => {
+    document.addEventListener('securitypolicyviolation', (event) => done(event.blockedURI));
+    const picture = new Image();
+    picture.src = 'https://example.com/picture.png';
+  }));
+  expect(refused).toContain('https://example.com');
 });
 
 test('the search finds lessons, notes and terms, and Esc brings the list back', async ({ page }) => {

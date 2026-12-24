@@ -28,7 +28,7 @@ async function takePicture(width: number, height: number, theme: string): Promis
   const answer = await page.goto(site + address);
   if (!answer?.ok()) throw new Error(`There is no page "${address}". Did you build the site?`);
   await page.evaluate(() => document.fonts.ready);
-  if (part) await page.addStyleTag({ content: '.header { visibility: hidden }' }); // or it would cover a part of the picture
+  if (part) await page.evaluate(() => { document.querySelector<HTMLElement>('.header')!.style.visibility = 'hidden'; }); // or it would cover a part of the picture
   for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click();
   await page.waitForTimeout(150);
   const name = `${width}-${theme}.png`;
