@@ -4,7 +4,7 @@ They keep the site growing and clean. Each one is a scheduled task in the Claude
 
 | Automation | Role file | What it brings |
 |---|---|---|
-| Lesson | `lesson.md`, the teacher | New wishes on the path, and the next lesson |
+| Lesson | `lesson.md`, the teacher | New wishes on the path, and the next lessons |
 | Visual | `visual.md`, the designer | Clear drawings, and a clean map |
 | Maintenance | `maintenance.md`, the caretaker | Fresh facts, good links and healthy code |
 
@@ -56,7 +56,7 @@ The privacy check needs a list of words that must never be public. Without the l
 
 - **Pause:** open the task, and use the switch at the top.
 - **Other days or times:** open the task and edit it. Nothing in this repo changes.
-- **Fewer lessons:** change `lessons_per_week` in `site.config.yml`. With 0, the teacher only looks after the wishes.
+- **More or fewer lessons:** change `lessons_per_run` in `site.config.yml`. With 0, the teacher only looks after the wishes.
 - **Fewer tokens:** change `fresh_look_days` in `site.config.yml`. With 0, no agent looks at old lessons without a reason.
 - **Change what a role does:** change its file in this folder. The scheduled task stays the same.
 - **Leave work for a role:** write a line in `docs/NOTICED.md`.

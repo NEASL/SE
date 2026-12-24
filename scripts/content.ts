@@ -124,13 +124,13 @@ export function readConfig(problems: Problems): Config {
   const config = (yaml.data ?? {}) as Config;
   const wrong = (key: string, text: string) => problems.add(yaml.file, yaml.line([key]), text);
 
-  checkKeys(yaml, [], config, ['name', 'description', 'base', 'default_theme', 'lessons_per_week', 'fresh_look_days', 'reading_speed', 'moved'], problems);
+  checkKeys(yaml, [], config, ['name', 'description', 'base', 'default_theme', 'lessons_per_run', 'fresh_look_days', 'reading_speed', 'moved'], problems);
   if (!isText(config.name)) wrong('name', 'the site needs a name.');
   if (!isText(config.description)) wrong('description', 'the site needs a description of one line.');
   if (!isText(config.base) || !/^\/([\w.-]+\/)*$/.test(config.base)) wrong('base', '"base" must start and end with a slash, like "/my-repo/".');
   if (!['dark', 'light'].includes(config.default_theme)) wrong('default_theme', '"default_theme" must be "dark" or "light".');
-  for (const key of ['lessons_per_week', 'fresh_look_days'] as const) {
-    if (!Number.isInteger(config[key]) || config[key] < 0) wrong(key, `"${key}" must be a whole number, like 7. With 0 it is switched off.`);
+  for (const key of ['lessons_per_run', 'fresh_look_days'] as const) {
+    if (!Number.isInteger(config[key]) || config[key] < 0) wrong(key, `"${key}" must be a whole number, like 2. With 0 it is switched off.`);
   }
   if (!(config.reading_speed > 0)) wrong('reading_speed', '"reading_speed" must be a number above 0, like 180.');
   config.moved ??= {};

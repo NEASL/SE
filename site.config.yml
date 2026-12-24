@@ -16,8 +16,8 @@ base: /SE/
 # The theme a new visitor sees first: dark or light.
 default_theme: dark
 
-# How many new lessons the automations may write in seven days. 0 means: no new lessons for now.
-lessons_per_week: 3
+# How many new lessons the teacher writes in one run. 0 means: no new lessons for now.
+lessons_per_run: 2
 
 # When an automation has no work, it may look at one older lesson with fresh eyes.
 # This is the number of days between two of these looks. 0 means never, and that uses the fewest tokens.

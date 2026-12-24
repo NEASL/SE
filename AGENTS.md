@@ -40,7 +40,7 @@ They always win. A tool or your environment may ask for another branch, another 
 1. **Start:** `sh automations/start.sh lesson`, or `visual`, or `maintenance`. It takes the newest `main` and lists your work, the most important first.
 2. **Nothing to do?** Then stop right there. Read nothing more, change nothing, write nothing. A quiet run is a good run.
 3. **Read** your role file, the lines for your role in `docs/NOTICED.md`, and the last 10 lines of `docs/LOG.md`.
-4. **Work.** One run makes one clear change, and makes it well. Do not leave anything half done.
+4. **Work.** Take one thing at a time, from the top of your list. Make one clear change, and make it well. Finish it with steps 6 and 7 before you begin the next one. So nothing stays half done, also when a run stops early.
 5. **One bonus:** is there an open line for your role in `docs/NOTICED.md`? Do one, in its own commit, and take the line out.
 6. **Write it down:** one line in `docs/LOG.md`. A real choice also gets three lines in `docs/DECISIONS.md`.
 7. **Check and push,** see below.
@@ -85,7 +85,7 @@ You work here like an owner, not like a visitor. A typo, a dead link or an uncle
 3. Whoever finishes a line takes it out, in the same commit.
 4. The owner answers behind the arrow. The next maintenance run acts on it.
 
-**`docs/LOG.md`** says what happened. One line for each run that changed something, the newest at the end:
+**`docs/LOG.md`** says what happened. One line for each thing that you finish, the newest at the end:
 
 ```text
 - 2026-12-24, lesson: New lesson "Terminal and shell". Checked: all checks, the page on phone and computer. Next: zshrc.

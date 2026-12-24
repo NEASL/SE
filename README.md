@@ -34,7 +34,7 @@ You do not need to read code for this. Each file explains itself in its first li
 | Rename a tab, a level, a lesson part or a button | `site/names.ts` | Change `'Later'` to `'Some day'` |
 | Give a lesson part another icon | `site/names.ts` | Change `icon: 'cup'` |
 | Rename the site or the repo | `site.config.yml` | Change `name:`, or `base:` when the repo has a new name |
-| Get more or fewer lessons | `site.config.yml` | `lessons_per_week: 5` |
+| Get more or fewer lessons | `site.config.yml` | `lessons_per_run: 1` |
 | Change colours, sizes and spaces | `design/tokens.yml` | Change the value of `accent` |
 | Give work to an agent | `docs/NOTICED.md` | `- [visual] docker: the second arrow is hard to see` |
 | Change what an agent does | `automations/` | One file for each role |

@@ -9,7 +9,7 @@ export type Config = {
   description: string;
   base: string;
   default_theme: Theme;
-  lessons_per_week: number;
+  lessons_per_run: number;
   fresh_look_days: number;
   reading_speed: number;
   moved: Record<string, string>;

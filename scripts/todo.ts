@@ -1,6 +1,6 @@
 // What is there to do now? Every automation asks this first:  npm run todo -- lesson
 //
-//   lesson        the teacher: new wishes, and the next lesson
+//   lesson        the teacher: new wishes, and the next lessons
 //   visual        the designer: drawings and the map
 //   maintenance   the caretaker: everything that gets old or breaks
 //
@@ -13,6 +13,7 @@ import { execFile } from 'node:child_process';
 import { globSync, readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { CONNECTIONS, KINDS, LEVELS, PARTS, STATES, TRACKS } from '../site/names.ts';
+import type { Topic } from '../site/types.ts';
 import { checkLinks } from './check-links.ts';
 import { Problems, readAreas, readConfig, readInbox, readTopics } from './content.ts';
 
@@ -81,23 +82,36 @@ function lesson(): string[] {
   return [
     ...wishes.filter((wish) => wish.ids.length === 0 && !wish.isDone).map((wish) => `New wish under "${wish.track}": ${wish.words}. Make it a topic, or connect it to a topic that covers it.`),
     ...topics.filter((topic) => topic.status === 'coming' && topic.origin === 'inbox' && !inInbox.has(topic.id)).map((topic) => `The owner took the wish for "${topic.id}" out of the inbox. Take the topic off the path.`),
-    ...nextLesson(),
+    ...nextLessons(),
     ...noticedFor('lesson').map((line) => `From the report: ${line}`),
   ];
 }
 
-/** What it needs is ready, Now comes before Later, and a low level comes before a high one. */
-function nextLesson(): string[] {
-  const thisWeek = ready.filter((topic) => daysSince(topic.added!) < 7).length;
-  if (thisWeek >= config.lessons_per_week) return [];
-  const open = topics.filter((topic) => topic.status === 'coming' && topic.needs.every((id) => ready.some((other) => other.id === id)));
-  const mindset = (ready.length + 1) % EVERY_FIFTH === 0 ? open.find((topic) => topic.area === 'mindset') : undefined;
-  const next = mindset ?? open.find((topic) => topic.track === 'now') ?? open[0];
-  if (!next) return [];
-  const together = [...next.related.map((link) => link.to), ...topics.filter((topic) => topic.related.some((link) => link.to === next.id)).map((topic) => topic.id)];
-  const after = topics.filter((topic) => topic.needs.includes(next.id)).map((topic) => topic.id);
+/**
+ * The lessons for this run. What a lesson needs is ready, Now comes before Later, and a low level comes before a high one.
+ * The second lesson is chosen as if the first one were online already.
+ */
+function nextLessons(): string[] {
+  const done = new Set(ready.map((topic) => topic.id));
+  const lines: string[] = [];
+  while (lines.length < config.lessons_per_run) {
+    const open = topics.filter((topic) => !done.has(topic.id) && topic.needs.every((id) => done.has(id)));
+    const mindset = (done.size + 1) % EVERY_FIFTH === 0 ? open.find((topic) => topic.area === 'mindset') : undefined;
+    const next = mindset ?? open.find((topic) => topic.track === 'now') ?? open[0];
+    if (!next) break;
+    lines.push(`${lines.length === 0 ? 'Write the lesson' : 'Then write the lesson'} ${describe(next)}${mindset ? '\n     Every fifth lesson comes from Engineering mindset, and this is one.' : ''}`);
+    done.add(next.id);
+  }
+  return lines;
+}
+
+/** Everything that the teacher needs to begin a lesson. */
+function describe(topic: Topic): string {
+  const together = [...topic.related.map((link) => link.to), ...topics.filter((other) => other.related.some((link) => link.to === topic.id)).map((other) => other.id)];
+  const after = topics.filter((other) => other.needs.includes(topic.id)).map((other) => other.id);
   const list = (ids: string[]) => ids.join(', ') || 'nothing';
-  return [`Write the lesson "${next.title}": npm run new -- ${next.area} ${next.id}\n     ${KINDS.level} ${next.level}. ${CONNECTIONS['learn-first']}: ${list(next.needs)}. ${CONNECTIONS['works-together-with']}: ${list(together)}. ${CONNECTIONS['comes-after']}: ${list(after)}.${mindset ? '\n     This is the fifth lesson, so it comes from Engineering mindset.' : ''}${next.hint ? `\n     Hint: ${next.hint}` : ''}`];
+  return `"${topic.title}": npm run new -- ${topic.area} ${topic.id}
+     ${KINDS.level} ${topic.level}. ${CONNECTIONS['learn-first']}: ${list(topic.needs)}. ${CONNECTIONS['works-together-with']}: ${list(together)}. ${CONNECTIONS['comes-after']}: ${list(after)}.${topic.hint ? `\n     Hint: ${topic.hint}` : ''}`;
 }
 
 // --- The designer ------------------------------------------------------------

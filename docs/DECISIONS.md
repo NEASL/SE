@@ -52,6 +52,7 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** `lessons_per_week` is 3, and not one lesson a day. Since 24 December 2026.
 - **Why:** A lesson takes about 10 minutes to read and 15 minutes to try, and then it needs some days to settle. A pile of unread lessons helps nobody, and it costs tokens.
 - **What else:** One lesson a day. Then the whole path is ready in six weeks and not in fourteen, but the reader cannot follow. The number is one line in `site.config.yml`.
+- **Changed on 24 December 2026:** The owner wants two lessons in every run, and decides with the runs how fast the path grows. So `lessons_per_week` is gone, and `lessons_per_run` is 2.
 
 ### The rules for commit messages are for agents
 
