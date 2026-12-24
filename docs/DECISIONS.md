@@ -79,6 +79,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A new account name needs no change in the code.
 - **What else:** Write it into `site.config.yml`.
 
+### The browser refuses files from other servers
+
+- **What:** Every page tells the browser to load only our own files, and to run only our own scripts. It is one line in `site/pages/layout.ts`, with the name Content-Security-Policy.
+- **Why:** "Nothing from other servers" is a promise to the reader. Now it also holds when somebody makes a mistake later. The price: a style or a script inside a page does not work. Use a file.
+- **What else:** Only trust the checks. But they read the files, and not what a script does later in the browser.
+
 ## The path and the lessons
 
 ### Every lesson starts with the clean idea
