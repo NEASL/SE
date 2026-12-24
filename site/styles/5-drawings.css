@@ -29,7 +29,7 @@
 .d-part { min-width: 0; }
 .d-part-title { display: block; margin-bottom: var(--space-8); color: var(--muted); }
 
-.d-box { min-width: 0; padding: var(--space-8) var(--space-12); border: var(--line-mark) solid var(--control); border-radius: var(--corner-small); background: var(--surface); line-height: 1.4; }
+.d-box { position: relative; min-width: 0; padding: var(--space-8) var(--space-12); border: var(--line-mark) solid var(--control); border-radius: var(--corner-small); background: var(--surface); line-height: 1.4; }
 .d-label { display: block; font-weight: var(--strong); }
 .d-note { display: block; color: var(--muted); }
 .d-inside { display: grid; gap: var(--space-4); margin-top: var(--space-8); }

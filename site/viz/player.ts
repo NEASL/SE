@@ -11,22 +11,24 @@ function places(stage: HTMLElement): Map<string, DOMRect> {
   return new Map([...boxes].map((box) => [box.dataset.key!, box.getBoundingClientRect()]));
 }
 
-/** Lets each box travel from where it was, or from the box it was made from. */
+/** Lets each box travel from where it was, or from the box it was made from. It never leaves the drawing on its way. */
 function travel(stage: HTMLElement, before: Map<string, DOMRect>): void {
   const style = getComputedStyle(stage);
   const duration = parseFloat(style.getPropertyValue('--motion-drawing'));
   const easing = style.getPropertyValue('--motion-curve');
+  const edge = stage.getBoundingClientRect();
 
   for (const box of stage.querySelectorAll<HTMLElement>('[data-key]')) {
     const { key = '', from = '' } = box.dataset;
     const old = before.get(key) ?? before.get(from);
     if (!old) continue;
     const now = box.getBoundingClientRect();
-    const [x, y] = [old.left - now.left, old.top - now.top];
+    const left = Math.max(edge.left, Math.min(old.left, edge.right - now.width));
+    const [x, y] = [left - now.left, old.top - now.top];
     if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
     const isNew = !before.has(key);
     box.animate(
-      [{ transform: `translate(${x}px, ${y}px)`, opacity: isNew ? 0.3 : 1 }, { transform: 'none', opacity: 1 }],
+      [{ transform: `translate(${x}px, ${y}px)`, opacity: isNew ? 0.3 : 1, zIndex: 1 }, { transform: 'none', opacity: 1, zIndex: 1 }],
       { duration, easing },
     );
   }
