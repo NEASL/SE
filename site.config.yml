@@ -1,0 +1,29 @@
+# Site settings
+#
+# What this file does: the few settings of the whole site, in one place.
+# Example: change the text after "name:" and run "npm run build". The header, the browser tab
+#          and the feed all follow.
+# Do not: rename the words on the left side. The build looks for exactly these words.
+
+name: Road to senior
+description: Learn software in small steps, from the first command to the view of a senior.
+
+# The folder of the site on GitHub Pages. It is the name of the repo between two slashes.
+base: /SE/
+
+# The theme a new visitor sees first: dark or light.
+default_theme: dark
+
+# How many new lessons the automations may write in seven days. 0 means: no new lessons for now.
+lessons_per_week: 7
+
+# When an automation has no work, it may look at one older lesson with fresh eyes.
+# This is the number of days between two of these looks. 0 means never, and that uses the fewest tokens.
+fresh_look_days: 14
+
+# Words per minute. The site uses it for "9 min read".
+reading_speed: 180
+
+# Old addresses that must keep working, as "old address: new address".
+# Example:  lessons/old-name/: lessons/new-name/
+moved: {}

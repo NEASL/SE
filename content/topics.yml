@@ -1,0 +1,678 @@
+# Topics
+#
+# What this file does: the one list of everything on the site. The path, the lists, the search,
+#                      the links and the map all come from here. Nothing is written twice.
+#                      The order in this file is the order on the path.
+# Example: move a topic up, run "npm run build", and it moves up on the path.
+# Do not: change an "id". Links, the map and saved progress point to it.
+#
+# What the words mean:
+#   short     the meaning in one line
+#   hint      what this lesson should show. Only for the writer of the lesson, never on the site
+#   also      other names, so the search finds them
+#   area      an id from content/areas.yml
+#   level     1 first steps, 2 daily work, 3 senior view
+#   track     now or later
+#   status    coming (not written yet) or ready
+#   origin    inbox (a wish from the owner) or bridge (added to close a gap)
+#   needs     what to learn first. Only the step right before it, so the map stays clean
+#   related   topics that work together: a short word for the line on the map, and why in one sentence
+#   place     where it is on the map: [from the left, from the top]
+#   checked   the month the sources were last checked
+#   added     the day the lesson went online
+
+# --- Level 1: first steps ----------------------------------------------------
+
+- id: terminal
+  title: Terminal and shell
+  short: The window where you type commands, and the program that runs them
+  also: [command line, bash, zsh]
+  area: tools
+  level: 1
+  track: now
+  status: coming
+  origin: bridge
+  needs: []
+  related:
+    - to: work-with-agents
+      word: used by
+      why: Many agents work with commands in a terminal, so you can follow what they do
+  place: [130, 580]
+
+- id: zshrc
+  title: The .zshrc file
+  short: The settings file that zsh reads each time you open a terminal
+  also: [dotfile, shell settings]
+  area: tools
+  level: 1
+  track: now
+  status: coming
+  origin: inbox
+  needs: [terminal]
+  place: [120, 480]
+
+- id: npm
+  title: npm
+  short: Installs code that others wrote for Node.js, and runs your scripts
+  also: [package manager, Node.js]
+  area: tools
+  level: 1
+  track: now
+  status: coming
+  origin: inbox
+  needs: [terminal]
+  place: [270, 430]
+
+- id: http-and-apis
+  title: HTTP and APIs
+  short: "How two programs talk over a network: one asks, the other answers"
+  also: [request, response, REST]
+  area: foundations
+  level: 1
+  track: now
+  status: coming
+  origin: bridge
+  needs: []
+  related:
+    - to: state-management
+      word: feeds
+      why: Much of the data on a page comes from a server, over HTTP
+  place: [810, 120]
+
+- id: work-with-agents
+  title: Give work to an agent, and check the result
+  short: How to describe a task, set limits, and check the work before you accept it
+  also: [AI, prompt]
+  area: mindset
+  level: 1
+  track: later
+  status: coming
+  origin: inbox
+  needs: []
+  related:
+    - to: code-review
+      word: ends with
+      why: Work from an agent ends with a review, like any other change
+  place: [150, 1030]
+
+- id: postman
+  title: Postman
+  short: Sends requests to an API and shows the answers, without a web page
+  also: [API client]
+  area: testing
+  level: 1
+  track: now
+  status: coming
+  origin: inbox
+  needs: [http-and-apis]
+  related:
+    - to: spring-boot
+      word: tests
+      why: With Postman you send requests to the service you built
+  place: [200, 0]
+
+- id: bootstrap
+  title: Bootstrap
+  short: Ready-made styles for buttons, forms and layouts on a web page
+  hint: The CSS framework, not the start of an app. Does the reader know HTML and CSS by then? If not, a bridge comes first.
+  also: [CSS framework]
+  area: frontend
+  level: 1
+  track: now
+  status: coming
+  origin: inbox
+  needs: [npm]
+  related:
+    - to: storybook
+      word: styles
+      why: Bootstrap can style the parts that you show in Storybook
+  place: [370, 210]
+
+- id: vm-or-container
+  title: VM or container
+  short: "Two ways to keep apps apart on one machine: a whole virtual computer, or an isolated process"
+  also: [virtual machine]
+  area: foundations
+  level: 1
+  track: now
+  status: coming
+  origin: bridge
+  needs: []
+  place: [950, 220]
+
+- id: docker
+  title: Docker
+  short: Packs an app with everything it needs, and runs it as a container
+  also: [Dockerfile, container, image]
+  area: containers
+  level: 1
+  track: now
+  status: ready
+  origin: inbox
+  needs: [terminal, vm-or-container]
+  related:
+    - to: npm
+      word: uses
+      why: The Dockerfile of our order service installs its packages with npm
+  place: [770, 570]
+  checked: 2026-12
+  added: 2026-12-24
+
+- id: find-the-cause
+  title: Find the cause of a bug
+  short: How to look behind the symptom, step by step, until you find the real cause
+  also: [debugging, root cause]
+  area: mindset
+  level: 1
+  track: later
+  status: coming
+  origin: inbox
+  needs: []
+  related:
+    - to: read-code
+      word: leads to
+      why: To find a cause, you often read code from someone else
+  place: [490, 1060]
+
+- id: on-prem
+  title: On-prem
+  short: Apps run on machines of the company itself, not in the cloud of a provider
+  also: [on-premises, data centre]
+  area: infrastructure
+  level: 1
+  track: now
+  status: coming
+  origin: inbox
+  needs: [vm-or-container]
+  place: [1060, 920]
+
+- id: kinds-of-tests
+  title: Kinds of tests
+  short: "Unit, integration and end-to-end tests: what each one checks, and what it costs"
+  also: [unit test, integration test, end-to-end test]
+  area: testing
+  level: 1
+  track: now
+  status: coming
+  origin: bridge
+  needs: [http-and-apis]
+  place: [50, 200]
+
+# --- Level 2: daily work -----------------------------------------------------
+
+- id: git-basics
+  title: Git basics
+  short: Keeps the history of your files, so you can go back and work together
+  also: [commit, branch, version control]
+  area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: bridge
+  needs: [terminal]
+  place: [220, 710]
+
+- id: state-management
+  title: State management
+  short: Where the data of a page lives, who may change it, and what updates after a change
+  hint: React first, then a short table with the same ideas in Angular and Vue. Does the reader know what a component is by then? If not, a bridge comes first.
+  also: [React, Angular, Vue]
+  area: frontend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [npm]
+  place: [560, 190]
+
+- id: small-commits
+  title: Small changes and clean commits
+  short: Why one small and clear change at a time is safer to check and to undo
+  also: [Git, commit]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [git-basics]
+  place: [190, 940]
+
+- id: storybook
+  title: Storybook
+  short: A place to build and look at each part of a page on its own
+  also: [components, UI]
+  area: frontend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [state-management]
+  related:
+    - to: playwright
+      word: tested with
+      why: Storybook can test its parts in a real browser, and uses Playwright for that
+  place: [430, 120]
+
+- id: spring-boot
+  title: Spring Boot
+  short: A Java framework to build a backend service with little setup
+  hint: Build the order service again, in Java. So the reader can compare it with the one in Node.js.
+  also: [Java, backend]
+  area: backend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [http-and-apis]
+  place: [1030, 0]
+
+- id: jwt
+  title: JWT
+  short: A signed ticket that tells a service who you are, with every request
+  also: [JSON Web Token, token, login, authentication]
+  area: backend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [http-and-apis]
+  related:
+    - to: spring-boot
+      word: checked by
+      why: The backend checks the signature of the ticket before it answers
+    - to: security-basics
+      word: safe with
+      why: Whoever holds the ticket can act as you, so it needs the same care as a password
+  place: [1110, 110]
+
+- id: playwright
+  title: Playwright
+  short: Tests your site in a real browser, the way a visitor uses it
+  hint: TypeScript first, then the same test in C#. This website uses Playwright too, so its own tests can be an example.
+  also: [end-to-end test, TypeScript, C#, browser test]
+  area: testing
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kinds-of-tests]
+  related:
+    - to: ci-cd
+      word: runs in
+      why: A pipeline can run the browser tests after every change
+  place: [90, 110]
+
+- id: docker-on-mac
+  title: Docker on Mac
+  short: Why a Mac needs a small Linux machine to run containers
+  also: [Docker Desktop, macOS]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [docker]
+  related:
+    - to: lima
+      word: or with
+      why: Lima is another way to run that small Linux machine
+  place: [710, 480]
+
+- id: read-code
+  title: Read code you did not write
+  short: How to find your way in code that is new to you, without reading every line
+  also: [codebase]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [git-basics]
+  place: [370, 910]
+
+- id: lima
+  title: Lima
+  short: Starts small Linux machines on a Mac, from the terminal
+  also: [limactl, Colima, virtual machine]
+  area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [vm-or-container]
+  place: [460, 430]
+
+- id: docker-in-lima
+  title: Docker in Lima
+  short: Runs the Docker engine inside a Lima machine, without Docker Desktop
+  also: [limactl]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [lima]
+  related:
+    - to: docker-on-mac
+      word: instead of
+      why: It does the same job as Docker Desktop, with only open source parts
+  place: [750, 380]
+
+- id: alpine
+  title: Alpine
+  short: A very small Linux, often used as the base of an image
+  also: [Alpine Linux, base image, musl]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [docker]
+  place: [910, 490]
+
+- id: images-and-registries
+  title: Images and registries
+  short: Where images are stored, how they get a name, and how you share them
+  also: [Docker Hub, tag, digest]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: bridge
+  needs: [docker]
+  related:
+    - to: ci-cd
+      word: filled by
+      why: A pipeline often builds the image and sends it to the registry
+  place: [680, 700]
+
+- id: code-review
+  title: Code review
+  short: How to give feedback that helps, and how to take it
+  also: [pull request, feedback]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [small-commits, read-code]
+  place: [340, 1000]
+
+- id: nexus
+  title: Nexus Repository
+  short: One place where a company stores and shares its packages and images
+  hint: The products of Sonatype, Nexus Repository and Nexus Repository Cloud. Not the network switches with the same name.
+  also: [Nexus Cloud, Nexus Repository Cloud, Sonatype]
+  area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [images-and-registries]
+  related:
+    - to: npm
+      word: stores
+      why: Nexus can keep the npm packages that a whole team uses
+  place: [310, 530]
+
+- id: managed-stack
+  title: Managed stack applications
+  short: "Who runs which layer of an app: you, the platform team or a vendor"
+  hint: These words have no fixed meaning, and the lesson says so. Teach it as the question who runs which layer.
+  also: [managed service, platform team]
+  area: infrastructure
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [on-prem]
+  place: [1000, 1190]
+
+- id: infrastructure-as-code
+  title: Infrastructure as code
+  short: Describes servers and networks in files, so a tool can create them the same way each time
+  also: [IaC, Terraform]
+  area: infrastructure
+  level: 2
+  track: now
+  status: coming
+  origin: bridge
+  needs: [git-basics]
+  related:
+    - to: managed-stack
+      word: describes
+      why: The files describe the layers that you still run yourself
+  place: [810, 1150]
+
+- id: bicep
+  title: Bicep
+  short: A language from Microsoft that describes Azure resources in files
+  also: [Azure, ARM template]
+  area: infrastructure
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [infrastructure-as-code]
+  place: [970, 1090]
+
+- id: what-to-test
+  title: What to test, and what not
+  short: How to choose the tests that find real problems, and leave out the rest
+  also: [test strategy]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [kinds-of-tests]
+  related:
+    - to: trade-offs
+      word: is a
+      why: Choosing tests is a trade-off between safety and time
+  place: [110, 1130]
+
+- id: kubernetes
+  title: Kubernetes
+  short: Runs containers on a group of machines, and starts a new copy when one stops
+  also: [K8s, cluster, pod]
+  area: infrastructure
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [images-and-registries]
+  related:
+    - to: on-prem
+      word: can run on
+      why: A cluster can run on your own machines or in a cloud
+  place: [850, 900]
+
+- id: helm
+  title: Helm
+  short: Installs an app on Kubernetes as one package, with one set of settings
+  also: [chart]
+  area: infrastructure
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kubernetes]
+  related:
+    - to: infrastructure-as-code
+      word: is a kind of
+      why: A Helm chart also describes in files what must run
+  place: [770, 1050]
+
+- id: ci-cd
+  title: CI/CD pipelines
+  short: Automatic steps that build, test and deliver every change in the same way
+  also: [GitHub Actions, build server, deployment]
+  area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: bridge
+  needs: [git-basics, kinds-of-tests]
+  place: [300, 620]
+
+# --- Level 3: senior view ----------------------------------------------------
+
+- id: pact
+  title: Pact
+  short: Checks that two services agree on their messages, without running both together
+  also: [contract testing, contract-driven testing]
+  area: testing
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kinds-of-tests]
+  related:
+    - to: http-and-apis
+      word: checks
+      why: The contract describes the requests and the answers between two services
+  place: [0, 20]
+
+- id: security-basics
+  title: Security basics
+  short: "Secrets, access and updates: the habits that keep a system safe"
+  also: [secrets, passwords, least privilege]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: [git-basics]
+  related:
+    - to: ci-cd
+      word: protects
+      why: A pipeline holds secrets, so it needs the same care as a server
+  place: [450, 820]
+
+- id: docker-hardened-images
+  title: Docker Hardened Images
+  short: Small base images from Docker, with very few known security problems
+  also: [DHI, secure base image]
+  area: containers
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [alpine]
+  related:
+    - to: security-basics
+      word: helps with
+      why: Fewer packages in an image means fewer known problems to fix
+  place: [870, 670]
+
+- id: docker-in-docker
+  title: Docker in Docker
+  short: "Runs Docker inside a container: when it helps, and why it is risky"
+  also: [DinD]
+  area: containers
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [docker]
+  related:
+    - to: ci-cd
+      word: used in
+      why: Some pipelines build images from inside a container
+  place: [610, 610]
+
+- id: cloud-foundry
+  title: Cloud Foundry
+  short: A platform that takes your code and runs it, without a Dockerfile
+  also: [cf push, buildpack, platform as a service]
+  area: infrastructure
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [managed-stack]
+  related:
+    - to: kubernetes
+      word: instead of
+      why: Both run your app. Cloud Foundry decides more for you, Kubernetes leaves more to you
+    - to: spring-boot
+      word: runs
+      why: It can run a Spring Boot app from the code alone
+  place: [1110, 1020]
+
+- id: openshift
+  title: OpenShift
+  short: Kubernetes from Red Hat, with more tools and stricter rules around it
+  also: [Red Hat]
+  area: infrastructure
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kubernetes]
+  place: [920, 990]
+
+- id: trade-offs
+  title: "Trade-offs: every choice has a price"
+  short: How to see the price of a choice before you make it
+  also: [decision]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: []
+  related:
+    - to: managed-stack
+      word: seen in
+      why: Who runs which layer is a trade-off between control and work
+  place: [380, 1190]
+
+- id: kata-containers
+  title: Kata Containers
+  short: Runs containers inside small virtual machines, to keep them further apart
+  also: [isolation, micro VM]
+  area: containers
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kubernetes]
+  related:
+    - to: vm-or-container
+      word: mixes
+      why: It puts containers in small virtual machines, so it mixes both ideas
+  place: [960, 580]
+
+- id: logs-and-metrics
+  title: Logs and metrics
+  short: How to see what a running system does, and when it is in trouble
+  also: [monitoring, observability]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: [find-the-cause]
+  related:
+    - to: kubernetes
+      word: watches
+      why: In a cluster the copies come and go, so you need logs that stay
+  place: [570, 910]
+
+- id: design-note
+  title: Good questions and a short design note
+  short: How to ask so that you get an answer, and how to put a plan on one page
+  also: [design doc, asking questions]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: [trade-offs]
+  related:
+    - to: work-with-agents
+      word: helps with
+      why: A clear note is also a good task for an agent
+  place: [300, 1100]

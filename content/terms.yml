@@ -1,0 +1,151 @@
+# Terms
+#
+# What this file does: the glossary. Every special word of a lesson has one entry here.
+#                      A tap on the word in a lesson shows this meaning.
+# Example: in a lesson, write [image](term:image). The word after "term:" is the id.
+# Do not: change an "id", or give the same name to two entries.
+#
+#   name      the word itself
+#   also      other names for the same thing. They point to this entry
+#   meaning   two sentences or less, in plain words
+#   topic     the lesson that explains it best (you can leave it out)
+
+- id: api
+  name: API
+  also: [interface]
+  meaning: The questions that a program answers for other programs, in a fixed form. The menu page of our shop uses the API of the order service.
+  topic: http-and-apis
+
+- id: base-image
+  name: Base image
+  also: [parent image]
+  meaning: The image that your own image starts from. It often brings a small Linux and a language like Node.js.
+  topic: docker
+
+- id: container
+  name: Container
+  meaning: A running app with its own files and its own network, closed off from the rest of the machine. It starts from an image and uses the kernel of its host.
+  topic: docker
+
+- id: database
+  name: Database
+  meaning: A program that keeps data and finds it again fast. The orders of our coffee shop belong there.
+
+- id: dockerfile
+  name: Dockerfile
+  meaning: A text file with the steps to build an image. Docker reads it from top to bottom.
+  topic: docker
+
+- id: host
+  name: Host
+  also: [host machine]
+  meaning: The machine on which something else runs. For a container, it is the machine that shares its kernel.
+  topic: vm-or-container
+
+- id: http
+  name: HTTP
+  meaning: The rules for a talk between a browser and a server. One side sends a request, the other side sends an answer.
+  topic: http-and-apis
+
+- id: image
+  name: Image
+  also: [container image, Docker image]
+  meaning: A closed package with an app and everything it needs. It never changes, so a new version of the app is a new image.
+  topic: docker
+
+- id: kernel
+  name: Kernel
+  meaning: The core of an operating system. It gives every program its memory, its files, its network and its time on the processor.
+  topic: vm-or-container
+
+- id: layer
+  name: Layer
+  also: [image layer]
+  meaning: One set of new and changed files inside an image. An image is a stack of layers, and many images can share the same one.
+  topic: docker
+
+- id: localhost
+  name: localhost
+  also: [127.0.0.1]
+  meaning: The name that a machine uses for itself. Inside a container, it means the container and not your computer.
+  topic: http-and-apis
+
+- id: lock-file
+  name: Lock file
+  also: [package-lock.json]
+  meaning: A file that fixes the exact version of every package. With it, everyone in the team gets the same packages.
+  topic: npm
+
+- id: operating-system
+  name: Operating system
+  also: [OS]
+  meaning: The software that runs a computer and all its programs, like Linux, macOS or Windows.
+  topic: vm-or-container
+
+- id: package
+  name: Package
+  also: [dependency, library]
+  meaning: Code that someone else wrote and that your app uses. For Node.js, you install packages with npm.
+  topic: npm
+
+- id: port
+  name: Port
+  meaning: A numbered door of a machine. A request needs the right address and the right port to reach a program.
+  topic: http-and-apis
+
+- id: process
+  name: Process
+  meaning: A program that is running at this moment. One app can have one process, or many.
+  topic: terminal
+
+- id: processor
+  name: Processor
+  also: [CPU]
+  meaning: The part of a computer that runs programs. Two common types are ARM, as in newer Macs, and x86, as in many servers.
+  topic: vm-or-container
+
+- id: registry
+  name: Registry
+  also: [container registry]
+  meaning: A store for images on the network. One machine sends an image there, and other machines get it from there.
+  topic: images-and-registries
+
+- id: root
+  name: Root
+  also: [superuser]
+  meaning: The user on Linux and macOS who may do everything. A program that runs as root can also do the most damage.
+  topic: security-basics
+
+- id: secret
+  name: Secret
+  meaning: A value that must stay private, like a password, a key or a token. It never belongs in Git or in an image.
+  topic: security-basics
+
+- id: server
+  name: Server
+  meaning: A program that waits for requests and answers them. People use the same word for the machine that it runs on.
+  topic: http-and-apis
+
+- id: shell
+  name: Shell
+  also: [zsh, bash]
+  meaning: The program that reads your commands and starts them. On a Mac it is zsh.
+  topic: terminal
+
+- id: signal
+  name: Signal
+  also: [SIGTERM, SIGKILL]
+  meaning: A short message from the operating system to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
+  topic: terminal
+
+- id: terminal
+  name: Terminal
+  also: [command line, console]
+  meaning: The window where you type commands and read the answers. The program that runs in it is the shell.
+  topic: terminal
+
+- id: virtual-machine
+  name: Virtual machine
+  also: [VM]
+  meaning: A whole computer made of software, with its own operating system. It runs on a real computer.
+  topic: vm-or-container

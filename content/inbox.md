@@ -1,0 +1,60 @@
+# Inbox
+Anything to learn, in any words. One line is enough.
+Write only the topic. Never why, never where, never who.
+
+An agent turns every new line into a topic, and writes its name behind the arrow. A tick means that the lesson is online.
+Do you no longer want something? Delete the line.
+
+## Now
+
+Tools and workflow
+- [ ] What is this file: `.zshrc` → zshrc
+- [ ] npm → npm
+- [ ] Nexus Cloud (Nexus Repository and Nexus Repository Cloud) → nexus
+- [ ] Lima → lima
+
+Frontend
+- [ ] Bootstrap in UI → bootstrap
+- [ ] State management → state-management
+- [ ] Storybook → storybook
+
+Backend
+- [ ] Spring Boot as a backend → spring-boot
+- [ ] JWT token → jwt
+
+Testing
+- [ ] Playwright (in CS / TypeScript) → playwright
+- [ ] Postman → postman
+- [ ] Pact and contract-driven testing → pact
+
+Containers
+- [x] Docker → docker
+- [ ] Alpine → alpine
+- [ ] Docker on Mac → docker-on-mac
+- [ ] Docker in Lima → docker-in-lima
+- [ ] Docker Hardened Images → docker-hardened-images
+- [ ] Docker in Docker → docker-in-docker
+
+Infrastructure and deployment
+- [ ] What "on-prem" means → on-prem
+- [ ] What "managed stack applications" means in a company → managed-stack
+- [ ] Bicep → bicep
+- [ ] Kubernetes cluster → kubernetes
+- [ ] OpenShift → openshift
+- [ ] Cloud Foundry → cloud-foundry
+- [ ] Helm → helm
+- [ ] Kata Containers → kata-containers
+
+## Later
+
+Engineering mindset (ideas from an agent, delete what you do not want)
+- [ ] How to find the cause of a bug, not only the symptom → find-the-cause
+- [ ] How to read code that I did not write → read-code
+- [ ] Git: small changes and clean commits → small-commits
+- [ ] Code review: how to give it and how to take it → code-review
+- [ ] Trade-offs: every choice has a price → trade-offs
+- [ ] What to test, and what not → what-to-test
+- [ ] Logs and metrics: how to see what a system does → logs-and-metrics
+- [ ] Security basics: secrets, access and updates → security-basics
+- [ ] How to give work to an agent, and check the result → work-with-agents
+- [ ] How to ask good questions and write a short design note → design-note

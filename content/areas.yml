@@ -1,0 +1,57 @@
+# Areas
+#
+# What this file does: the eight areas of the site, with their name, colour and icon.
+#                      The order here is the order on the site.
+# Example: change "name: Containers" and run "npm run build". The name changes everywhere.
+# Do not: change an "id". Topics point to it. A new area needs a yes from the owner first.
+#
+# Each colour has two values: one for the dark theme and one for the light theme.
+# Icons you can use: see site/icons/icons.ts.
+
+- id: foundations
+  name: Foundations
+  about: How computers, networks and the web work
+  colour: { dark: "#8EA2F5", light: "#3F4FB8" }
+  icon: layers
+
+- id: tools
+  name: Tools and workflow
+  about: The terminal, Git, npm, package stores and pipelines
+  colour: { dark: "#A9B4C2", light: "#4E5B6B" }
+  icon: terminal
+
+- id: frontend
+  name: Frontend
+  about: "What runs in the browser: pages, styles, state and components"
+  colour: { dark: "#F28DBA", light: "#AD3A6F" }
+  icon: window
+
+- id: backend
+  name: Backend
+  about: Services, APIs on the server, and data
+  colour: { dark: "#C29BF0", light: "#7442B8" }
+  icon: server
+
+- id: testing
+  name: Testing
+  about: All kinds of tests, and the tools for them
+  colour: { dark: "#EBB65E", light: "#8F5D0B" }
+  icon: check-circle
+
+- id: containers
+  name: Containers
+  about: Images, containers, and the machines under them
+  colour: { dark: "#F4977A", light: "#B2452A" }
+  icon: box
+
+- id: infrastructure
+  name: Infrastructure
+  about: "Where apps run: own machines, cloud, clusters and platforms"
+  colour: { dark: "#6FC3E8", light: "#1F6E93" }
+  icon: cloud
+
+- id: mindset
+  name: Engineering mindset
+  about: "How to think: causes, trade-offs, reviews and work with agents"
+  colour: { dark: "#B9D46A", light: "#557015" }
+  icon: compass
