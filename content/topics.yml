@@ -46,14 +46,20 @@
 - id: zshrc
   title: The .zshrc file
   short: The settings file that zsh reads each time you open a terminal
-  also: [dotfile, shell settings]
+  also: [dotfile, shell settings, .bashrc]
   area: tools
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [terminal]
+  related:
+    - to: npm
+      word: helps to find
+      why: The shell finds a tool that npm installed only when its folder is in PATH
   place: [120, 480]
+  checked: 2026-12
+  added: 2026-12-24
 
 - id: npm
   title: npm

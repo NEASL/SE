@@ -16,7 +16,7 @@
 ## Now
 
 ### Tools and workflow
-- [ ] What is this file: `.zshrc` → zshrc
+- [x] What is this file: `.zshrc` → zshrc
 - [ ] npm → npm
 - [ ] Nexus Cloud (Nexus Repository and Nexus Repository Cloud) → nexus
 - [ ] Lima → lima

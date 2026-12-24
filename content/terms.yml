@@ -10,6 +10,11 @@
 #   meaning   two sentences or less, in plain words
 #   topic     the lesson that explains it best (you can leave it out)
 
+- id: alias
+  name: Alias
+  meaning: A short name for a longer command. It lives only in the shell that knows it, so most people write it into a settings file.
+  topic: zshrc
+
 - id: api
   name: API
   also: [interface]
@@ -35,6 +40,12 @@
   name: Dockerfile
   meaning: A text file with the steps to build an image. Docker reads it from top to bottom.
   topic: docker
+
+- id: environment-variable
+  name: Environment variable
+  also: [env variable, export]
+  meaning: A value with a name, like EDITOR=nano. Every program gets a copy of these values from the shell that starts it.
+  topic: zshrc
 
 - id: host
   name: Host
@@ -87,6 +98,11 @@
   also: [dependency, library]
   meaning: Code that someone else wrote and that your app uses. For Node.js, you install packages with npm.
   topic: npm
+
+- id: path-variable
+  name: PATH
+  meaning: The list of folders where the shell looks for programs. It goes from the first folder to the last, and the first one that has the program wins.
+  topic: zshrc
 
 - id: pipe
   name: Pipe
