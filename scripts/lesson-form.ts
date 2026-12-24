@@ -262,7 +262,7 @@ export const EMPTY_LESSON = `${PARTS.map(({ id, title }) => `## ${title}\n\n${FO
 export const EMPTY_VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
 //
 // The idea of "See it": <one sentence>
-// <choose: "seeIt" when the reader changes something, or "sequence" when things happen one after the other, like in tests/demo.ts>
+// <choose: "seeIt" when the reader changes something, or "sequence" when things happen one after the other, like in content/lessons/tools/terminal/viz.ts>
 
 import { arrow, box, figure, flow, seeIt } from '../../../../site/viz/kit.ts';
 

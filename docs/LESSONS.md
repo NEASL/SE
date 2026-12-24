@@ -2,6 +2,18 @@
 
 For everyone who writes or checks a lesson. The model is `content/lessons/containers/docker/`. The owner likes it as it is, so repair only real mistakes there. When this page and the model do not agree, ask the owner.
 
+## Three lessons to learn from
+
+Read the model once in a session. Then take the lesson that is closest to yours, and read only what helps you, for example its `viz.ts`.
+
+| Lesson | Its "See it" | What else it shows |
+|---|---|---|
+| `containers/docker` | Build it: every tap builds on the one before | The model for all 11 parts, for a big tool with one clear picture |
+| `tools/terminal` | Steps: the reader plays what happens after Enter | A start from zero. The choice in part 11 is about a command of an agent |
+| `tools/zshrc` | Switch: one question, four places, and a guess before the first tap | A small topic that goes deep, right after the lesson that it needs. The practice cannot break the computer of the reader |
+
+Take the pattern, not the words. All three have a small surprise in "See it". Their nuance is something that you can see for yourself, in a real message or with one command. And in "Decide", both ways sound good at first.
+
 ## The reader
 
 A junior who has read every lesson before this one on the path, and nothing more. The reader is not a native speaker, and learns with the eyes and by trying.
@@ -37,7 +49,7 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 | 10. Take it with you | 3 lines to remember, then the sources and the versions |
 | 11. Two questions | Understand: does the main idea stand? Decide: a real situation with a choice |
 
-The signs for terms, links, drawings and closed blocks are at the top of `scripts/lesson-text.ts`. The model lesson uses all of them.
+The signs for terms, links, drawings and closed blocks are at the top of `scripts/lesson-text.ts`. The model lesson uses all of them. A long command has no room in a table on a phone, so put it into a list. And in a block, a long line is cut off until the reader moves it. So the important word stands at the start, or in the text.
 
 ## The reader decides, the agent types
 
@@ -63,6 +75,7 @@ One small coffee shop app runs through all lessons. All examples come from it. K
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000.
 - **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
+- **Before the database:** the file `orders.txt` in the folder `coffee-shop` holds the drinks of the day, one on each line. The script `evening.sh` counts them for the owner of the shop.
 - **Database:** keeps the orders. The first lesson that needs it chooses which one, and writes it here.
 - **People:** guests, a colleague, the owner of the shop. They never have names.
 
@@ -74,7 +87,7 @@ Each lesson adds or improves one piece. Did a fact change? Change it here too.
 2. **Short.** 8 to 12 minutes of reading, without the closed blocks. The build stops when it is longer.
 3. **At most five new terms.** Each one is explained the first time, and is in `content/terms.yml` with this lesson as its `topic`. A word that belongs to another lesson gets a link.
 4. **Honest.** Is something simpler here than in real life? A `::: simplified` box says so.
-5. **Real.** Code and commands really work: on a new computer, in the order of the text, and when you paste a whole block at once. The output is real too.
+5. **Real.** Code and commands really work: on a new computer, in the order of the text, and when you paste a whole block at once. The output is real too. Try each block in a real terminal, because a shell reads a pasted block as one piece.
 6. **Sources.** 2 to 5 official pages, with the versions. The month goes into `checked`.
 
 ## Notes

@@ -161,6 +161,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** The reader always knows where to look, and that saves energy for the topic. Every run starts without a memory, so a rule in words slowly changes. A rule in the build does not.
 - **What else:** Only describe the form in `docs/LESSONS.md`. Then lesson 40 looks different from lesson 1, and nobody notices when it began.
 
+### Three lessons are the examples
+
+- **What:** `docs/LESSONS.md` names Docker, the terminal and the .zshrc file, with what each one shows. A writer reads the model, and then only the one that is closest. Since 24 December 2026.
+- **Why:** The form says which parts a lesson has. It cannot say what makes a part good, so that needs real examples. And reading all lessons before each new one costs more with every lesson.
+- **What else:** Learn from the newest lesson each time. Then a weak lesson makes the next one weak too.
+
 ### Every fifth lesson is about the engineering mindset
 
 - **What:** These lessons come also when their topic is marked Later.

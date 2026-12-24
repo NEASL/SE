@@ -13,7 +13,7 @@ sh automations/start.sh lesson
 ```
 
 Does it say "Nothing to do"? Then stop right there.
-Otherwise read `AGENTS.md`, then `docs/LESSONS.md`, then this file. For the first lesson in a new session, also read the model lesson in `content/lessons/containers/docker/`.
+Otherwise read `AGENTS.md`, then `docs/LESSONS.md`, then this file. For the first lesson in a new session, also read the model lesson in `content/lessons/containers/docker/`. Then look at the example that is closest to yours, see "Three lessons to learn from" in `docs/LESSONS.md`.
 
 ## 1. New wishes
 

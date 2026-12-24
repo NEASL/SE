@@ -1,5 +1,5 @@
-// A sequence for the tests. It is not on the site. It is also a good example for a new one:
-// one function draws the whole scene, so everything keeps its place, and each step says only what is different.
+// A sequence for the tests. It is not on the site, so the tests do not change when a lesson changes.
+// For your own sequence, look at a real one: content/lessons/tools/terminal/viz.ts.
 
 import type { Html } from '../site/html.ts';
 import { arrow, arrowBack, box, column, part, row, sequence } from '../site/viz/kit.ts';

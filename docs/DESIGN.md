@@ -62,11 +62,11 @@ All drawings use the parts in `site/viz/kit.ts`, so they look like one family.
 
 | Kind | Good for | Example |
 |---|---|---|
-| Steps | Things that happen in order | What happens after `docker run` |
-| Switch | With and without, this or that | A container next to a virtual machine |
+| Steps | Things that happen in order | What happens after you press Enter, in `tools/terminal` |
+| Switch | With and without, this or that | Who knows a new line in your settings, in `tools/zshrc` |
 | Layers | Things inside things | Open an image, layer by layer |
 | Slider | Cause and effect | More guests, more copies of the order service |
-| Build it | Parts that fit together | From your code to a running container |
+| Build it | Parts that fit together | From your code to a running container, in `containers/docker` |
 | Break it | What goes wrong, and how it heals | Stop one copy, and see a new one start |
 
 1. One idea per drawing. It already says something before the first tap.
@@ -87,7 +87,7 @@ The page adds the buttons Back, Play, Next and Start again. So the reader watche
 4. The drawing shows what happens. The words say why, in one or two sentences.
 5. It uses the names from "Keep this picture in your head", and the last step shows the result.
 
-Write it with `sequence`, and the other kinds with `seeIt`. Both are in `site/viz/kit.ts`, and `tests/demo.ts` is a complete sequence. The build stops when a step shows nothing new.
+Write it with `sequence`, and the other kinds with `seeIt`. Both are in `site/viz/kit.ts`, and the `viz.ts` of the lesson `tools/terminal` is a complete sequence. The build stops when a step shows nothing new.
 
 ## The map
 
