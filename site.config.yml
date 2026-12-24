@@ -2,13 +2,15 @@
 #
 # What this file does: the few settings of the whole site, in one place.
 # Example: change the text after "name:" and run "npm run build". The header, the browser tab
-#          and the feed all follow.
+#          and the feed all follow. An agent changes the docs later.
+# The names of tabs, levels, parts and other things are in site/names.ts.
 # Do not: rename the words on the left side. The build looks for exactly these words.
 
 name: Road to senior
 description: Learn software in small steps, from the first command to the view of a senior.
 
 # The folder of the site on GitHub Pages. It is the name of the repo between two slashes.
+# Did you rename the repo on GitHub? Then write the new name here. With your own domain, write only one slash.
 base: /SE/
 
 # The theme a new visitor sees first: dark or light.

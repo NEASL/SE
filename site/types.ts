@@ -60,9 +60,3 @@ export type Site = {
   /** Reading time in minutes, for every lesson that is ready. */
   minutes: Map<string, number>;
 };
-
-export const LEVEL_NAMES: Record<Level, string> = {
-  1: 'First steps',
-  2: 'Daily work',
-  3: 'Senior view',
-};

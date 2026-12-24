@@ -3,6 +3,7 @@
 
 import { html, raw, type Html } from '../html.ts';
 import { icon, mark, type MarkName } from '../icons/icons.ts';
+import { CONNECTIONS, KINDS, STATES, TABS, TRACKS } from '../names.ts';
 import type { Area, Topic } from '../types.ts';
 import { eyebrow, filters, markName, stateWord, type Progress, type TopicView } from './parts.ts';
 
@@ -34,18 +35,12 @@ const areaShape = (area: Area, topics: Topic[]): Html => {
   return html`<polygon class="map-shape area-${area.id}" data-area="${area.id}" points="${points}" stroke-width="${SHAPE_ROOM * 2}"/>`;
 };
 
-const LEGEND: [MarkName, string][] = [
-  ['now', 'Now'],
-  ['later', 'Later'],
-  ['coming', 'Not written yet'],
-  ['read', 'Read'],
-  ['known', 'Known'],
-];
+const MARKS: Record<MarkName, string> = { ...TRACKS, ...STATES };
 
 const legend = html`<details class="map-legend">
 <summary>Legend</summary>
 <ul>
-${LEGEND.map(([name, words]) => html`<li>${mark(name)}${words}</li>`)}
+${Object.entries(MARKS).map(([name, words]) => html`<li>${mark(name as MarkName)}${words}</li>`)}
 <li><svg class="map-legend-line" viewBox="0 0 24 11" aria-hidden="true"><path d="M1 5.5h20M17 2l4 3.5L17 9"/></svg>Learn this first</li>
 <li><svg class="map-legend-line map-legend-thin" viewBox="0 0 24 11" aria-hidden="true"><path d="M1 5.5h22"/></svg>Work together</li>
 </ul>
@@ -64,11 +59,11 @@ function listItem(topic: Topic, view: TopicView, all: Topic[]): Html {
   return html`<li class="map-item area-${topic.area}" id="${topic.id}" data-topic="${topic.id}" data-track="${topic.track}" tabindex="-1">
 <h3>${topic.title}</h3>
 <p>${topic.short}.</p>
-<p class="row-meta"><span class="state">${mark(markName(view))}<span data-state-word>${stateWord(view)}</span></span><span>Level ${topic.level}</span></p>
+<p class="row-meta"><span class="state">${mark(markName(view))}<span data-state-word>${stateWord(view)}</span></span><span>${KINDS.level} ${topic.level}</span></p>
 <dl>
-${topic.needs.length > 0 && html`<div><dt>Learn first</dt><dd>${commaList(topic.needs)}</dd></div>`}
-${after.length > 0 && html`<div><dt>Comes after</dt><dd>${commaList(after.map((item) => item.id))}</dd></div>`}
-${together.map(({ id, why }) => html`<div><dt>Together with</dt><dd>${link(id)}. ${why}.</dd></div>`)}
+${topic.needs.length > 0 && html`<div><dt>${CONNECTIONS['learn-first']}</dt><dd>${commaList(topic.needs)}</dd></div>`}
+${after.length > 0 && html`<div><dt>${CONNECTIONS['comes-after']}</dt><dd>${commaList(after.map((item) => item.id))}</dd></div>`}
+${together.map(({ id, why }) => html`<div><dt>${CONNECTIONS['works-together-with']}</dt><dd>${link(id)}. ${why}.</dd></div>`)}
 </dl>
 ${view.address && html`<p><a href="${view.address}">Open the lesson</a></p>`}
 </li>`;
@@ -81,10 +76,10 @@ export type MapTopic = TopicView & Pick<Topic, 'place' | 'needs' | 'related'>;
 export function mapCard(topic: MapTopic, all: MapTopic[], progress: Progress | undefined): Html {
   const link = (id: string) => html`<button class="link" type="button" data-go="${id}">${all.find((item) => item.id === id)!.title}</button>`;
   return html`<button class="map-card-close" type="button" data-close aria-label="Close">${icon('cross', 'icon-small')}</button>
-${eyebrow(topic.area, topic.areaName, `Level ${topic.level}`)}
+${eyebrow(topic.area, topic.areaName, `${KINDS.level} ${topic.level}`)}
 <h2 tabindex="-1">${topic.title}</h2>
 <p class="map-card-short">${topic.short}.</p>
-${topic.needs.length > 0 && html`<p class="map-card-first"><span>Learn first:</span> ${topic.needs.map((id, index) => html`${index > 0 && ', '}${link(id)}`)}</p>`}
+${topic.needs.length > 0 && html`<p class="map-card-first"><span>${CONNECTIONS['learn-first']}:</span> ${topic.needs.map((id, index) => html`${index > 0 && ', '}${link(id)}`)}</p>`}
 <p class="area-${topic.area}"><span class="state">${mark(markName(topic, progress))}${stateWord(topic, progress)}</span></p>
 ${topic.address && html`<p class="map-card-open"><a class="button button-main" href="${topic.address}">Open the lesson</a></p>`}`;
 }
@@ -95,7 +90,7 @@ export function mapPage(areas: Area[], topics: Topic[], views: TopicView[]): Htm
   const own = (area: Area) => topics.filter((topic) => topic.area === area.id);
   const data: MapTopic[] = topics.map((topic) => ({ ...viewOf(topic), place: topic.place, needs: topic.needs, related: topic.related }));
 
-  return html`<h1 class="visually-hidden" tabindex="-1">Map</h1>
+  return html`<h1 class="visually-hidden" tabindex="-1">${TABS.map}</h1>
 <div class="map needs-js" data-map>
 <div class="map-top">${filters}<button class="button map-to-list" type="button" data-map-list-button>${icon('list', 'icon-small')}As a list</button></div>
 <div class="map-stage" data-map-stage role="group" aria-label="Map of all topics. Arrow keys move it, plus and minus zoom. The button As a list shows the same in words.">

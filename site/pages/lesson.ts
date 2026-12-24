@@ -2,6 +2,7 @@
 
 import { html, type Html } from '../html.ts';
 import { icon, mark } from '../icons/icons.ts';
+import { CONNECTIONS, END_BUTTONS, KINDS, STATES, SUB_TITLES, TABS } from '../names.ts';
 import type { Term, Topic } from '../types.ts';
 import { arrow, box, figure, flow, part, stack, type SeeIt } from '../viz/kit.ts';
 import { closedBlock, eyebrow, markName, stateWord, type TopicView } from './parts.ts';
@@ -46,16 +47,17 @@ function neighbours(topic: Topic, topics: Topic[]): Html {
 
   const names = (list: Topic[]) => list.map((other) => other.title).join(', ');
   const column = (title: string, list: Topic[]) => part(title, stack(...list.map((other) => box({ label: other.title }))));
+  const { 'learn-first': nameBefore, 'works-together-with': nameTogether, 'comes-after': nameAfter } = CONNECTIONS;
   const words = [
-    before.length > 0 && `Learn first: ${names(before)}.`,
-    after.length > 0 && `Comes after: ${names(after)}.`,
-    together.length > 0 && `Works together with: ${names(together)}.`,
+    before.length > 0 && `${nameBefore}: ${names(before)}.`,
+    after.length > 0 && `${nameAfter}: ${names(after)}.`,
+    together.length > 0 && `${nameTogether}: ${names(together)}.`,
   ];
   return figure(
     flow(
-      ...(before.length > 0 ? [column('Learn first', before), arrow()] : []),
-      stack(box({ label: topic.title, look: 'topic' }), ...(together.length > 0 ? [column('Together with', together)] : [])),
-      ...(after.length > 0 ? [arrow(), column('Comes after', after)] : []),
+      ...(before.length > 0 ? [column(nameBefore, before), arrow()] : []),
+      stack(box({ label: topic.title, look: 'topic' }), ...(together.length > 0 ? [column(nameTogether, together)] : [])),
+      ...(after.length > 0 ? [arrow(), column(nameAfter, after)] : []),
     ),
     words.filter(Boolean).join(' '),
     { textSaysIt: true },
@@ -64,7 +66,7 @@ function neighbours(topic: Topic, topics: Topic[]): Html {
 
 /** The meaning of a term. It is on the page already, so a tap shows it at once. */
 export const termCards = (terms: Term[], base: string): Html[] =>
-  terms.map((term) => html`<div class="term-card" id="term-${term.id}" popover><p><strong>${term.name}.</strong> ${term.meaning}</p><p><a href="${base}terms/#${term.id}">See it in Terms</a></p></div>`);
+  terms.map((term) => html`<div class="term-card" id="term-${term.id}" popover><p><strong>${term.name}.</strong> ${term.meaning}</p><p><a href="${base}terms/#${term.id}">See it in ${TABS.terms}</a></p></div>`);
 
 function partSection({ id, title, text }: PartText, page: LessonPage): Html {
   if (id === 'in-short') return html`<section class="in-short" id="${id}"><h2>${title}.</h2> ${text}</section>`;
@@ -74,7 +76,7 @@ function partSection({ id, title, text }: PartText, page: LessonPage): Html {
   }
   if (id === 'take-it-with-you') {
     return html`<section id="${id}"><h2 class="title">${title}</h2><div class="remember">${text}</div>
-<div class="sources"><h3>Sources</h3>${page.sources}<p>Last checked: ${monthInWords(page.topic.checked!)}</p></div></section>`;
+<div class="sources"><h3>${SUB_TITLES.sources}</h3>${page.sources}<p>Last checked: ${monthInWords(page.topic.checked!)}</p></div></section>`;
   }
   return html`<section id="${id}"><h2 class="title">${title}</h2>${text}</section>`;
 }
@@ -82,21 +84,21 @@ function partSection({ id, title, text }: PartText, page: LessonPage): Html {
 export function lessonPage(page: LessonPage): Html {
   const { view, topic, parts, terms, next, base } = page;
   return html`<article class="lesson area-${topic.area}" data-lesson="${topic.id}" data-topic="${topic.id}" data-track="${topic.track}">
-<p class="back"><a href="${base}lessons/">${icon('back', 'icon-small')}Lessons</a></p>
-${eyebrow(topic.area, view.areaName, `Level ${topic.level}`, `${view.minutes} min read`)}
+<p class="back"><a href="${base}lessons/">${icon('back', 'icon-small')}${TABS.lessons}</a></p>
+${eyebrow(topic.area, view.areaName, `${KINDS.level} ${topic.level}`, `${view.minutes} min read`)}
 <h1 class="title" tabindex="-1">${topic.title}</h1>
 <p class="lesson-state"><span class="state">${mark(markName(view))}<span data-state-word>${stateWord(view)}</span></span></p>
 ${closedBlock('On this page', html`<ol class="contents">${parts.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ol>`)}
 ${parts.map((part) => partSection(part, page))}
 <section class="lesson-end" data-lesson-end>
 <div class="needs-js button-row">
-<button class="button button-main" type="button" data-set="known" aria-pressed="false">${icon('check', 'icon-small')}<span data-set-word>I know this now</span></button>
-<button class="button" type="button" data-set="read" aria-pressed="false">${icon('check', 'icon-small')}<span data-set-word>Mark as read</span></button>
+<button class="button button-main" type="button" data-set="known" aria-pressed="false">${icon('check', 'icon-small')}<span data-set-word>${END_BUTTONS.known.off}</span></button>
+<button class="button" type="button" data-set="read" aria-pressed="false">${icon('check', 'icon-small')}<span data-set-word>${END_BUTTONS.read.off}</span></button>
 </div>
 <p class="quiet-line needs-js">Tap again to undo. Only this browser remembers it.</p>
 ${next && (next.address
   ? html`<p class="next-lesson"><span>Next on the path</span><a href="${next.address}">${next.title}</a></p>`
-  : html`<p class="next-lesson"><span>Next on the path</span>${next.title}<span>Not written yet</span></p>`)}
+  : html`<p class="next-lesson"><span>Next on the path</span>${next.title}<span>${STATES.coming}</span></p>`)}
 </section>
 ${termCards(terms, base)}
 </article>`;

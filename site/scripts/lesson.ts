@@ -1,5 +1,6 @@
 // A lesson: the "See it" part, the meaning of a word, and the buttons at the end.
 
+import { END_BUTTONS } from '../names.ts';
 import type { Progress } from '../pages/parts.ts';
 import { play } from '../viz/player.ts';
 import { getMarks, onMarks, setMark } from './progress.ts';
@@ -36,10 +37,6 @@ export async function setUpSeeIt(box: HTMLElement): Promise<void> {
 export function setUpLesson(lesson: HTMLElement): void {
   const id = lesson.dataset.lesson!;
   const buttons = [...lesson.querySelectorAll<HTMLElement>('[data-set]')];
-  const words: Record<Progress, [off: string, on: string]> = {
-    known: ['I know this now', 'You know this'],
-    read: ['Mark as read', 'Read'],
-  };
 
   onMarks(() => {
     const state = getMarks()[id];
@@ -47,7 +44,7 @@ export function setUpLesson(lesson: HTMLElement): void {
       const name = button.dataset.set as Progress;
       const isOn = state === name || (name === 'read' && state === 'known'); // what you know, you also read
       button.setAttribute('aria-pressed', String(isOn));
-      button.querySelector('[data-set-word]')!.textContent = words[name][isOn ? 1 : 0];
+      button.querySelector('[data-set-word]')!.textContent = END_BUTTONS[name][isOn ? 'on' : 'off'];
     }
   });
 

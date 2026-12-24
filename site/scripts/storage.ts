@@ -2,12 +2,24 @@
 // Some browsers block storage, for example in private mode. Then everything still works,
 // but only until you leave the page.
 
+/**
+ * The names under which the browser keeps things. Never change one: every reader would lose what is behind it.
+ * The progress has a version. If its form ever changes, a new version can still read the old one.
+ */
+export const KEYS = {
+  theme: 'rts-theme',
+  show: 'rts-show',
+  hideKnown: 'rts-hide-known',
+  progress: 'rts-progress-v1',
+  test: 'rts-test',
+};
+
 const memory = new Map<string, string>();
 
 export function storageWorks(): boolean {
   try {
-    localStorage.setItem('rts-test', '1');
-    localStorage.removeItem('rts-test');
+    localStorage.setItem(KEYS.test, '1');
+    localStorage.removeItem(KEYS.test);
     return true;
   } catch {
     return false;

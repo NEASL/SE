@@ -12,6 +12,7 @@
 import { execFile } from 'node:child_process';
 import { globSync, readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
+import { CONNECTIONS, KINDS, LEVELS, PARTS, STATES, TRACKS } from '../site/names.ts';
 import { checkLinks } from './check-links.ts';
 import { Problems, readAreas, readConfig, readInbox, readTopics } from './content.ts';
 
@@ -96,7 +97,7 @@ function nextLesson(): string[] {
   const together = [...next.related.map((link) => link.to), ...topics.filter((topic) => topic.related.some((link) => link.to === next.id)).map((topic) => topic.id)];
   const after = topics.filter((topic) => topic.needs.includes(next.id)).map((topic) => topic.id);
   const list = (ids: string[]) => ids.join(', ') || 'nothing';
-  return [`Write the lesson "${next.title}": npm run new -- ${next.area} ${next.id}\n     Level ${next.level}. Learn first: ${list(next.needs)}. Together with: ${list(together)}. Comes after: ${list(after)}.${mindset ? '\n     This is the fifth lesson, so it comes from Engineering mindset.' : ''}${next.hint ? `\n     Hint: ${next.hint}` : ''}`];
+  return [`Write the lesson "${next.title}": npm run new -- ${next.area} ${next.id}\n     ${KINDS.level} ${next.level}. ${CONNECTIONS['learn-first']}: ${list(next.needs)}. ${CONNECTIONS['works-together-with']}: ${list(together)}. ${CONNECTIONS['comes-after']}: ${list(after)}.${mindset ? '\n     This is the fifth lesson, so it comes from Engineering mindset.' : ''}${next.hint ? `\n     Hint: ${next.hint}` : ''}`];
 }
 
 // --- The designer ------------------------------------------------------------
@@ -116,6 +117,7 @@ async function maintenance(): Promise<string[]> {
     ...(danger > 0 ? [`npm audit names ${danger} security problems in the packages. Update them now.`] : []),
     ...links.gone.map((line) => `Dead link: ${line}`),
     ...noticedFor('owner').filter(isAnswered).map((line) => `The owner answered. Do it, and take the line out of the report: ${line}`),
+    ...oldNames(),
     ...noticedFor('maintenance').map((line) => `From the report: ${line}`),
     ...old.map((topic) => `Read the sources of "${topic.id}" again. The last time was ${topic.checked}.`),
     ...(updates.length > 0 ? [`Packages. There are newer versions: ${updates.join(', ')}. Write "Packages" in the log.`] : []),
@@ -123,6 +125,23 @@ async function maintenance(): Promise<string[]> {
     ...(log.length > MOST_LOG_ENTRIES ? [`docs/LOG.md has ${log.length} entries. Move the oldest ${log.length - MOST_LOG_ENTRIES} to docs/log/<year>.md.`] : []),
   ];
   return work.length > 0 ? work : freshLook('maintenance');
+}
+
+/**
+ * The site takes every name from site/names.ts and site.config.yml. But the docs are plain text.
+ * So when the owner renames something, the caretaker writes the new name into these files too.
+ */
+function oldNames(): string[] {
+  const names: Record<string, string[]> = {
+    'README.md': [`# ${config.name}\n`, `${config.base})`],
+    'docs/LESSONS.md': [...PARTS.map(({ title }, index) => `| ${index + 1}. ${title} |`), ...Object.entries(LEVELS).map(([level, name]) => `| ${level}. ${name} |`)],
+    'docs/DESIGN.md': Object.values({ ...TRACKS, ...STATES }).map((name) => `| ${name} |`),
+  };
+  return Object.entries(names).flatMap(([file, words]) => {
+    const text = readFileSync(file, 'utf8');
+    const missing = words.filter((word) => !text.includes(word)).map((word) => word.trim());
+    return missing.length > 0 ? [`A new name. ${file} still has an old one. Write there: ${missing.join(' and ')}`] : [];
+  });
 }
 
 /** Newer versions of the npm packages, and of the steps that GitHub runs. */

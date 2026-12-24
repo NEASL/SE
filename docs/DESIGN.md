@@ -32,7 +32,7 @@ Each area has one colour, so the reader builds a map in the head: pink is the br
 | Open ring | Later |
 | Dashed ring | Not written yet |
 | Half-filled dot | Read |
-| Check mark | I know this |
+| Check mark | Known |
 
 The shape says Now or Later, and the colour says the area. The word is always next to the mark. On the map, the legend explains it.
 

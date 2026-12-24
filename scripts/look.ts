@@ -8,6 +8,7 @@
 
 import { mkdirSync, rmSync } from 'node:fs';
 import { chromium } from '@playwright/test';
+import { KEYS } from '../site/scripts/storage.ts';
 import { launchOptions } from './browser.ts';
 import { serve } from './serve.ts';
 
@@ -24,7 +25,7 @@ const browser = await chromium.launch(launchOptions);
 async function takePicture(width: number, height: number, theme: string): Promise<{ name: string; image: Buffer }> {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(4000);
-  await page.addInitScript((name) => localStorage.setItem('rts-theme', name), theme);
+  await page.addInitScript(([key, name]) => localStorage.setItem(key!, name!), [KEYS.theme, theme]);
   const answer = await page.goto(site + address);
   if (!answer?.ok()) throw new Error(`There is no page "${address}". Did you build the site?`);
   await page.evaluate(() => document.fonts.ready);

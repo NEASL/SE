@@ -1,6 +1,7 @@
 // Terms: the glossary, A to Z. Every term has its own address, like terms/#image.
 
 import { html, type Html } from '../html.ts';
+import { KINDS, TABS } from '../names.ts';
 import type { Term } from '../types.ts';
 import { searchField, type TopicView } from './parts.ts';
 
@@ -34,14 +35,14 @@ function entryRow({ name, term, isOtherName }: Entry, topics: TopicView[]): Html
   const lesson = topics.find((topic) => topic.id === term.topic);
   return html`<div class="term-row" id="${term.id}" tabindex="-1">
 <dt>${term.name}</dt>
-<dd>${term.meaning}${term.also.length > 0 && html`<span class="term-also">Also: ${term.also.join(', ')}</span>`}${lesson?.address && html`<span class="term-also">Lesson: <a href="${lesson.address}">${lesson.title}</a></span>`}</dd>
+<dd>${term.meaning}${term.also.length > 0 && html`<span class="term-also">Also: ${term.also.join(', ')}</span>`}${lesson?.address && html`<span class="term-also">${KINDS.lesson}: <a href="${lesson.address}">${lesson.title}</a></span>`}</dd>
 </div>`;
 }
 
 export function termsPage(terms: Term[], topics: TopicView[]): Html {
   const all = entries(terms);
   const letters = [...new Set(all.map((entry) => firstLetter(entry.name)))].sort((a, b) => Number(a === NUMBERS) - Number(b === NUMBERS));
-  return html`<h1 class="title" tabindex="-1">Terms</h1>
+  return html`<h1 class="title" tabindex="-1">${TABS.terms}</h1>
 <p class="lead">Every word that the lessons explain, in two sentences or less.</p>
 ${searchField('Search terms, lessons and notes')}
 <div data-search-hides>

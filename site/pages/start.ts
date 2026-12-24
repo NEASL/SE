@@ -3,6 +3,7 @@
 
 import { html, type Html } from '../html.ts';
 import { icon } from '../icons/icons.ts';
+import { KINDS, NEXT_BADGE, STATES, TABS } from '../names.ts';
 import { closedBlock, emptyState, topicRow, type Progress, type TopicView } from './parts.ts';
 
 export type Marks = Record<string, Progress | undefined>;
@@ -19,20 +20,20 @@ export function progressView(topics: TopicView[], marks: Marks): Html {
   // The next lesson is the first one on the path that is written and not read yet.
   const next = written.find((topic) => !marks[topic.id]);
   const after = topics.slice(next ? topics.indexOf(next) + 1 : 0).filter((topic) => !marks[topic.id]).slice(0, 3);
-  const about = (topic: TopicView) => `${topic.areaName} · Level ${topic.level}`;
+  const about = (topic: TopicView) => `${topic.areaName} · ${KINDS.level} ${topic.level}`;
 
   return html`<section class="numbers" aria-label="My progress">
-<p class="big-number"><span class="display">${known}</span> <span class="unit">${lessonWord(known)} known</span></p>
+<p class="big-number"><span class="display">${known}</span> <span class="unit">${lessonWord(known)} ${STATES.known.toLowerCase()}</span></p>
 <p class="progress"><progress class="bar" value="${known}" max="${topics.length}" aria-label="My way on the path"></progress><span>${known} of ${topics.length} topics on the path</span></p>
 <dl class="stats">
-<div><dt>Read</dt><dd>${read}</dd></div>
+<div><dt>${STATES.read}</dt><dd>${read}</dd></div>
 <div><dt>To read</dt><dd>${toRead}</dd></div>
 </dl>
 </section>
 <section>
 <h2 class="title">Next</h2>
 ${next
-  ? html`<ul class="rows">${topicRow(next, { about: about(next), badge: 'Start here' })}</ul><p><a class="button button-main" href="${next.address}">Open the lesson</a></p>`
+  ? html`<ul class="rows">${topicRow(next, { about: about(next), badge: NEXT_BADGE })}</ul><p><a class="button button-main" href="${next.address}">Open the lesson</a></p>`
   : emptyState('check', 'You read every lesson', 'A new one comes soon. The map shows what is next.')}
 </section>
 ${after.length > 0 && html`<section>
@@ -41,7 +42,7 @@ ${after.length > 0 && html`<section>
 </section>`}`;
 }
 
-export const startPage = (topics: TopicView[]): Html => html`<h1 class="visually-hidden" tabindex="-1">Start</h1>
+export const startPage = (topics: TopicView[]): Html => html`<h1 class="visually-hidden" tabindex="-1">${TABS.start}</h1>
 <div data-progress-view>${progressView(topics, {})}</div>
 <p class="quiet-line" data-storage-note hidden>Your browser does not keep data for this site, so your marks stay only until you leave this page.</p>
 <section class="needs-js">

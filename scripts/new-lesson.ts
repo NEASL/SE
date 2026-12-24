@@ -7,6 +7,7 @@
 // A new topic gets a free place on the map, close to the other topics of its area. The old ones do not move.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { CONNECTIONS } from '../site/names.ts';
 import type { Topic } from '../site/types.ts';
 import { Problems, readAreas, readTopics } from './content.ts';
 
@@ -147,11 +148,11 @@ Fix:
 
 ## How it connects
 
-### Learn first
+### ${CONNECTIONS['learn-first']}
 
-### Works together with
+### ${CONNECTIONS['works-together-with']}
 
-### Comes after
+### ${CONNECTIONS['comes-after']}
 
 ## Take it with you
 

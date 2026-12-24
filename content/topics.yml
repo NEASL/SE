@@ -11,7 +11,7 @@
 #   hint      what this lesson should show. Only for the writer of the lesson, never on the site
 #   also      other names, so the search finds them
 #   area      an id from content/areas.yml
-#   level     1 first steps, 2 daily work, 3 senior view
+#   level     1, 2 or 3. Their names are in site/names.ts
 #   track     now or later
 #   status    coming (not written yet) or ready
 #   origin    inbox (a wish from the owner) or bridge (added to close a gap)
@@ -21,7 +21,7 @@
 #   checked   the month the sources were last checked
 #   added     the day the lesson went online
 
-# --- Level 1: first steps ----------------------------------------------------
+# --- Level 1 ------------------------------------------------------------------
 
 - id: terminal
   title: Terminal and shell
@@ -198,7 +198,7 @@
   needs: [http-and-apis]
   place: [50, 200]
 
-# --- Level 2: daily work -----------------------------------------------------
+# --- Level 2 ------------------------------------------------------------------
 
 - id: git-basics
   title: Git basics
@@ -516,7 +516,7 @@
   needs: [git-basics, kinds-of-tests]
   place: [300, 620]
 
-# --- Level 3: senior view ----------------------------------------------------
+# --- Level 3 ------------------------------------------------------------------
 
 - id: pact
   title: Pact

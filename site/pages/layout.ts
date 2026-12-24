@@ -2,18 +2,14 @@
 
 import { createHash } from 'node:crypto';
 import { html, raw, type Html } from '../html.ts';
-import { brandMark, icon, markShapes, type IconName } from '../icons/icons.ts';
+import { brandMark, icon, markShapes } from '../icons/icons.ts';
+import { TABS } from '../names.ts';
+import { KEYS } from '../scripts/storage.ts';
 import type { Config } from '../types.ts';
 
-export type Tab = 'start' | 'path' | 'lessons' | 'map' | 'terms';
+export type Tab = keyof typeof TABS;
 
-const TABS: { id: Tab; name: string; address: string }[] = [
-  { id: 'start', name: 'Start', address: '' },
-  { id: 'path', name: 'Path', address: 'path/' },
-  { id: 'lessons', name: 'Lessons', address: 'lessons/' },
-  { id: 'map', name: 'Map', address: 'map/' },
-  { id: 'terms', name: 'Terms', address: 'terms/' },
-];
+const addressOf = (tab: Tab): string => (tab === 'start' ? '' : `${tab}/`);
 
 /** The files that the build made. Their names change when their content changes. */
 export type Assets = {
@@ -46,7 +42,7 @@ export type Page = {
  * It also tells the styles that JavaScript works.
  */
 const themeScript = (assets: Assets): string =>
-  `(function(d){d.classList.add('js');try{var t=localStorage.getItem('rts-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}document.querySelector('meta[name=theme-color]').content=${JSON.stringify(assets.themeColours)}[d.dataset.theme]})(document.documentElement)`;
+  `(function(d){d.classList.add('js');try{var t=localStorage.getItem('${KEYS.theme}');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}document.querySelector('meta[name=theme-color]').content=${JSON.stringify(assets.themeColours)}[d.dataset.theme]})(document.documentElement)`;
 
 /**
  * Tells the browser: load only files of this site, and run only our own scripts.
@@ -106,7 +102,7 @@ ${markShapes}
 <div class="header-inner">
 <a class="brand" href="${base}">${brandMark}<span>${name}</span></a>
 <nav class="tabs" aria-label="Tabs">
-${TABS.map((tab) => html`<a class="tab" href="${base}${tab.address}"${tab.id === page.tab ? raw(' aria-current="page"') : ''}><span class="tab-pill">${icon(tab.id as IconName)}</span><span class="tab-name">${tab.name}</span></a>\n`)}</nav>
+${(Object.keys(TABS) as Tab[]).map((tab) => html`<a class="tab" href="${base}${addressOf(tab)}"${tab === page.tab ? raw(' aria-current="page"') : ''}><span class="tab-pill">${icon(tab)}</span><span class="tab-name">${TABS[tab]}</span></a>\n`)}</nav>
 <button class="theme needs-js" type="button" data-theme-button aria-label="Switch between dark and light"><span class="theme-circle">${icon('moon', 'icon-small theme-dark')}${icon('sun', 'icon-small theme-light')}</span></button>
 </div>
 </header>

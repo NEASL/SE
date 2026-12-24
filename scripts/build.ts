@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { build as bundle } from 'esbuild';
 import type { Html } from '../site/html.ts';
 import type { IconName } from '../site/icons/icons.ts';
+import { PARTS, TABS } from '../site/names.ts';
 import { layout, type Assets, type Page } from '../site/pages/layout.ts';
 import { lessonPage } from '../site/pages/lesson.ts';
 import { lessonsPage, type NoteView } from '../site/pages/lessons.ts';
@@ -26,7 +27,7 @@ import type { Site, Theme, Topic } from '../site/types.ts';
 import type { SeeIt } from '../site/viz/kit.ts';
 import { Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
-import { createRenderer, PARTS, type LessonText } from './lesson-text.ts';
+import { createRenderer, type LessonText } from './lesson-text.ts';
 import { picture } from './pictures.ts';
 import { allStyles, readTokens } from './styles.ts';
 
@@ -193,10 +194,10 @@ const termsOf = (ids: string[]) => terms.filter((term) => ids.includes(term.id))
 const noteViews = notes.map((note) => note.view);
 
 writePage({ address: '', title: config.name, description: config.description, tab: 'start', body: startPage(views) });
-writePage({ address: 'path/', title: 'Path', description: `All ${topics.length} topics in learning order, in three levels.`, tab: 'path', body: pathPage(views) });
-writePage({ address: 'lessons/', title: 'Lessons', description: 'All lessons and notes by area, from basic to advanced.', tab: 'lessons', scripts: [assets.search], body: lessonsPage(areas, views, noteViews) });
-writePage({ address: 'map/', title: 'Map', description: `The big picture: ${topics.length} topics and how they connect.`, tab: 'map', className: 'page-map', scripts: [assets.map], body: mapPage(areas, topics, views) });
-writePage({ address: 'terms/', title: 'Terms', description: 'Every special word of the lessons, in two sentences or less.', tab: 'terms', scripts: [assets.search], body: termsPage(terms, views) });
+writePage({ address: 'path/', title: TABS.path, description: `All ${topics.length} topics in learning order, in three levels.`, tab: 'path', body: pathPage(views) });
+writePage({ address: 'lessons/', title: TABS.lessons, description: 'All lessons and notes by area, from basic to advanced.', tab: 'lessons', scripts: [assets.search], body: lessonsPage(areas, views, noteViews) });
+writePage({ address: 'map/', title: TABS.map, description: `The big picture: ${topics.length} topics and how they connect.`, tab: 'map', className: 'page-map', scripts: [assets.map], body: mapPage(areas, topics, views) });
+writePage({ address: 'terms/', title: TABS.terms, description: 'Every special word of the lessons, in two sentences or less.', tab: 'terms', scripts: [assets.search], body: termsPage(terms, views) });
 
 for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
   const at = topics.indexOf(topic);

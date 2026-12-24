@@ -95,7 +95,7 @@ You work here like an owner, not like a visitor. A typo, a dead link or an uncle
 
 1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the next lesson. Such a gap gets a **bridge** topic. At most two in seven days, each with its reason in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and never add it again.
 2. Change something only when you can say in one sentence what gets better for the reader.
-3. Nothing is written twice. Look for the place where a thing lives, and change it there. `README.md` has the list.
+3. Nothing is written twice. Look for the place where a thing lives, and change it there. `README.md` has the list. A name that two files need stands in `site/names.ts`.
 4. Few files, few packages, clear names. A junior must be able to read this repo. A new package needs a reason in `docs/DECISIONS.md`.
 
 ## How to write

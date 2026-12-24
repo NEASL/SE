@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:4000/SE/`. After each change, load the page again.
+Then open the address that you see there. After each change, load the page again.
 
 ## How to change things
 
@@ -31,11 +31,15 @@ You do not need to read code for this. Each file explains itself in its first li
 | Change the order | `content/topics.yml` | Move a topic up, and it moves up on the path |
 | Say what a lesson should show | `content/topics.yml` | Add `hint: Show it with two shops` to the topic |
 | Rename or colour an area | `content/areas.yml` | Change `name: Containers` |
-| Get more or fewer lessons | `site.config.yml` | `lessons_per_week: 3` |
+| Rename a tab, a level, a lesson part or a button | `site/names.ts` | Change `'Later'` to `'Some day'` |
+| Rename the site or the repo | `site.config.yml` | Change `name:`, or `base:` when the repo has a new name |
+| Get more or fewer lessons | `site.config.yml` | `lessons_per_week: 5` |
 | Change colours, sizes and spaces | `design/tokens.yml` | Change the value of `accent` |
 | Give work to an agent | `docs/NOTICED.md` | `- [visual] docker: the second arrow is hard to see` |
 | Change what an agent does | `automations/` | One file for each role |
 | Change the rules for all agents | `AGENTS.md` | They are the same for every role |
+
+Every name stands in one place. The site, the lessons and the tests follow by themselves, and an agent changes the docs later.
 
 You can also edit these files on GitHub, in the browser or on your phone. Is something wrong in your change? Then the old site stays online, and the check says in one sentence which line to repair.
 
@@ -56,6 +60,7 @@ You can also edit these files on GitHub, in the browser or on your phone. Is som
 content/       what the site says: wishes, topics, lessons, notes, terms, areas
 design/        every colour, size and space
 site/          how the site looks and works: pages, styles, scripts, map
+  names.ts     every name that stands in more than one place
   viz/         the kit of parts for all drawings
 scripts/       the build, the checks and the small helpers
 tests/         what a real browser checks

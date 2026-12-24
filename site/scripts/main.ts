@@ -4,7 +4,7 @@ import { setUpCopyButtons } from './copy.ts';
 import { setUpLesson, setUpSeeIt, setUpTerms } from './lesson.ts';
 import { setUpLists } from './lists.ts';
 import { setUpStart } from './start.ts';
-import { write } from './storage.ts';
+import { KEYS, write } from './storage.ts';
 
 const root = document.documentElement;
 const base = document.body.dataset.base!;
@@ -15,7 +15,7 @@ function setUpTheme(): void {
   describe();
   button.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    write('rts-theme', root.dataset.theme);
+    write(KEYS.theme, root.dataset.theme);
     const colour = getComputedStyle(root).getPropertyValue('--bg').trim();
     document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = colour;
     describe();

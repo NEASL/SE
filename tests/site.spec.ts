@@ -2,6 +2,8 @@
 
 import { readFileSync } from 'node:fs';
 import { expect, test as plainTest } from '@playwright/test';
+import { FILTERS } from '../site/names.ts';
+import { KEYS } from '../site/scripts/storage.ts';
 import { test } from './helpers.ts';
 import { LESSONS, PAGES } from './pages.ts';
 
@@ -66,10 +68,10 @@ test('the filter Later hides what is Now, on every list, and the browser remembe
   }
 });
 
-test('the filter "Hide what I know" says so when nothing is left', async ({ page }) => {
+test(`the filter "${FILTERS.hideKnown}" says so when nothing is left`, async ({ page }) => {
   await page.goto('path/');
   const ids = await page.locator('.row[data-topic]').evaluateAll((rows) => rows.map((row) => (row as HTMLElement).dataset.topic!));
-  await page.evaluate((all) => localStorage.setItem('rts-progress-v1', JSON.stringify(Object.fromEntries(all.map((id) => [id, 'known'])))), ids);
+  await page.evaluate(([key, all]) => localStorage.setItem(key, JSON.stringify(Object.fromEntries(all.map((id) => [id, 'known'])))), [KEYS.progress, ids] as const);
   await page.reload();
   await page.locator('[data-hide-known]').click();
   await expect(page.locator('[data-nothing-left]')).toBeVisible();

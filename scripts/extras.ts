@@ -2,6 +2,7 @@
 
 import { escapeHtml, html } from '../site/html.ts';
 import { BRAND, brandMark } from '../site/icons/icons.ts';
+import { KINDS, STATES } from '../site/names.ts';
 import type { NoteView } from '../site/pages/lessons.ts';
 import type { TopicView } from '../site/pages/parts.ts';
 import type { SearchEntry } from '../site/scripts/search.ts';
@@ -18,14 +19,14 @@ export function searchIndex({ config, topics, terms }: Site, views: TopicView[],
   const wordsOf = (id: string) => (used.get(id) ?? []).flatMap((term) => [term.name, ...term.also]);
   return [
     ...views.map((view): SearchEntry => ({
-      kind: view.address ? 'Lesson' : 'Not written yet',
+      kind: view.address ? KINDS.lesson : STATES.coming,
       title: view.title,
       text: view.short,
       also: [...topics.find((topic) => topic.id === view.id)!.also, ...wordsOf(view.id)].join(' '),
       address: view.address ?? `${base}map/#${view.id}`,
     })),
-    ...notes.map((note): SearchEntry => ({ kind: 'Note', title: note.title, text: `Goes with ${note.lessonTitle}`, also: wordsOf(note.id).join(' '), address: note.address })),
-    ...terms.map((term): SearchEntry => ({ kind: 'Term', title: term.name, text: term.meaning, also: term.also.join(' '), address: `${base}terms/#${term.id}` })),
+    ...notes.map((note): SearchEntry => ({ kind: KINDS.note, title: note.title, text: `Goes with ${note.lessonTitle}`, also: wordsOf(note.id).join(' '), address: note.address })),
+    ...terms.map((term): SearchEntry => ({ kind: KINDS.term, title: term.name, text: term.meaning, also: term.also.join(' '), address: `${base}terms/#${term.id}` })),
   ];
 }
 

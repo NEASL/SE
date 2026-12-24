@@ -3,10 +3,12 @@
 
 import { html } from '../html.ts';
 import { chevron } from '../icons/icons.ts';
+import { STATES } from '../names.ts';
 import { emptyState } from '../pages/parts.ts';
 
 export type SearchEntry = {
-  kind: 'Lesson' | 'Note' | 'Term' | 'Not written yet';
+  /** What it is, in words: a lesson, a note, a term, or not written yet. */
+  kind: string;
   title: string;
   text: string;
   /** Other names for the same thing. */
@@ -34,7 +36,7 @@ export function find(entries: SearchEntry[], query: string): SearchEntry[] {
     .map((entry) => {
       const each = words.map((word) => points(entry, word));
       const total = each.includes(0) ? 0 : each.reduce((sum, value) => sum + value, 0);
-      return { entry, total: total && total + (entry.kind === 'Not written yet' ? 0 : 1) };
+      return { entry, total: total && total + (entry.kind === STATES.coming ? 0 : 1) };
     })
     .filter(({ total }) => total > 0)
     .sort((a, b) => b.total - a.total)

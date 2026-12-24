@@ -3,6 +3,7 @@
 
 import { html, type Html } from '../html.ts';
 import { chevron, icon, mark, type IconName, type MarkName } from '../icons/icons.ts';
+import { FILTERS, STATES, TRACKS } from '../names.ts';
 import type { Level, Track } from '../types.ts';
 
 /** What the reader did with a lesson. No state means: not started. */
@@ -23,17 +24,14 @@ export type TopicView = {
   minutes?: number;
 };
 
-export const TRACK_WORDS: Record<Track, string> = { now: 'Now', later: 'Later' };
-
 /** Picks the mark: the state wins, then "not written yet", then Now or Later. */
 export const markName = (topic: TopicView, progress?: Progress): MarkName =>
   progress ?? (topic.address ? topic.track : 'coming');
 
 /** The word next to the mark. It says the same as the mark. */
 export const stateWord = (topic: TopicView, progress?: Progress): string => {
-  const track = TRACK_WORDS[topic.track];
-  if (progress) return `${track} · ${progress}`;
-  return topic.address ? track : `${track} · not written yet`;
+  const state = progress ?? (topic.address ? undefined : 'coming');
+  return state ? `${TRACKS[topic.track]} · ${STATES[state].toLowerCase()}` : TRACKS[topic.track];
 };
 
 type RowOptions = {
@@ -55,14 +53,11 @@ ${topic.address ? html`<a class="row-link" href="${topic.address}">${text}${chev
 </li>`;
 }
 
-/** The switch All, Now, Later, and the button "Hide what I know". They need JavaScript. */
+/** The switch All, Now, Later, and the button that hides what I know. They need JavaScript. */
 export const filters = html`<div class="filters needs-js" role="group" aria-label="What to show">
 <div class="switch">
-<button type="button" data-show="all" aria-pressed="true">All</button>
-<button type="button" data-show="now" aria-pressed="false">Now</button>
-<button type="button" data-show="later" aria-pressed="false">Later</button>
-</div>
-<button class="toggle" type="button" data-hide-known aria-pressed="false">${icon('check', 'icon-small')}Hide what I know</button>
+${Object.entries({ all: FILTERS.all, ...TRACKS }).map(([show, name]) => html`<button type="button" data-show="${show}" aria-pressed="${show === 'all'}">${name}</button>\n`)}</div>
+<button class="toggle" type="button" data-hide-known aria-pressed="false">${icon('check', 'icon-small')}${FILTERS.hideKnown}</button>
 </div>`;
 
 export function emptyState(name: IconName, title: string, text: Html | string): Html {
@@ -70,7 +65,7 @@ export function emptyState(name: IconName, title: string, text: Html | string): 
 }
 
 /** Shown when a filter hides everything. */
-export const nothingLeft = html`<div class="needs-js" data-nothing-left hidden>${emptyState('check', 'Nothing here', 'The filters hide every topic. Choose "All", and switch off "Hide what I know".')}</div>`;
+export const nothingLeft = html`<div class="needs-js" data-nothing-left hidden>${emptyState('check', 'Nothing here', `The filters hide every topic. Choose "${FILTERS.all}", and switch off "${FILTERS.hideKnown}".`)}</div>`;
 
 /** The search field on Lessons and Terms. The results take the place of the list. */
 export const searchField = (label: string): Html => html`<div class="needs-js" data-search>

@@ -85,6 +85,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A new account name needs no change in the code.
 - **What else:** Write it into `site.config.yml`.
 
+### Every name stands in one place
+
+- **What:** The names of tabs, levels, states, lesson parts and buttons are in `site/names.ts`. The name and the address of the site are in `site.config.yml`. Since 24 December 2026.
+- **Why:** The owner wants to rename a thing with one change. All pages, lessons and tests follow at once. Only three docs hold a copy, and `todo` tells the caretaker when one of them is old.
+- **What else:** Search and replace in the whole repo. That also changes words that only look the same.
+
 ### The browser refuses files from other servers
 
 - **What:** Every page tells the browser to load only our own files, and to run only our own scripts. It is one line in `site/pages/layout.ts`, with the name Content-Security-Policy.

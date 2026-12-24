@@ -1,11 +1,9 @@
 // My marks: which lessons I read, and which I know. Only this browser keeps them.
-// The key has a version. If the form ever changes, a new version can still read the old one.
 
 import type { Progress } from '../pages/parts.ts';
 import type { Marks } from '../pages/start.ts';
-import { read, write } from './storage.ts';
+import { KEYS, read, write } from './storage.ts';
 
-const KEY = 'rts-progress-v1';
 const ID = /^[a-z0-9-]+$/;
 
 const isProgress = (value: unknown): value is Progress => value === 'read' || value === 'known';
@@ -18,7 +16,7 @@ function clean(value: unknown): Marks {
 
 export function getMarks(): Marks {
   try {
-    return clean(JSON.parse(read(KEY) ?? '{}'));
+    return clean(JSON.parse(read(KEYS.progress) ?? '{}'));
   } catch {
     return {};
   }
@@ -35,7 +33,7 @@ export function onMarks(listener: () => void): void {
 const tellAll = (): void => listeners.forEach((listener) => listener());
 
 export function setMarks(marks: Marks): void {
-  write(KEY, JSON.stringify(clean(marks)));
+  write(KEYS.progress, JSON.stringify(clean(marks)));
   tellAll();
 }
 
@@ -47,7 +45,7 @@ export function setMark(id: string, state: Progress | undefined): void {
 }
 
 addEventListener('storage', (event) => {
-  if (event.key === KEY) tellAll();
+  if (event.key === KEYS.progress) tellAll();
 });
 // The Back button can show an old copy of a page. Then the marks may be old too.
 addEventListener('pageshow', (event) => {

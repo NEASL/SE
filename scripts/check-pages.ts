@@ -26,7 +26,7 @@ for (const [file, text] of texts) {
 
 // --- Links -------------------------------------------------------------------
 
-/** The file in dist/ that belongs to an address like "/SE/map/". */
+/** The file in dist/ that belongs to an address of the site. */
 function fileOf(address: string): string {
   const path = `dist/${address.slice(base.length)}`;
   return path.endsWith('/') ? `${path}index.html` : path;
