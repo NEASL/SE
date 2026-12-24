@@ -61,6 +61,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** An idea comes at any moment, often on a phone. A form with boxes and arrows would stop it. A wrong sign must not make a wish disappear, so `tests/inbox.spec.ts` tries many of them.
 - **What else:** A form in the Issues of GitHub. It looks nicer, but it is one more place, and strangers can write there.
 
+### The settings on GitHub stay as they are
+
+- **What:** The Issues stay on, and no rule of GitHub protects `main`. The owner decided this on 24 December 2026.
+- **Why:** No agent reads the Issues, so nothing that a stranger writes there becomes work. Only the owner and the automations can write to `main`, and GitHub checks everything before the site changes.
+- **What else:** Turn the Issues off, and forbid a forced push with a rule. That stays possible, but do not ask the owner again.
+
 ### The rules for commit messages are for agents
 
 - **What:** Every commit made with Git has no link, no co-author and no word about AI in its message. In a commit from the website of GitHub, the check looks only for private things. Since 24 December 2026.

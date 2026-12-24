@@ -1,6 +1,6 @@
 # What a good lesson is
 
-For everyone who writes or checks a lesson. The model is `content/lessons/containers/docker/`. When this page and the model do not agree, ask the owner.
+For everyone who writes or checks a lesson. The model is `content/lessons/containers/docker/`. The owner likes it as it is, so repair only real mistakes there. When this page and the model do not agree, ask the owner.
 
 ## The reader
 
