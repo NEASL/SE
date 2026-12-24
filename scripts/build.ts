@@ -63,7 +63,7 @@ async function check<T>(file: string, work: (fail: (text: string) => never) => T
     return await work((text) => { throw new TextProblem(text); });
   } catch (error) {
     if (!(error instanceof TextProblem)) throw error;
-    problems.add(file, undefined, error.message);
+    problems.add(file, undefined, error.message.split('\n')[0]!); // the Markdown library adds a second line about itself
     return undefined;
   }
 }
@@ -245,7 +245,11 @@ write('robots.txt', robots(ORIGIN + base));
 write('manifest.webmanifest', manifest(config, tokens.colours));
 write('favicon.svg', favicon(tokens.colours));
 write('licences/inter-font.txt', readFileSync('site/font/OFL.txt', 'utf8'));
-for (const [from, to] of Object.entries(config.moved)) write(`${from}index.html`, movedPage(base + to));
+for (const [from, to] of Object.entries(config.moved)) {
+  if (addresses.includes(from)) problems.add('site.config.yml', undefined, `"moved" has the old address "${from}", but there is still a page with that address.`);
+  write(`${from}index.html`, movedPage(base + to));
+}
+problems.stopIfAny();
 
 /** The colour of the page and of the mark, in the theme that a new visitor sees. */
 const inColour = (colour: Record<Theme, string>) => ({ page: tokens.colours.bg![config.default_theme], mark: colour[config.default_theme] });

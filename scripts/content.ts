@@ -57,6 +57,7 @@ export function readYaml(file: string, problems: Problems): YamlFile {
 }
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
+const isItem = (value: unknown): value is object => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isColour = (value: unknown): value is string => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 const orList = (words: readonly (string | number)[]): string => words.map((word) => `"${word}"`).join(' or ');
 
@@ -69,11 +70,37 @@ function checkKeys(yaml: YamlFile, path: Path, item: object, allowed: string[], 
   }
 }
 
+/** The words that hold a list, and what such a list looks like. */
+const LISTS: Record<string, { fits: (value: unknown) => boolean; like: string }> = {
+  also: { fits: isText, like: '[one name, "443"]. Numbers need quotes' },
+  needs: { fits: isText, like: '[terminal, npm]' },
+  related: { fits: isItem, like: 'the one under "docker" in content/topics.yml' },
+  place: { fits: Number.isFinite, like: '[420, 180]' },
+};
+
+/** Reads a file that is a list of items. When its form is wrong it stops here, because the other checks could not read it. */
+function readItems<Item extends { id: string }>(file: string, problems: Problems): { yaml: YamlFile; items: Item[] } {
+  const yaml = readYaml(file, problems);
+  const items: any[] = Array.isArray(yaml.data) ? yaml.data : [];
+  if (yaml.data && items !== yaml.data) problems.add(file, 1, 'this file must be a list. Every item starts with "- id: ".');
+
+  items.forEach((item, index) => {
+    if (!isItem(item)) return problems.add(file, yaml.line([index]), 'every item must start with "- id: ", with its other words under it.');
+    for (const [word, value] of Object.entries(item)) {
+      const list = LISTS[word];
+      if (list && value !== null && !(Array.isArray(value) && value.every(list.fits))) problems.add(file, yaml.line([index, word]), `"${word}" must be a list, like ${list.like}.`);
+    }
+  });
+  problems.stopIfAny();
+  checkIds(yaml, items, problems);
+  return { yaml, items };
+}
+
 function checkIds(yaml: YamlFile, items: { id?: unknown }[], problems: Problems): void {
   const seen = new Set<string>();
   items.forEach((item, index) => {
     const line = yaml.line([index, 'id']);
-    if (!isText(item?.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id)) {
+    if (!isText(item.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id)) {
       problems.add(yaml.file, line, 'every item needs an "id" of small letters, numbers and "-", like "docker-on-mac".');
     } else if (seen.has(item.id)) {
       problems.add(yaml.file, line, `the id "${item.id}" is used twice. An id must be unique.`);
@@ -107,15 +134,15 @@ export function readConfig(problems: Problems): Config {
   }
   if (!(config.reading_speed > 0)) wrong('reading_speed', '"reading_speed" must be a number above 0, like 180.');
   config.moved ??= {};
+  const isMoved = (address: unknown): boolean => typeof address === 'string' && /^([a-z0-9-]+\/)+$/.test(address);
+  if (!isItem(config.moved) || !Object.entries(config.moved).flat().every(isMoved)) wrong('moved', '"moved" needs lines like this: "lessons/old-name/: lessons/new-name/".');
   return config;
 }
 
 // --- content/areas.yml -------------------------------------------------------
 
 export function readAreas(problems: Problems): Area[] {
-  const yaml = readYaml('content/areas.yml', problems);
-  const areas = (yaml.data ?? []) as Area[];
-  checkIds(yaml, areas, problems);
+  const { yaml, items: areas } = readItems<Area>('content/areas.yml', problems);
 
   areas.forEach((area, index) => {
     checkKeys(yaml, [index], area, ['id', 'name', 'about', 'colour', 'icon'], problems);
@@ -137,9 +164,7 @@ const LEAST_ROOM = 80;
 const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'place', 'checked', 'added'];
 
 export function readTopics(areas: Area[], problems: Problems): Topic[] {
-  const yaml = readYaml('content/topics.yml', problems);
-  const topics = (yaml.data ?? []) as Topic[];
-  checkIds(yaml, topics, problems);
+  const { yaml, items: topics } = readItems<Topic>('content/topics.yml', problems);
 
   const position = new Map(topics.map((topic, index) => [topic.id, index]));
   const usedByOthers = new Set(topics.flatMap((topic) => [...(topic.needs ?? []), ...(topic.related ?? []).map((link) => link.to)]));
@@ -172,8 +197,8 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
     });
 
     topic.related.forEach((link, at) => {
-      if (!position.has(link?.to)) wrong(['related', at], `"${topic.id}" is related to "${link?.to}", but there is no topic with that id.`);
-      if (!isText(link?.word) || !isText(link?.why)) wrong(['related', at], `the link from "${topic.id}" to "${link?.to}" needs a "word" for the map and a "why" of one sentence.`);
+      if (!position.has(link.to)) wrong(['related', at], `"${topic.id}" is related to "${link.to}", but there is no topic with that id.`);
+      if (!isText(link.word) || !isText(link.why)) wrong(['related', at], `the link from "${topic.id}" to "${link.to}" needs a "word" for the map and a "why" of one sentence.`);
     });
 
     if (topic.needs.length + topic.related.length === 0 && !usedByOthers.has(topic.id)) wrong(['id'], `"${topic.id}" has no connection. Every topic needs at least one.`);
@@ -241,11 +266,10 @@ export function readInbox(areas: Area[], topics: Topic[], problems: Problems): W
 
 /** More new words than this are too much for one lesson. */
 const MOST_NEW_TERMS = 5;
+const countSentences = (text: string): number => text.split(/(?<=[.!?]["')]*)\s+/).length;
 
 export function readTerms(topics: Topic[], problems: Problems): Term[] {
-  const yaml = readYaml('content/terms.yml', problems);
-  const terms = (yaml.data ?? []) as Term[];
-  checkIds(yaml, terms, problems);
+  const { yaml, items: terms } = readItems<Term>('content/terms.yml', problems);
 
   const names = new Map<string, string>(); // a name in small letters -> the id of its term
   terms.forEach((term, index) => {
@@ -253,6 +277,7 @@ export function readTerms(topics: Topic[], problems: Problems): Term[] {
     term.also ??= [];
     checkKeys(yaml, [index], term, ['id', 'name', 'also', 'meaning', 'topic'], problems);
     checkTexts(yaml, [index], term, ['name', 'meaning'], problems);
+    if (countSentences(String(term.meaning)) > 2) wrong(['meaning'], `the meaning of "${term.id}" has more than two sentences. Keep what a beginner needs first.`);
     if (term.topic && !topics.some((topic) => topic.id === term.topic)) wrong(['topic'], `"${term.id}" points to the topic "${term.topic}", but there is no topic with that id.`);
     for (const name of [term.name, ...term.also]) {
       const key = String(name).toLowerCase();

@@ -50,6 +50,7 @@ export function readTokens(problems: Problems): Tokens {
     if (yaml.data?.[word] === undefined) wrong([word], `"${word}" is missing.`);
   }
   for (const [group, { fits, like }] of Object.entries(GROUPS)) {
+    if (typeof (yaml.data?.[group] ?? {}) !== 'object') wrong([group], `"${group}" must hold more than one value. Each one must look like this: ${like}.`);
     const isList = Array.isArray(yaml.data?.[group]);
     for (const [name, value] of Object.entries(yaml.data?.[group] ?? {})) {
       const path = [group, isList ? Number(name) : name];
