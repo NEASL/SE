@@ -4,6 +4,7 @@
 //
 // A normal value is made harmless first, so "<" becomes "&lt;".
 // HTML that comes out of another html`...` stays as it is.
+// In a text, false shows nothing. In an attribute it is a word: aria-pressed="false".
 
 export type Html = { readonly html: string };
 
@@ -24,7 +25,8 @@ function toHtml(value: unknown): string {
 export function html(parts: TemplateStringsArray, ...values: unknown[]): Html {
   let text = parts[0]!;
   values.forEach((value, index) => {
-    text += toHtml(value) + parts[index + 1]!;
+    const isAttribute = parts[index]!.endsWith('="');
+    text += (isAttribute && value === false ? 'false' : toHtml(value)) + parts[index + 1]!;
   });
   return { html: text };
 }
