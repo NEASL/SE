@@ -45,7 +45,7 @@ The word in line 4 picks the file: `lesson` is `daily-lesson.md`, `visual` is `d
 
 ## The private words
 
-The privacy check needs a list of words that must never be public. The list itself is never in this repo. It lives in three private places:
+The privacy check needs a list of words that must never be public. Without the list, every run stops at the start, and nothing goes online. The list itself is never in this repo. It lives in three private places:
 
 1. `private-words.txt` on the computer of the owner, one word on each line. Git ignores this file.
 2. A secret with the name `PRIVATE_WORDS` in the settings of the repo on GitHub: Settings, Secrets and variables, Actions.

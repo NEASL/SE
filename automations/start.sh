@@ -28,4 +28,8 @@ git config user.email 321566083+NEASL@users.noreply.github.com
 git config commit.gpgsign false
 
 npm ci --silent
+
+# Look for private things now. Without the private words nothing can be pushed, so all work would be lost.
+node scripts/check-privacy.ts --strict > /dev/null || stop "The privacy check is not green, see the line above."
+
 npm run --silent todo -- "$role"
