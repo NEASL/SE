@@ -26,10 +26,11 @@ export function setUpTerms(): void {
   }
 }
 
-/** Loads the drawing of this lesson and makes it work. */
+/** Loads the drawing of this lesson and makes it work. Without a connection, the first drawing stays, and the buttons go. */
 export async function setUpSeeIt(box: HTMLElement): Promise<void> {
-  const { default: drawing } = await import(box.dataset.seeIt!);
-  play(box, drawing);
+  const loaded = await import(box.dataset.seeIt!).catch(() => undefined);
+  if (loaded) play(box, loaded.default);
+  else box.querySelector<HTMLElement>('.see-it-controls')!.hidden = true;
 }
 
 export function setUpLesson(lesson: HTMLElement): void {

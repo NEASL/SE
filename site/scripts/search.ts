@@ -49,7 +49,10 @@ const count = box.querySelector<HTMLElement>('[data-search-count]')!;
 const list = document.querySelector<HTMLElement>('[data-search-hides]')!;
 
 let index: Promise<SearchEntry[]> | undefined;
-const loadIndex = () => (index ??= fetch(`${document.body.dataset.base}search.json`).then((answer) => answer.json()));
+
+/** Loads the index once. Without a connection there is none, and the next letter tries it again. */
+const loadIndex = (): Promise<SearchEntry[] | undefined> =>
+  (index ??= fetch(`${document.body.dataset.base}search.json`).then((answer) => answer.json())).catch(() => (index = undefined));
 
 async function search(): Promise<void> {
   const query = input.value.trim();
@@ -60,6 +63,11 @@ async function search(): Promise<void> {
   list.hidden = Boolean(query);
   if (!query) {
     count.textContent = '';
+    return;
+  }
+  if (!entries) {
+    count.textContent = 'The search needs a connection';
+    results.innerHTML = emptyState('search', 'The search needs a connection', 'Try it again when you are online.').html;
     return;
   }
   const found = find(entries, query);
