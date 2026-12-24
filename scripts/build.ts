@@ -27,7 +27,8 @@ import type { Site, Theme, Topic } from '../site/types.ts';
 import type { SeeIt } from '../site/viz/kit.ts';
 import { Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
-import { createRenderer, type LessonText } from './lesson-text.ts';
+import { formProblems } from './lesson-form.ts';
+import { countWords, createRenderer, type LessonText } from './lesson-text.ts';
 import { picture } from './pictures.ts';
 import { allStyles, readTokens } from './styles.ts';
 
@@ -69,21 +70,30 @@ async function check<T>(file: string, work: (fail: (text: string) => never) => T
   }
 }
 
-const readLesson = (topic: Topic): Promise<Lesson | undefined> => {
+const readLesson = async (topic: Topic): Promise<Lesson | undefined> => {
   const folder = `content/lessons/${topic.area}/${topic.id}`;
-  return check(`${folder}/lesson.md`, async (fail) => {
+  const file = `${folder}/lesson.md`;
+  const markdown = readFileSync(file, 'utf8');
+  const wrong = formProblems(markdown);
+  for (const problem of wrong) problems.add(file, undefined, problem);
+  if (wrong.length > 0) return undefined;
+
+  return check(file, async (fail) => {
     const vizFile = `${folder}/viz.ts`;
     const { default: seeIt, drawings = {} } = await import(pathToFileURL(resolve(vizFile)).href);
     if (!seeIt) fail('viz.ts has no "export default seeIt(...)", so the part "See it" is empty.');
-    const text = createRenderer({ site, topic, drawings, fail }).lesson(readFileSync(`${folder}/lesson.md`, 'utf8'));
+    const text = createRenderer({ site, topic, drawings, fail }).lesson(markdown);
     return { ...text, topic, seeIt, vizFile };
   });
 };
 
+const MOST_NOTE_WORDS = 200;
 const readNote = (file: string): Promise<Note | undefined> =>
   check(file, (fail) => {
     const [, title, lesson, text] = /^---\ntitle: (.+)\nlesson: ([\w-]+)\n---\n([\s\S]+)$/.exec(readFileSync(file, 'utf8')) ?? fail('a note starts with "---", a line "title: ...", a line "lesson: ..." and "---".');
     const topic = ready.find((item) => item.id === lesson) ?? fail(`the note belongs to the lesson "${lesson}", but there is no such lesson yet.`);
+    if (!title!.endsWith('?')) fail('the title of a note is a question, so it ends with "?".');
+    if (countWords(text!) > MOST_NOTE_WORDS) fail(`this note has ${countWords(text!)} words, and at most ${MOST_NOTE_WORDS} fit on one screen. Keep only the answer, or make it a part of the lesson.`);
     const id = basename(file, '.md');
     const area = areas.find((item) => item.id === basename(dirname(file))) ?? fail('the folder of a note must be the id of an area.');
     const renderer = createRenderer({ site, topic, drawings: {}, fail });

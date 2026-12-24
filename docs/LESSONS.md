@@ -19,11 +19,13 @@ Every lesson goes from simple to deep, always in this order:
 
 ## The 11 parts
 
-`npm run new -- <area> <id>` writes all titles and a hint for each part. The build checks that every part is there.
+Every lesson has the same form, so the reader always knows the way. `npm run new -- <area> <id>` writes all titles, and a hint for each part. The build compares every lesson with the form, and names each thing that is different.
+
+The form is in `scripts/lesson-form.ts`. Do you want to change it? Ask the owner first. Then change all lessons in the same commit, so they stay alike.
 
 | Part | What is in it |
 |---|---|
-| 1. In short | The answer in 1 to 3 sentences, and one everyday comparison |
+| 1. In short | One paragraph: the answer in 1 to 3 sentences, and one everyday comparison |
 | 2. The problem | What hurts, what people did before, why this was the solution, and the picture to keep |
 | 3. See it | One idea to play with. The reader changes something, and sees what happens |
 | 4. How it works | What really happens, step by step, with at least one clear drawing |
@@ -77,7 +79,7 @@ Each lesson adds or improves one piece. Did a fact change? Change it here too.
 
 ## Notes
 
-A note is smaller than a lesson: one question, an answer of a few sentences, one example or table. It fits on one screen and belongs to one lesson. See `content/notes/`.
+A note is smaller than a lesson. The title is one question. The text is an answer of a few sentences, with one example or table. It has at most 200 words, so it fits on one screen, and it belongs to one lesson. See `content/notes/`.
 
 ## Topics and the map
 

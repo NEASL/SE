@@ -1,4 +1,4 @@
-// Starts a new lesson. All parts and titles are there, and each one says in a hint what belongs in it.
+// Starts a new lesson. All parts and titles are there, and each one says in a hint what belongs in it: see scripts/lesson-form.ts.
 //
 //   npm run new -- containers alpine          the lesson for a topic that is in content/topics.yml
 //   npm run new -- containers podman 2        a new topic on level 2, together with its lesson
@@ -7,9 +7,9 @@
 // A new topic gets a free place on the map, close to the other topics of its area. The old ones do not move.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { CONNECTIONS } from '../site/names.ts';
 import type { Topic } from '../site/types.ts';
 import { Problems, readAreas, readTopics } from './content.ts';
+import { EMPTY_LESSON } from './lesson-form.ts';
 
 const TOPICS = 'content/topics.yml';
 const REPORT = 'docs/NOTICED.md';
@@ -79,108 +79,6 @@ if (only === 'topic') process.exit(0);
 
 // --- The lesson --------------------------------------------------------------
 
-const LESSON = `## In short
-
-<!-- One to three sentences, and one everyday comparison. A beginner understands it in 30 seconds. -->
-
-## The problem
-
-<!-- What hurts without it, in the coffee shop. A small drawing helps: ::drawing name -->
-
-### What people did before
-
-<!-- One to three older ways, and what was wrong with each. -->
-
-### Why this was the solution
-
-<!-- What it does in another way, and what it costs. Then the picture to keep in the head. -->
-
-## See it
-
-<!-- One or two sentences that make the reader want to try. The drawing itself is in viz.ts. -->
-
-## How it works
-
-<!-- What really happens, step by step, with one clear drawing. Deep details go into "::: closed Title" blocks. -->
-
-## Example
-
-<!-- The coffee shop app gets one new piece: real code or commands that you ran yourself. -->
-
-::: closed Try it in 15 minutes
-<!-- Small steps that work on a new computer, and how to clean up at the end. -->
-:::
-
-## Common mistakes
-
-### <!-- The mistake in the words of the reader. Make 3 to 5 of these. -->
-
-You see: 
-Why: 
-Fix: 
-
-## Think like a senior
-
-### <!-- The one nuance that most people miss. -->
-
-### The six questions
-
-1. <!-- What does it cost in money, time and extra complexity? -->
-2. <!-- When would I not use it? -->
-3. <!-- What breaks first, and how do I notice? -->
-4. <!-- How do I go back? -->
-5. <!-- What about security and secrets? -->
-6. <!-- Who else does it touch? -->
-
-## You and the agent
-
-### What the agent can do
-
-<!-- The typing work, and a good task to copy: \`\`\`prompt A task for the agent -->
-
-### What you decide
-
-<!-- The choices with a price. This is the heart of the lesson: the reader decides, the agent types. -->
-
-### What you check before you accept it
-
-<!-- Two or three real checks, with commands or places to look. -->
-
-## How it connects
-
-### ${CONNECTIONS['learn-first']}
-
-### ${CONNECTIONS['works-together-with']}
-
-### ${CONNECTIONS['comes-after']}
-
-## Take it with you
-
-<!-- 3 lines to remember. -->
-
-### Sources
-
-<!-- 2 to 5 official pages. Then the versions that you used. -->
-
-## Two questions
-
-### Understand
-
-<!-- "Explain why ..." or "What happens when ..." -->
-
-::: answer
-<!-- A short model answer. It ends with "**The nuance:**". -->
-:::
-
-### Decide
-
-<!-- A small real situation in the coffee shop, with a choice that has a price. -->
-
-::: answer
-<!-- What you do first, what you do next, and why. It ends with "**The nuance:**". -->
-:::
-`;
-
 const VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
 //
 // The idea of "See it": <one sentence>
@@ -208,7 +106,7 @@ export const drawings = {};
 const folder = `content/lessons/${area}/${id}`;
 if (existsSync(folder)) stop(`${folder} exists already. I do not write over it.`);
 mkdirSync(folder, { recursive: true });
-writeFileSync(`${folder}/lesson.md`, LESSON);
+writeFileSync(`${folder}/lesson.md`, EMPTY_LESSON);
 writeFileSync(`${folder}/viz.ts`, VIZ);
 
 // The designer looks at every new lesson with fresh eyes. This line tells them.

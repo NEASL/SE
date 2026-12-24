@@ -12,31 +12,16 @@
 //                                write a title: ```dockerfile Dockerfile, ```text Output,
 //                                or ```prompt A task for the agent (its long lines wrap)
 //
-// Each "## " title starts one of the 11 parts.
+// Each "## " title starts one of the 11 parts. What belongs in each part is in scripts/lesson-form.ts.
 
 import { Marked, type Tokens } from 'marked';
 import { escapeHtml, html, raw, type Html } from '../site/html.ts';
 import { icon, mark } from '../site/icons/icons.ts';
-import { CONNECTIONS, LEVELS, MISTAKE, PARTS, SUB_TITLES, type PartId } from '../site/names.ts';
+import { CONNECTIONS, LEVELS, MISTAKE, PARTS, type PartId } from '../site/names.ts';
 import { closedBlock } from '../site/pages/parts.ts';
 import type { Site, Topic } from '../site/types.ts';
 import { highlight } from './highlight.ts';
-
-/** Part 2 always goes the same way: the problem, the older ways, and why this one won. */
-const PROBLEM_STEPS = [SUB_TITLES['what-people-did-before'], SUB_TITLES['why-this-was-the-solution']];
-
-/** Part 8 says who does what. The reader decides, so this part is never left out. */
-const AGENT_STEPS = [SUB_TITLES['what-the-agent-can-do'], SUB_TITLES['what-you-decide'], SUB_TITLES['what-you-check-before-you-accept-it']];
-
-/** The same six questions in every lesson. The lesson holds only the answers. */
-const SENIOR_QUESTIONS = [
-  'What does it cost in money, time and extra complexity?',
-  'When would I not use it?',
-  'What breaks first, and how do I notice?',
-  'How do I go back?',
-  'What about security and secrets?',
-  'Who else does it touch?',
-];
+import { cutAt, MISTAKE_FORM, QUESTION_FORM, SENIOR_QUESTIONS, withoutClosedBlocks, type Section } from './lesson-form.ts';
 
 export type LessonText = {
   parts: Record<PartId, Html>;
@@ -54,34 +39,7 @@ type Options = {
 
 // --- Small helpers -----------------------------------------------------------
 
-type Section = { title: string; body: string };
-
-const TITLES: Record<string, string> = { ...SUB_TITLES, ...Object.fromEntries(PARTS.map(({ id, title }) => [id, title])) };
-
-/**
- * The title that the page shows. A lesson may still have the first title of a part, like "## See it" for "see-it".
- * So a new title in site/names.ts changes every lesson, and no lesson file needs work.
- */
-const titleFor = (title: string): string => TITLES[title.toLowerCase().replaceAll(' ', '-')] ?? title;
-
-/** Cuts Markdown into pieces at every title of one level. Lines inside a code block do not count. */
-function cutAt(level: '##' | '###', text: string): { before: string; sections: Section[] } {
-  const pieces: { title: string; lines: string[] }[] = [{ title: '', lines: [] }];
-  let inCode = false;
-  for (const line of text.split('\n')) {
-    if (line.startsWith('```')) inCode = !inCode;
-    const isTitle = !inCode && line.startsWith(`${level} `);
-    if (isTitle) pieces.push({ title: titleFor(line.slice(level.length + 1).trim()), lines: [] });
-    else pieces.at(-1)!.lines.push(line);
-  }
-  const [before, ...sections] = pieces.map(({ title, lines }) => ({ title, body: lines.join('\n').trim() }));
-  return { before: before!.body, sections };
-}
-
-const countWords = (text: string): number => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
-
-/** Closed blocks are extra reading, so they do not count for the reading time. */
-const withoutClosedBlocks = (text: string): string => text.replace(/^::: (?:closed|answer)[\s\S]*?^:::\s*$/gm, '');
+export const countWords = (text: string): number => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
 /** The text that a reader copies into a chat. It always has the same form. */
 export function copyText(topic: Topic, question: string): string {
@@ -126,6 +84,14 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         if (href.startsWith('topic:')) return `<a href="${topicAddress(findTopic(href.slice(6)))}">${text}</a>`;
         if (/^https:\/\//.test(href)) return `<a href="${escapeHtml(href)}" rel="noopener">${text}</a>`;
         return fail(`the link "${href}" must start with "topic:", "term:" or "https://".`);
+      },
+      // The page itself draws the big titles and the thin lines between the parts, so every lesson looks the same.
+      heading({ tokens, depth }: Tokens.Heading) {
+        if (depth !== 3) fail(`there is a title that starts with "${'#'.repeat(depth)} ". Inside a part, use only "### ".`);
+        return `<h3>${this.parser.parseInline(tokens)}</h3>\n`;
+      },
+      hr() {
+        return fail('there is a line "---" in the text. Take it out: the page draws the lines between the parts by itself.');
       },
       // Only Markdown and our own blocks. So no script and no file from another server can get into a page.
       html({ text }: Tokens.HTML | Tokens.Tag) {
@@ -185,24 +151,20 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
     ],
   });
 
-  // --- Parts with their own form ---
+  // --- Parts with their own form. The build has compared them with scripts/lesson-form.ts already ---
 
-  /** Some parts have the same sub titles in every lesson, so the reader knows the way. */
-  function steps(body: string, titles: string[]): Html {
+  /** Parts 2 and 8 have the same sub titles in every lesson. */
+  function withSubTitles(body: string): Html {
     const { before, sections } = cutAt('###', body);
-    const found = sections.filter((section) => section.body !== '').map((section) => section.title);
-    if (found.join() !== titles.join()) fail(`there must be these sub titles, in this order: ${titles.map((title) => `"### ${title}"`).join(', ')}.`);
     return html`${renderBlock(before)}${sections.map(({ title, body: text }) => html`<h3>${title}</h3>\n${renderBlock(text)}`)}`;
   }
 
   /** Part 6. Each mistake says what you see, why it happens and how to fix it. */
   function mistakes(body: string): Html {
     const { before, sections } = cutAt('###', body);
-    if (sections.length < 3 || sections.length > 5) fail(`"Common mistakes" has ${sections.length} mistakes. It needs 3 to 5.`);
     const items = sections.map(({ title, body: text }) => {
-      const match = /^You see: ([\s\S]+?)\nWhy: ([\s\S]+?)\nFix: ([\s\S]+)$/.exec(text);
-      if (!match) return fail(`the mistake "${title}" needs three pieces that start with "You see:", "Why:" and "Fix:".`);
-      const rows = Object.values(MISTAKE).map((name, index) => html`<div><dt>${name}</dt><dd>${renderBlock(match[index + 1]!)}</dd></div>`);
+      const [, ...pieces] = MISTAKE_FORM.exec(text)!;
+      const rows = Object.values(MISTAKE).map((name, index) => html`<div><dt>${name}</dt><dd>${renderBlock(pieces[index]!)}</dd></div>`);
       return html`<section class="mistake"><h3>${renderLine(title)}</h3><dl>${rows}</dl></section>`;
     });
     return html`${renderBlock(before)}${items}`;
@@ -211,13 +173,11 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
   /** Part 7. First the nuance, then the answers to the six senior questions. */
   function senior(body: string): Html {
     const { before, sections } = cutAt('###', body);
-    const list = sections.at(-1);
-    if (list?.title !== SUB_TITLES['the-six-questions']) fail(`"Think like a senior" must end with "### ${SUB_TITLES['the-six-questions']}".`);
-    const answers = marked.lexer(list!.body).find((token): token is Tokens.List => token.type === 'list')?.items ?? [];
-    if (answers.length !== SENIOR_QUESTIONS.length) fail(`"The six questions" has ${answers.length} answers. It needs exactly six.`);
-    const first = [before, ...sections.slice(0, -1).map(({ title, body: text }) => `### ${title}\n\n${text}`)].join('\n\n');
-    return html`${renderBlock(first)}
-<h3>${list!.title}</h3>
+    const [nuance, questions] = sections as [Section, Section];
+    const answers = marked.lexer(questions.body).find((token): token is Tokens.List => token.type === 'list')!.items;
+    return html`${renderBlock(before)}<h3>${renderLine(nuance.title)}</h3>
+${renderBlock(nuance.body)}
+<h3>${questions.title}</h3>
 <ol class="answers">${answers.map((answer, index) => html`<li><p class="answers-question">${SENIOR_QUESTIONS[index]}</p>${renderBlock(answer.text)}</li>`)}</ol>`;
   }
 
@@ -235,12 +195,11 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
     };
     const named = new Set<string>();
     const groups = sections.map(({ title, body: text }) => {
-      const fits = belongs[title] ?? fail(`"How it connects" has the sub title "${title}". Use only: ${Object.keys(belongs).join(', ')}.`);
       const rows = text.split('\n').filter((line) => line.trim() !== '').map((line) => {
         const match = /^- \[([^\]]+)\]\(topic:([\w-]+)\): (.+)$/.exec(line);
         if (!match) return fail(`in "How it connects", this line must look like "- [Name](topic:id): one sentence": ${line}`);
         const other = findTopic(match[2]!);
-        if (!fits(other)) fail(`"How it connects" has "${other.id}" under "${title}", but content/topics.yml does not say so.`);
+        if (!belongs[title]!(other)) fail(`"How it connects" has "${other.id}" under "${title}", but content/topics.yml does not say so.`);
         named.add(other.id);
         return html`<li class="connection area-${other.area}" data-topic="${other.id}">${mark(markOf(other))}<p><a href="${topicAddress(other)}">${match[1]}</a><br>${renderLine(match[3]!)}</p></li>`;
       });
@@ -255,12 +214,9 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
   /** Part 11. Two questions, each in a block to copy, each with a closed model answer. */
   function questions(body: string): Html {
     const { before, sections } = cutAt('###', body);
-    const { understand, decide } = SUB_TITLES;
-    if (sections.map((section) => section.title).join() !== `${understand},${decide}`) fail(`"Two questions" must have exactly "### ${understand}" and "### ${decide}".`);
     return html`${renderBlock(before)}${sections.map(({ title, body: text }, index) => {
-      const match = /^([\s\S]+?)\n+::: answer\n([\s\S]+?)\n:::$/.exec(text);
-      if (!match) return fail(`the question "${title}" must end with a "::: answer" block.`);
-      const question = match[1]!.replace(/\s*\n\s*/g, ' ').trim();
+      const [, words, answer] = QUESTION_FORM.exec(text)!;
+      const question = words!.replace(/\s*\n\s*/g, ' ').trim();
       return html`<section class="question">
 <h3>${index + 1}. ${title}</h3>
 <figure class="code copy-block" data-copy-box>
@@ -268,30 +224,18 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
 <pre tabindex="0"><code>${copyText(topic, question)}</code></pre>
 <button class="button copy-big" type="button" data-copy>${icon('copy', 'icon-small')}<span data-copy-word>Copy question</span></button>
 </figure>
-${closedBlock(raw('See a good answer'), renderBlock(match[2]!))}
+${closedBlock('See a good answer', renderBlock(answer!))}
 </section>`;
     })}`;
   }
 
   function lesson(text: string): LessonText {
     const { sections } = cutAt('##', text);
-    const titles = sections.map((section) => section.title);
-    PARTS.forEach((part, index) => {
-      if (titles[index] !== part.title) fail(`part ${index + 1} must be "## ${part.title}", but I found "${titles[index] ?? 'nothing'}".`);
-      if (sections[index]!.body === '') fail(`the part "${part.title}" is empty.`);
-    });
-    if (sections.length > PARTS.length) fail(`there is an extra part: "${titles[PARTS.length]}".`);
-    const hint = /<!--([^>]*)-->/.exec(text);
-    if (hint) fail(`there is still a hint in the text. Write the real text there: "${hint[1]!.trim()}"`);
-
     const body = (id: PartId): string => sections[PARTS.findIndex((part) => part.id === id)]!.body;
     const { before: remember, sections: [sources] } = cutAt('###', body('take-it-with-you'));
-    if (sources?.title !== SUB_TITLES.sources) fail(`"Take it with you" must end with "### ${SUB_TITLES.sources}".`);
-
     const parts = Object.fromEntries(PARTS.map(({ id }) => [id, renderPart(id)])) as Record<PartId, Html>;
     function renderPart(id: PartId): Html {
-      if (id === 'the-problem') return steps(body(id), PROBLEM_STEPS);
-      if (id === 'you-and-the-agent') return steps(body(id), AGENT_STEPS);
+      if (id === 'the-problem' || id === 'you-and-the-agent') return withSubTitles(body(id));
       if (id === 'common-mistakes') return mistakes(body(id));
       if (id === 'think-like-a-senior') return senior(body(id));
       if (id === 'how-it-connects') return connections(body(id));

@@ -105,6 +105,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A tool makes sense when you know what hurt before it. This order helps the reader to choose tools later.
 - **What else:** Start with the tool and its commands. That is faster to write and faster to forget.
 
+### All lessons have the same form
+
+- **What:** One file, `scripts/lesson-form.ts`, says what each of the 11 parts must have. It makes the empty lesson, and the build compares every lesson with it. Since 24 December 2026.
+- **Why:** The reader always knows where to look, and that saves energy for the topic. Every run starts without a memory, so a rule in words slowly changes. A rule in the build does not.
+- **What else:** Only describe the form in `docs/LESSONS.md`. Then lesson 40 looks different from lesson 1, and nobody notices when it began.
+
 ### Every fifth lesson is about the engineering mindset
 
 - **What:** These lessons come also when their topic is marked Later.

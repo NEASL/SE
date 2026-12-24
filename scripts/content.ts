@@ -266,7 +266,7 @@ export function readInbox(areas: Area[], topics: Topic[], problems: Problems): W
 
 /** More new words than this are too much for one lesson. */
 const MOST_NEW_TERMS = 5;
-const countSentences = (text: string): number => text.split(/(?<=[.!?]["')]*)\s+/).length;
+export const countSentences = (text: string): number => text.split(/(?<=[.!?]["')]*)\s+/).length;
 
 export function readTerms(topics: Topic[], problems: Problems): Term[] {
   const { yaml, items: terms } = readItems<Term>('content/terms.yml', problems);
