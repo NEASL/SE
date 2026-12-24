@@ -83,6 +83,7 @@ const KEYS: RegExp[] = [
   /\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\./, // login token (JWT)
 ];
 
+/** How an agent writes a commit message: without these things. */
 const NOT_IN_COMMITS: [RegExp, string][] = [
   [/^\s*co-authored-by:/im, 'a "Co-Authored-By" line'],
   [/https?:|\bwww\.|\b[a-z0-9-]+\.(?:ai|app|com|dev|io|net|org)\b/i, 'a link'],
@@ -180,8 +181,15 @@ function checkHistory(): number {
   return count;
 }
 
-function checkMessage(message: string, where: string): void {
+/**
+ * The owner also commits on the website of GitHub. Nothing can warn them there before the commit, and nobody can change it later.
+ * So a harmless word like "asp.net" must not keep this check red forever: in such a commit, only private things count.
+ */
+const WEBSITE = 'noreply@github.com';
+
+function checkMessage(message: string, where: string, committerEmail = ''): void {
   checkText(message, where);
+  if (committerEmail.toLowerCase() === WEBSITE) return;
   for (const [pattern, what] of NOT_IN_COMMITS) {
     if (pattern.test(message)) findings.push({ what, where });
   }
@@ -197,7 +205,7 @@ function checkCommits(): number {
     if (!isSafeEmail(authorEmail)) findings.push({ what: 'email that is not a noreply address', where: `the author of ${where}` });
     if (!isSafeEmail(committerEmail)) findings.push({ what: 'email that is not a noreply address', where: `the committer of ${where}` });
     checkText(`${author}\n${committer}`, `the names in ${where}`);
-    checkMessage(message, `the text of ${where}`);
+    checkMessage(message, `the text of ${where}`, committerEmail);
   }
   return commits.length;
 }

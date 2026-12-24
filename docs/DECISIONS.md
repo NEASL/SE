@@ -53,6 +53,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A lesson takes about 10 minutes to read and 15 minutes to try, and then it needs some days to settle. A pile of unread lessons helps nobody, and it costs tokens.
 - **What else:** One lesson a day. Then the whole path is ready in six weeks and not in fourteen, but the reader cannot follow. The number is one line in `site.config.yml`.
 
+### The rules for commit messages are for agents
+
+- **What:** Every commit made with Git has no link, no co-author and no word about AI in its message. In a commit from the website of GitHub, the check looks only for private things. Since 24 December 2026.
+- **Why:** The owner adds wishes there. Nothing can warn them before the commit, and a public commit cannot change later. So a harmless word like "asp.net" would keep the check red forever.
+- **What else:** Tell the owner to never touch the message. That works until somebody forgets it.
+
 ### Two licences
 
 - **What:** Everybody may use the code (MIT), and the texts and drawings (CC BY 4.0). Whoever uses a text names the site. Since 24 December 2026.
