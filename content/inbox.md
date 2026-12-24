@@ -23,7 +23,7 @@ Backend
 - [ ] JWT token → jwt
 
 Testing
-- [ ] Playwright (in CS / TypeScript) → playwright
+- [ ] Playwright (in computer science / TypeScript) → playwright
 - [ ] Postman → postman
 - [ ] Pact and contract-driven testing → pact
 

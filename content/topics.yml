@@ -288,8 +288,8 @@
 - id: playwright
   title: Playwright
   short: Tests your site in a real browser, the way a visitor uses it
-  hint: TypeScript first, then the same test in C#. This website uses Playwright too, so its own tests can be an example.
-  also: [end-to-end test, TypeScript, C#, browser test]
+  hint: Use TypeScript, and no other language. This website uses Playwright too, so its own tests can be an example.
+  also: [end-to-end test, TypeScript, browser test]
   area: testing
   level: 2
   track: now
