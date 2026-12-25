@@ -19,18 +19,20 @@ type Scene = {
   shell: Html;
   /** The two arrows: between the window and the shell, and between the shell and what is under it. */
   ways: [Way, Way];
+  /** What goes to the program. It stands next to the lower arrow. */
+  gets?: string;
   cat?: 'found' | 'reads both files';
 };
 
 const empty = (label: string) => box({ label, look: 'dashed' });
-const draw = (way: Way) => (way === 'up' ? arrowBack('', 'now') : arrow('', way === 'down' ? 'now' : 'quiet'));
+const draw = (way: Way, label = '') => (way === 'up' ? arrowBack(label, 'now') : arrow(label, way === 'down' ? 'now' : 'quiet'));
 
-const scene = ({ terminal, shell, ways, cat }: Scene) =>
+const scene = ({ terminal, shell, ways, gets, cat }: Scene) =>
   column(
     part('Terminal: the window', terminal),
     draw(ways[0]),
     part('Shell: it reads your line', shell),
-    draw(ways[1]),
+    draw(ways[1], gets),
     row(
       part('Your folder', stack(box({ label: 'mon.txt', note: 'latte, tea', key: 'mon' }), box({ label: 'tue.txt', note: 'latte', key: 'tue' }))),
       part('Programs', stack(box({ label: 'grep', note: 'waits' }), box({ label: 'cat', note: cat ?? 'waits', look: cat ? 'now' : 'quiet', key: 'cat' }))),
@@ -70,7 +72,7 @@ export default sequence({
     },
     {
       name: 'The program runs',
-      drawing: scene({ terminal: empty('you wait'), shell: empty('waits for cat'), ways: ['still', 'down'], cat: 'reads both files' }),
+      drawing: scene({ terminal: empty('you wait'), shell: empty('waits for cat'), ways: ['still', 'down'], gets: 'mon.txt tue.txt', cat: 'reads both files' }),
       words: 'The shell starts cat and gives it the two names, never the star. Then cat opens both files and reads them.',
     },
     {
