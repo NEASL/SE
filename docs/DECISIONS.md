@@ -179,6 +179,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** npm comes before Docker on the path, so the reader knows these files. And two versions of one service show what a framework changes.
 - **What else:** Java from the first day. That needs more tools before the first result.
 
+### Lessons use the npm that comes with Node.js
+
+- **What:** The lesson about npm shows npm 11, because Node.js 26 brings it. npm 12 is out too, and the lesson names the one difference that matters here. Since 25 December 2026.
+- **Why:** A reader who installs Node.js today gets npm 11. So the output on the screen looks like the output in the lesson.
+- **What else:** Install npm 12 first. That is one more step before the first result.
+
 ### Lima and Nexus belong to Tools
 
 - **What:** Both are in the area "Tools and workflow", not in "Containers".
