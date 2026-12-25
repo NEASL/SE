@@ -76,6 +76,7 @@ One small coffee shop app runs through all lessons. All examples come from it. K
 - **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
 - **Before the database:** the file `orders.txt` in the folder `coffee-shop` holds the drinks of the day, one on each line. The script `evening.sh` counts them for the owner of the shop.
+- **Stamp card:** ten coffees, and the tenth is free. So 10 coffees, pay 9. The function `coffeesToPay` is in `stamps.js`.
 - **Database:** keeps the orders. The first lesson that needs it chooses which one, and writes it here.
 - **People:** guests, a colleague, the owner of the shop. They never have names.
 

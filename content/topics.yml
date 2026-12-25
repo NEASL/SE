@@ -99,7 +99,7 @@
   area: mindset
   level: 1
   track: later
-  status: coming
+  status: ready
   origin: inbox
   needs: []
   related:
@@ -107,6 +107,8 @@
       word: ends with
       why: Work from an agent ends with a review, like any other change
   place: [190, 1000]
+  checked: 2026-12
+  added: 2026-12-25
 
 - id: postman
   title: Postman

@@ -10,6 +10,12 @@
 #   meaning   two sentences or less, in plain words
 #   topic     the lesson that explains it best (you can leave it out)
 
+- id: agent
+  name: Agent
+  also: [AI agent, coding agent]
+  meaning: A program that takes a task and does the steps by itself. It reads files, changes them and runs commands, and a language model chooses each step.
+  topic: work-with-agents
+
 - id: alias
   name: Alias
   meaning: A short name for a longer command. It lives only in the shell that knows it, so most people write it into a settings file.
@@ -31,6 +37,12 @@
   name: Container
   meaning: A running app with its own files and its own network, closed off from the rest of the machine. It starts from an image and uses the kernel of its host.
   topic: docker
+
+- id: context
+  name: Context
+  also: [context window]
+  meaning: "Everything that an agent can see at one moment: your words, parts of your files, and the answers of commands. What is not in there, it does not know."
+  topic: work-with-agents
 
 - id: database
   name: Database
@@ -68,6 +80,12 @@
   name: Kernel
   meaning: The core of an operating system. It gives every program its memory, its files, its network and its time on the processor.
   topic: vm-or-container
+
+- id: language-model
+  name: Language model
+  also: [LLM, AI model]
+  meaning: A program that learned from a huge number of texts, and writes the words that fit best. It can be wrong and still sound sure.
+  topic: work-with-agents
 
 - id: layer
   name: Layer
@@ -187,6 +205,12 @@
   also: [command line, console]
   meaning: The window where you type commands and read the answers. The program that runs in it is the shell.
   topic: terminal
+
+- id: test
+  name: Test
+  also: [automated test]
+  meaning: A small program that runs your code and compares the answer with the right one. Green means that they are the same.
+  topic: kinds-of-tests
 
 - id: virtual-machine
   name: Virtual machine
