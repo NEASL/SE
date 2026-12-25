@@ -87,6 +87,12 @@
   meaning: A file that fixes the exact version of every package. With it, everyone in the team gets the same packages.
   topic: npm
 
+- id: node-js
+  name: Node.js
+  also: [Node]
+  meaning: A program that runs JavaScript outside of a browser, for example on a server. npm comes together with it.
+  topic: npm
+
 - id: operating-system
   name: Operating system
   also: [OS]
@@ -133,8 +139,8 @@
 
 - id: registry
   name: Registry
-  also: [container registry]
-  meaning: A store for images on the network. One machine sends an image there, and other machines get it from there.
+  also: [container registry, npm registry]
+  meaning: A store for images or packages on the network. One machine sends something there, and other machines get it from there.
   topic: images-and-registries
 
 - id: root
@@ -153,6 +159,12 @@
   name: Secret
   meaning: A value that must stay private, like a password, a key or a token. It never belongs in Git or in an image.
   topic: security-basics
+
+- id: semantic-versioning
+  name: Semantic versioning
+  also: [semver, version number]
+  meaning: "An agreement about version numbers like 5.3.0. The first number means that your code can break, the second one something new, and the last one a repair."
+  topic: npm
 
 - id: server
   name: Server

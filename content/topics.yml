@@ -68,10 +68,12 @@
   area: tools
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [terminal]
   place: [270, 430]
+  checked: 2026-12
+  added: 2026-12-25
 
 - id: http-and-apis
   title: HTTP and APIs
