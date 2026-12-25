@@ -33,7 +33,7 @@ function draw({ out, withLock, colleague, last }: State) {
   const theirLock = withLock
     ? box({ label: 'Lock file', note: `yours: ${YOURS}`, look: 'topic' })
     : colleague
-      ? box({ label: 'Lock file', note: `a new one: ${colleague}`, look: isNew })
+      ? box({ label: 'Lock file', note: `new: ${colleague}`, look: isNew })
       : box({ label: 'Lock file', note: 'not there', look: 'dashed' });
 
   return column(
