@@ -86,7 +86,7 @@
   area: foundations
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: bridge
   needs: []
   related:
@@ -94,6 +94,8 @@
       word: feeds
       why: Much of the data on a page comes from a server, over HTTP
   place: [810, 120]
+  checked: 2026-12
+  added: 2026-12-26
 
 - id: work-with-agents
   title: Give work to an agent, and check the result

@@ -72,6 +72,8 @@ This is the reason for the whole site. Every lesson trains one choice, and the c
 One small coffee shop app runs through all lessons. All examples come from it. Keep these facts the same:
 
 - **Menu page:** runs in the browser and shows the drinks.
+- **The drinks:** espresso, latte, cappuccino and tea.
+- **Kitchen screen:** shows the orders in the kitchen, on a tablet.
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too.
 - **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.

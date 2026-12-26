@@ -70,11 +70,22 @@
   meaning: The rules for how programs talk on the web. One program, like a browser, sends a request, and the server sends an answer.
   topic: http-and-apis
 
+- id: idempotent
+  name: Idempotent
+  also: [safe to repeat]
+  meaning: "Doing it twice has the same effect as doing it once, like the sentence \"order 17 is ready\". Such a request is safe to send again when no answer comes."
+  topic: http-and-apis
+
 - id: image
   name: Image
   also: [container image, Docker image]
   meaning: A closed package with an app and everything it needs. It never changes, so a new version of the app is a new image.
   topic: docker
+
+- id: json
+  name: JSON
+  meaning: "A text form for data, with names and values, like {\"drink\":\"latte\"}. People can read it, and almost every programming language can too."
+  topic: http-and-apis
 
 - id: kernel
   name: Kernel
@@ -97,7 +108,7 @@
   name: localhost
   also: [127.0.0.1]
   meaning: The name that a machine uses for itself. Inside a container, it means the container and not your computer.
-  topic: http-and-apis
+  topic: npm
 
 - id: lock-file
   name: Lock file
@@ -137,7 +148,6 @@
 - id: port
   name: Port
   meaning: A numbered door of a machine. A request needs the right address and the right port to reach a program.
-  topic: http-and-apis
 
 - id: process
   name: Process
@@ -187,7 +197,6 @@
 - id: server
   name: Server
   meaning: A program that waits for requests and answers them. People use the same word for the machine that it runs on.
-  topic: http-and-apis
 
 - id: shell
   name: Shell
@@ -199,6 +208,12 @@
   name: Signal
   also: [SIGTERM, SIGKILL]
   meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
+
+- id: status-code
+  name: Status code
+  also: [HTTP status, "404"]
+  meaning: The number at the start of every HTTP answer. With 2 in front it worked, with 4 the request is wrong, and with 5 the server has a problem.
+  topic: http-and-apis
 
 - id: terminal
   name: Terminal
