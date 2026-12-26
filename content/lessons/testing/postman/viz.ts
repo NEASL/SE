@@ -3,7 +3,7 @@
 // The idea of "See it": the saved card is the same for every place, because {{base_url}} is only a gap.
 // The environment fills it. So one small choice decides if a test makes a real coffee.
 
-import { arrow, box, column, figure, flow, group, part, row, seeIt } from '../../../../site/viz/kit.ts';
+import { arrow, box, column, figure, flow, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
 
 // --- See it: one card, two places -------------------------------------------------
 
@@ -86,20 +86,20 @@ export const drawings = {
   /** The problem: one long line, or a form with fields. */
   'long-line': () =>
     figure(
-      row(
+      stack(
         box({
           label: 'In the terminal',
           note: 'one line, and every sign counts',
-          inside: [box({ label: 'curl -H \'Content-Type: application/json\' -d \'{"drink":"latte"}\' http://localhost:3000/orders' })],
+          inside: box({ label: 'curl -H \'Content-Type: application/json\' -d \'{"drink":"latte"}\' http://localhost:3000/orders' }),
         }),
         box({
           label: 'In Postman',
           note: 'a form that you can save',
           look: 'topic',
-          inside: [box({ label: 'POST', note: 'the method' }), box({ label: '/orders', note: 'the address' }), box({ label: '{"drink":"latte"}', note: 'the body' })],
+          inside: group(box({ label: 'POST', note: 'the method' }), box({ label: '/orders', note: 'the address' }), box({ label: '{"drink":"latte"}', note: 'the body' })),
         }),
       ),
-      'Both send the same request. On the left, you must remember where each part belongs. On the right, each part has its own field.',
+      'Both send the same request. In the line, you must remember where each part belongs. In the form, each part has its own field.',
     ),
 
   /** How it works: the card and the environment make the request. */
