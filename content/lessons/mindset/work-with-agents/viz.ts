@@ -41,7 +41,7 @@ function draw(state: State) {
     ),
     arrow('and what it did'),
     row(
-      part('10 coffees cost', box({ label: example ? '9 coffees' : '10 coffees', note: example ? 'right' : 'wrong', look: look('example') })),
+      part('For 10 coffees', box({ label: example ? 'pay 9' : 'pay 10', note: example ? 'right' : 'wrong', look: look('example') })),
       part('Files that changed', box({ label: limit ? '1 file' : '7 files', note: limit ? 'stamps.js' : 'too many', look: look('limit') })),
     ),
   );
