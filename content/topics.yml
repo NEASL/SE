@@ -131,9 +131,10 @@
     - to: spring-boot
       word: tests
       why: With Postman you send requests to the service you built
-  place: [200, 0]
+  place: [250, 20]
   checked: 2026-12
   added: 2026-12-26
+  viewed: 2026-12-26
 
 - id: bootstrap
   title: Bootstrap
