@@ -96,6 +96,7 @@
   place: [810, 120]
   checked: 2026-12
   added: 2026-12-26
+  viewed: 2026-12-26
 
 - id: work-with-agents
   title: Give work to an agent, and check the result

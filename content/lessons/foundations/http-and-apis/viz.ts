@@ -16,15 +16,18 @@ type Scene = {
   page: Html;
   network: Html;
   service: Html;
-  /** The way of the message. */
-  way?: 'there' | 'back';
+  /** The way of the message. After it came back, the arrows still show where it came from. */
+  way?: 'there' | 'back' | 'came back';
   /** Is the latte on the list? */
   latte?: 'now' | 'topic';
 };
 
 /** An empty place. The second line keeps it as high as the box that stands there in another step. */
 const empty = (label: string, note: string) => box({ label, note, look: 'dashed' });
-const draw = (way: Scene['way']) => (way === 'back' ? arrowBack('', 'now') : arrow('', way === 'there' ? 'now' : 'quiet'));
+const draw = (way: Scene['way']) => {
+  if (way === 'back' || way === 'came back') return arrowBack('', way === 'back' ? 'now' : 'quiet');
+  return arrow('', way === 'there' ? 'now' : 'quiet');
+};
 
 const scene = ({ page, network, service, way, latte }: Scene) =>
   column(
@@ -81,7 +84,7 @@ export default sequence({
     },
     {
       name: 'The page tells the guest',
-      drawing: scene({ page: box({ label: 'Your latte is coming', note: 'order 2', look: 'now', key: 'answer' }), network: quietNetwork, service: empty('Waits', 'for the next request'), latte: 'topic' }),
+      drawing: scene({ page: box({ label: 'Your latte is coming', note: 'order 2', look: 'now', key: 'answer' }), network: quietNetwork, service: empty('Waits', 'for the next request'), way: 'came back', latte: 'topic' }),
       words: 'The page reads the number first, and then the data. For HTTP, this talk is over, and the next request begins from zero.',
     },
   ],
