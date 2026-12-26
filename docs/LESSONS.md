@@ -76,6 +76,7 @@ One small coffee shop app runs through all lessons. All examples come from it. K
 - **Kitchen screen:** shows the orders in the kitchen, on a tablet.
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too.
 - **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one.
+- **Its saved requests** are the Postman collection `Coffee shop`, as files in `postman/collections`. The address is the variable `base_url`.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
 - **Before the database:** the file `orders.txt` in the folder `coffee-shop` holds the drinks of the day, one on each line. The script `evening.sh` counts them for the owner of the shop.
 - **Stamp card:** ten coffees, and the tenth is free. So 10 coffees, pay 9. The function `coffeesToPay` is in `stamps.js`.

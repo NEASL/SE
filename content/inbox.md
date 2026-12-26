@@ -32,7 +32,7 @@
 
 ### Testing
 - [ ] Playwright (in computer science / TypeScript) → playwright
-- [ ] Postman → postman
+- [x] Postman → postman
 - [ ] Pact and contract-driven testing → pact
 
 ### Containers

@@ -33,6 +33,12 @@
   meaning: The image that your own image starts from. It often brings a small Linux and a language like Node.js.
   topic: docker
 
+- id: collection
+  name: Collection
+  also: [Postman collection]
+  meaning: Saved requests that belong together, with their tests. You can send them one by one, or all in one run.
+  topic: postman
+
 - id: container
   name: Container
   meaning: A running app with its own files and its own network, closed off from the rest of the machine. It starts from an image and uses the kernel of its host.
@@ -44,6 +50,12 @@
   meaning: "Everything that an agent can see at one moment: your words, parts of your files, and the answers of commands. What is not in there, it does not know."
   topic: work-with-agents
 
+- id: cors
+  name: CORS
+  also: [Cross-Origin Resource Sharing]
+  meaning: A rule of the browser. A page may read answers from another address only when that address allows it.
+  topic: postman
+
 - id: database
   name: Database
   meaning: A program that keeps data and finds it again fast. The orders of our coffee shop belong there.
@@ -52,6 +64,12 @@
   name: Dockerfile
   meaning: A text file with the steps to build an image. Docker reads it from top to bottom.
   topic: docker
+
+- id: environment
+  name: Environment
+  also: [Postman environment]
+  meaning: The place where a program works, like your laptop, a test server or the real shop. In Postman, it is a list of values for one place, such as its address.
+  topic: postman
 
 - id: environment-variable
   name: Environment variable
