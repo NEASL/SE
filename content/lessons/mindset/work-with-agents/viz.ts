@@ -14,20 +14,21 @@ type State = Record<Piece, boolean> & {
   last?: Piece;
 };
 
-const TASK: Record<Piece, { with: [label: string, note: string]; without: [label: string, note: string] }> = {
-  example: { with: ['An example', '10 coffees, pay 9'], without: ['No example', 'the agent guesses'] },
-  limit: { with: ['A limit', 'only stamps.js'], without: ['No limit', 'it may change all'] },
-  check: { with: ['A check', 'show me what you ran'], without: ['No check', 'you must believe it'] },
+/** Each piece is one short line, so it keeps its place on every screen. */
+const TASK: Record<Piece, { with: string; without: string }> = {
+  example: { with: 'Example: 10 coffees, pay 9', without: 'No example: the agent guesses' },
+  limit: { with: 'Limit: change only stamps.js', without: 'No limit: it may change all' },
+  check: { with: 'Check: show me what you ran', without: 'No check: you must believe it' },
 };
 
 function draw(state: State) {
   const { example, limit, check, last } = state;
   const look = (piece: Piece) => (last === piece ? 'now' : 'quiet');
   const piece = (name: Piece) =>
-    state[name] ? box({ label: TASK[name].with[0], note: TASK[name].with[1], look: last === name ? 'now' : 'topic' }) : box({ label: TASK[name].without[0], note: TASK[name].without[1], look: 'dashed' });
+    state[name] ? box({ label: TASK[name].with, look: last === name ? 'now' : 'topic' }) : box({ label: TASK[name].without, look: 'dashed' });
 
   return column(
-    part('Your task', stack(box({ label: '"Ten coffees, one free."', look: 'topic' }), group(piece('example'), piece('limit'), piece('check')))),
+    part('Your task', stack(box({ label: '"Ten coffees, one free."', look: 'topic' }), piece('example'), piece('limit'), piece('check'))),
     arrow('the agent works'),
     part(
       'What the agent says',
@@ -35,19 +36,19 @@ function draw(state: State) {
         box({ label: '"Done. It works."', look: 'topic' }),
         check
           ? box({ label: example ? '10 coffees, pay 9: ok' : '11 coffees, pay 10: ok', note: example ? 'your example' : 'an example of the agent', look: look('check') })
-          : box({ label: 'No proof', look: 'dashed' }),
+          : box({ label: 'No proof', note: 'only these words', look: 'dashed' }),
       ),
     ),
     arrow('and what it did'),
     row(
       part('10 coffees cost', box({ label: example ? '9 coffees' : '10 coffees', note: example ? 'right' : 'wrong', look: look('example') })),
-      part('Files that changed', box({ label: limit ? '1 file' : '7 files', note: limit ? 'stamps.js' : 'one was enough', look: look('limit') })),
+      part('Files that changed', box({ label: limit ? '1 file' : '7 files', note: limit ? 'stamps.js' : 'too many', look: look('limit') })),
     ),
   );
 }
 
 function words({ example, limit, check, last }: State): string {
-  if (example && limit && check) return 'Now the price is right, the change is small, and you can see a proof. The words "Done. It works." are the same as at the start.';
+  if (example && limit && check) return 'The price is right, the change is small, and you see a proof. But the agent says the same words as at the start.';
   switch (last) {
     case undefined:
       return 'The agent thinks: ten paid coffees, and then one more for free. The owner means that the tenth is free. Nobody asked.';
@@ -89,8 +90,8 @@ export const drawings = {
   'two-meanings': () =>
     figure(
       row(
-        box({ label: 'The owner means', note: 'the tenth is free', inside: [box({ label: '10 coffees', note: 'pay 9', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
-        box({ label: 'The agent reads', note: 'the eleventh is free', look: 'topic', inside: [box({ label: '10 coffees', note: 'pay 10', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
+        box({ label: 'The owner means', note: 'the 10th is free', inside: [box({ label: '10 coffees', note: 'pay 9', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
+        box({ label: 'The agent reads', note: 'the 11th is free', look: 'topic', inside: [box({ label: '10 coffees', note: 'pay 10', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
       ),
       'Both meanings fit the same sentence. With 11 coffees you see no difference. With 10 coffees, one guest pays too much.',
     ),
