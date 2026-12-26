@@ -47,9 +47,9 @@ A request and its answer have almost the same form:
 
 | Number | What it means | What to do |
 |---|---|---|
-| 200, 201 | It worked. With 201, there is something new | Go on |
-| 400, 404 | The request is wrong | Change the request. The same one again rarely helps |
-| 500, 503 | The service has a problem | Look into the service first |
+| 200,&nbsp;201 | It worked. With 201, there is something new | Go on |
+| 400,&nbsp;404 | The request is wrong | Change the request. The same one again rarely helps |
+| 500,&nbsp;503 | The service has a problem | Look into the service first |
 
 ### Every request stands alone
 
