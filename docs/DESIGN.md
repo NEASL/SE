@@ -72,7 +72,7 @@ These ways to play worked well. Another way is fine, and its name is one or two 
 | Type it | A rule that turns one text into another | What the shell makes of your line, in `tools/terminal` |
 | Find it | A way to search or to decide | The first wrong step in a chain, with few looks, in `mindset/find-the-cause` |
 | Switch | With and without, this or that | The same line in a new window and in a script, in `tools/zshrc` |
-| Slider | Cause and effect, more and less | A later day, and another version arrives, in `tools/npm` |
+| Slider | Cause and effect, more and less | From two places to search to a million, in `mindset/find-the-cause` |
 | Build it | Parts that fit together | From your code to a running container, in `containers/docker` |
 | Break it | What goes wrong, and how it heals | Stop one kernel and count what is gone, in `foundations/vm-or-container` |
 | Steps | Things that happen in order | What `docker run` does, forward and back, in `containers/docker` |
