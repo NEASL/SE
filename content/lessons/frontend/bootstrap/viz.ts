@@ -3,7 +3,7 @@
 // The idea of "See it": a rule against Bootstrap wins only for one look of the button.
 // New values win for all of them, because the rules of Bootstrap use these values.
 
-import { arrow, box, column, figure, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { arrow, box, column, figure, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
 
 // --- See it: three ways to a brown button --------------------------------------
 
@@ -67,15 +67,13 @@ export default seeIt<Way>({
 const orders = () => ['Order 1', 'Order 2', 'Order 3'].map((label) => box({ label, look: 'topic' }));
 
 export const drawings = {
-  /** The problem: a button is more than one colour. */
+  /** The problem: a button is more than one colour. The first look stands alone, because most people think only of this one. */
   'five-looks': () =>
     figure(
-      group(
+      stack(
         box({ label: 'At rest', note: 'nobody touches it', look: 'topic' }),
-        box({ label: 'Under the mouse', note: 'a little darker' }),
-        box({ label: 'Pressed', note: 'darker again' }),
-        box({ label: 'With the keyboard', note: 'a ring around it' }),
-        box({ label: 'Switched off', note: 'pale' }),
+        row(box({ label: 'Under the mouse', note: 'a little darker' }), box({ label: 'Pressed', note: 'darker again' })),
+        row(box({ label: 'Reached with Tab', note: 'a ring around it' }), box({ label: 'Switched off', note: 'pale' })),
       ),
       'Most people think only of the first look. The other four tell the barista what is happening.',
     ),
