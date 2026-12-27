@@ -88,7 +88,7 @@ These ways to play worked well. Another way is fine, and its name is one or two 
 
 | Shape | Meaning |
 |---|---|
-| Box with round corners | A thing: a program, a machine, a file |
+| Box with round corners | A thing: a program, a computer, a file |
 | Box inside a box | Something runs inside something else |
 | Solid arrow | Data or a request moves this way |
 | Dashed line | Optional, empty, or "instead of" |

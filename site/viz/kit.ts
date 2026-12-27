@@ -1,6 +1,6 @@
 // The parts that most drawings share, so they look like one family.
 //
-//   box        a thing: a program, a machine, a file
+//   box        a thing: a program, a computer, a file
 //   box in box something runs inside something else
 //   arrow      data or a request moves this way
 //   lines      real text: a request, a file, or what a program prints
