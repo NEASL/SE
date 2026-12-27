@@ -101,7 +101,7 @@ This is the reason for the whole site. Every lesson trains one choice, and the c
 
 One small coffee shop app runs through all lessons. All examples come from it. It is a real app with real data, so it can fail, get slow and lose an order. Keep these facts the same:
 
-- **Menu page:** runs in the browser and shows the drinks. Its files are `index.html` and `menu.css`, in the folder `menu-page`. Every order button has the class `order`.
+- **Menu page:** runs in the browser and shows the drinks. Its files are `index.html` and `menu.css`, in the folder `menu-page`. The title is "Order a drink". The list has `id="menu"`, and in each line stand a button with the class `order` and the price. These buttons are `saddlebrown`. A fifth button, Help, has no class. There is no JavaScript yet, so a click does nothing.
 - **The drinks:** espresso 2.20, cappuccino 3.20, latte 3.50 and tea 2.80. In code, a price is a whole number of cents, like `350`.
 - **Kitchen screen:** asks for the orders again and again, and shows them on a tablet. Its files are `index.html` and `kitchen.css`, in the folder `kitchen-screen`. It uses Bootstrap, with brown buttons.
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too. The function in `app.listen` throws the error that it gets. Without this, Express 5 says "listens" also when the port is taken.
