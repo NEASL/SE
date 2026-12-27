@@ -322,11 +322,8 @@ export function sequenceProblems({ steps }: Sequence): string[] {
   return problems;
 }
 
-/** These lessons get "One level deeper" next. Until then, only their old rules count. Take a name out when its lesson is ready. */
-const NEXT: readonly string[] = [];
-
 /** Compares lesson.md with the form. Returns everything that is different, in words. */
-export function lessonProblems(text: string, lesson: string): string[] {
+export function lessonProblems(text: string): string[] {
   const { before, sections } = cutAt('##', text);
   if (before !== '') return [`the first line must be "## ${PARTS[0].title}", but there is a text before it. The page writes the title by itself.`];
 
@@ -343,7 +340,6 @@ export function lessonProblems(text: string, lesson: string): string[] {
     if (body === '') return [`the part "${title}" is empty.`];
     const pieces = cutAt('###', body);
     const under = (name: string) => pieces.sections.find((section) => section.title === name)?.body ?? '';
-    const rules = id === 'how-it-works' && NEXT.includes(lesson) ? FORM[id].rules.slice(0, 1) : FORM[id].rules;
-    return rules.filter(([, isTrue]) => !isTrue({ ...pieces, text: body, under })).map(([must]) => `"${title}" must ${must}.`);
+    return FORM[id].rules.filter(([, isTrue]) => !isTrue({ ...pieces, text: body, under })).map(([must]) => `"${title}" must ${must}.`);
   });
 }
