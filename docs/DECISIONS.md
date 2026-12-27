@@ -197,6 +197,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** The token travels in a request, so the reader needs HTTP first. And a backend is the place that checks it.
 - **What else:** Make it a part of "Security basics". But it has enough inside for its own lesson.
 
+### HTML and CSS come before Bootstrap
+
+- **What:** A new bridge topic, "HTML and CSS", stands right before Bootstrap on the path. Since 27 December 2026.
+- **Why:** Bootstrap is a big CSS file with classes for your HTML. Whoever does not know an element, a class and the cascade can copy it, but cannot decide with it. State management and Playwright work with a page too.
+- **What else:** Explain both languages in three sentences inside the Bootstrap lesson. That is too little to see why your own colour does not win.
+
 ### Eight bridges at the start
 
 These topics were not in the inbox. Each one closes a gap:

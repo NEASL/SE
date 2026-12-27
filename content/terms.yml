@@ -33,6 +33,12 @@
   meaning: The image that your own image starts from. It often brings a small Linux and a language like Node.js.
   topic: docker
 
+- id: cascade
+  name: Cascade
+  also: [specificity]
+  meaning: The way a browser chooses when two CSS rules want different things for the same element. First it asks who wrote the rule, then how exact it is, and then which one comes later.
+  topic: html-and-css
+
 - id: collection
   name: Collection
   also: [Postman collection]
@@ -56,6 +62,12 @@
   meaning: A rule of the browser. A page may read answers from another address only when that address allows it.
   topic: postman
 
+- id: css
+  name: CSS
+  also: [stylesheet, Cascading Style Sheets]
+  meaning: The language for the look of a web page, like colours, sizes and places. It is made of rules, and each rule says for which elements it is.
+  topic: html-and-css
+
 - id: database
   name: Database
   meaning: A program that keeps data and finds it again fast. The orders of our coffee shop belong there.
@@ -64,6 +76,12 @@
   name: Dockerfile
   meaning: A text file with the steps to build an image. Docker reads it from top to bottom.
   topic: docker
+
+- id: element
+  name: Element
+  also: [HTML element, tag]
+  meaning: "One thing on a web page, like a title, a list or a button. In HTML, most elements have a start and an end: <li>Latte</li>."
+  topic: html-and-css
 
 - id: environment
   name: Environment
@@ -82,6 +100,12 @@
   also: [host machine]
   meaning: The machine on which something else runs. For a container, it is the machine that shares its kernel.
   topic: vm-or-container
+
+- id: html
+  name: HTML
+  also: [HyperText Markup Language]
+  meaning: The language that says what each thing on a web page is, like a title, a list or a button. The browser reads it, and builds the page from it.
+  topic: html-and-css
 
 - id: http
   name: HTTP
@@ -205,6 +229,12 @@
   name: Secret
   meaning: A value that must stay private, like a password, a key or a token. It never belongs in Git or in an image.
   topic: security-basics
+
+- id: selector
+  name: Selector
+  also: [CSS selector]
+  meaning: The first part of a CSS rule. It says for which elements the rule is, like .order for everything with the class "order".
+  topic: html-and-css
 
 - id: semantic-versioning
   name: Semantic versioning

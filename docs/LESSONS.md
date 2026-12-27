@@ -71,7 +71,7 @@ This is the reason for the whole site. Every lesson trains one choice, and the c
 
 One small coffee shop app runs through all lessons. All examples come from it. Keep these facts the same:
 
-- **Menu page:** runs in the browser and shows the drinks.
+- **Menu page:** runs in the browser and shows the drinks. Its files are `index.html` and `menu.css`, in the folder `menu-page`. Every order button has the class `order`.
 - **The drinks:** espresso, latte, cappuccino and tea.
 - **Kitchen screen:** shows the orders in the kitchen, on a tablet.
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too.

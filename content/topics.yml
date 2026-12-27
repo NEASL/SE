@@ -136,6 +136,24 @@
   added: 2026-12-26
   viewed: 2026-12-26
 
+- id: html-and-css
+  title: HTML and CSS
+  short: HTML says what is on a web page, and CSS says how it looks
+  also: [web page, stylesheet, semantic HTML]
+  area: frontend
+  level: 1
+  track: now
+  status: ready
+  origin: bridge
+  needs: []
+  related:
+    - to: http-and-apis
+      word: travels over
+      why: The browser gets both files with the same kind of request as the list of orders
+  place: [480, 270]
+  checked: 2026-12
+  added: 2026-12-27
+
 - id: bootstrap
   title: Bootstrap
   short: Ready-made styles for buttons, forms and layouts on a web page
@@ -146,7 +164,7 @@
   track: now
   status: coming
   origin: inbox
-  needs: [npm]
+  needs: [html-and-css, npm]
   related:
     - to: storybook
       word: styles
