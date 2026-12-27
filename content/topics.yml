@@ -195,7 +195,7 @@
 
 - id: vm-or-container
   title: VM or container
-  short: "Two ways to keep apps apart on one machine: a whole virtual computer, or an isolated process"
+  short: "Two ways to keep apps apart on one server: a whole virtual computer, or a process with walls around it"
   also: [virtual machine]
   area: foundations
   level: 1
@@ -228,7 +228,7 @@
 
 - id: on-prem
   title: On-prem
-  short: Apps run on machines of the company itself, not in the cloud of a provider
+  short: Apps run on servers of the company itself, not in the cloud of a provider
   also: [on-premises, data centre]
   area: infrastructure
   level: 1
@@ -320,8 +320,8 @@
 
 - id: jwt
   title: JWT
-  short: A signed ticket that tells a service who you are, with every request
-  hint: '"See it" is a sequence: a guest logs in, gets the ticket, and shows it with the next request.'
+  short: A signed text that tells a service who you are, with every request
+  hint: The reader changes one letter in a real token, and sees that the check fails. Then somebody else sends the right token, and it works.
   also: [JSON Web Token, token, login, authentication]
   area: backend
   level: 2
@@ -332,10 +332,10 @@
   related:
     - to: spring-boot
       word: checked by
-      why: The backend checks the signature of the ticket before it answers
+      why: The backend checks the signature of the token before it answers
     - to: security-basics
       word: safe with
-      why: Whoever holds the ticket can act as you, so it needs the same care as a password
+      why: Whoever holds the token can act as you, so it needs the same care as a password
   place: [1110, 110]
 
 - id: playwright
@@ -357,7 +357,7 @@
 
 - id: docker-on-mac
   title: Docker on Mac
-  short: Why a Mac needs a small Linux machine to run containers
+  short: Why a Mac needs a small virtual machine with Linux to run containers
   also: [Docker Desktop, macOS]
   area: containers
   level: 2
@@ -368,7 +368,7 @@
   related:
     - to: lima
       word: or with
-      why: Lima is another way to run that small Linux machine
+      why: Lima is another way to run that virtual machine
   place: [710, 480]
 
 - id: read-code
@@ -385,7 +385,7 @@
 
 - id: lima
   title: Lima
-  short: Starts small Linux machines on a Mac, from the terminal
+  short: Starts small virtual machines with Linux on a Mac, from the terminal
   also: [limactl, Colima, virtual machine]
   area: tools
   level: 2
@@ -397,7 +397,7 @@
 
 - id: docker-in-lima
   title: Docker in Lima
-  short: Runs the Docker engine inside a Lima machine, without Docker Desktop
+  short: Runs the Docker engine inside a virtual machine of Lima, without Docker Desktop
   also: [limactl]
   area: containers
   level: 2
@@ -527,7 +527,7 @@
 
 - id: kubernetes
   title: Kubernetes
-  short: Runs containers on a group of machines, and starts a new copy when one stops
+  short: Runs containers on a group of servers, and starts a new copy when one stops
   also: [K8s, cluster, pod]
   area: infrastructure
   level: 2
@@ -538,7 +538,7 @@
   related:
     - to: on-prem
       word: can run on
-      why: A cluster can run on your own machines or in a cloud
+      why: A cluster can run on your own servers or in a cloud
   place: [850, 900]
 
 - id: helm
@@ -560,7 +560,7 @@
 - id: ci-cd
   title: CI/CD pipelines
   short: Automatic steps that build, test and deliver every change in the same way
-  hint: '"See it" is a sequence: one change goes through the pipeline, and a red test stops it.'
+  hint: One change goes through the whole pipeline. The reader breaks something in one step, and sees what stops and who notices it.
   also: [GitHub Actions, build server, deployment]
   area: tools
   level: 2

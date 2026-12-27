@@ -58,7 +58,7 @@
 
 - id: container
   name: Container
-  meaning: A running app with its own files and its own network, closed off from the rest of the machine. It starts from an image and uses the kernel of its host.
+  meaning: A running app with its own files and its own network, closed off from the other programs on the computer. It starts from an image and uses the kernel of its host.
   topic: vm-or-container
 
 - id: context
@@ -127,7 +127,7 @@
 - id: host
   name: Host
   also: [host machine]
-  meaning: The machine on which something else runs. For a container, it is the machine that shares its kernel.
+  meaning: The computer on which something else runs. For a container, it is the computer that shares its kernel.
   topic: vm-or-container
 
 - id: html
@@ -178,7 +178,7 @@
 - id: localhost
   name: localhost
   also: [127.0.0.1]
-  meaning: The name that a machine uses for itself. Inside a container, it means the container and not your computer.
+  meaning: The name that a computer uses for itself. Inside a container, it means the container and not your computer.
   topic: npm
 
 - id: lock-file
@@ -239,7 +239,7 @@
 - id: registry
   name: Registry
   also: [container registry, npm registry]
-  meaning: A store for images or packages on the network. One machine sends something there, and other machines get it from there.
+  meaning: A store for images or packages on the network. One computer sends something there, and other computers get it from there.
   topic: images-and-registries
 
 - id: reproduce
@@ -278,7 +278,7 @@
 
 - id: server
   name: Server
-  meaning: A program that waits for requests and answers them. People use the same word for the machine that it runs on.
+  meaning: A program that waits for requests and answers them. People use the same word for the computer that it runs on.
 
 - id: shell
   name: Shell

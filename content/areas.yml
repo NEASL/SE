@@ -40,13 +40,13 @@
 
 - id: containers
   name: Containers
-  about: Images, containers, and the machines under them
+  about: Images, containers, and the computers under them
   colour: { dark: "#F4977A", light: "#B2452A" }
   icon: box
 
 - id: infrastructure
   name: Infrastructure
-  about: "Where apps run: own machines, cloud, clusters and platforms"
+  about: "Where apps run: own servers, cloud, clusters and platforms"
   colour: { dark: "#6FC3E8", light: "#1F6E93" }
   icon: cloud
 
