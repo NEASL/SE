@@ -193,7 +193,7 @@ Fix: Update the host, and start it again. All containers on it stop for this mom
 
 You see: You opened a shell in the container and changed a setting. It worked, but after the next update the old setting is back.
 Why: A VM often lives for years, like a real computer. A container starts again from its image, each time.
-Fix: Change the recipe of the image, and start a new container.
+Fix: Change the file that says how the image is built. Then build it again, and start a new container.
 
 ### It only works with --privileged
 
