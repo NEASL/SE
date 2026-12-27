@@ -13,6 +13,9 @@ const AT_ONCE = 8;
 const GONE = ['404', '410'];
 const NO_ANSWER = '000';
 
+/** An address like coffee.example is invented. This ending is reserved for examples, so no real website has it. */
+const isInvented = (link: string): boolean => new URL(link).hostname.endsWith('.example');
+
 type Place = { file: string; line: number };
 
 /** Every link, with all places where it stands. */
@@ -21,7 +24,9 @@ function findLinks(): Map<string, Place[]> {
   const files = globSync(['*.md', 'content/**/*.md', 'docs/**/*.md', 'automations/*.md', 'site/pages/*.ts']);
   for (const file of files.filter((name) => name !== INBOX).sort()) { // a wish is not on the site, and its words belong to the owner
     readFileSync(file, 'utf8').split('\n').forEach((text, index) => {
-      for (const [link] of text.matchAll(/https:\/\/[^\s)"'<>`$]+/g)) links.set(link, [...(links.get(link) ?? []), { file, line: index + 1 }]);
+      for (const [link] of text.matchAll(/https:\/\/[^\s)"'<>`$]+/g)) {
+        if (!isInvented(link)) links.set(link, [...(links.get(link) ?? []), { file, line: index + 1 }]);
+      }
     });
   }
   return links;
