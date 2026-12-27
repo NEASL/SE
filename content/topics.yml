@@ -59,7 +59,7 @@
   place: [120, 480]
   checked: 2026-12
   added: 2026-12-24
-  viewed: 2026-12-25
+  viewed: 2026-12-27
 
 - id: npm
   title: npm
@@ -74,7 +74,7 @@
   place: [270, 430]
   checked: 2026-12
   added: 2026-12-25
-  viewed: 2026-12-25
+  viewed: 2026-12-27
 
 - id: http-and-apis
   title: HTTP and APIs
@@ -93,7 +93,7 @@
   place: [810, 120]
   checked: 2026-12
   added: 2026-12-26
-  viewed: 2026-12-26
+  viewed: 2026-12-27
 
 - id: work-with-agents
   title: Give work to an agent, and check the result
@@ -112,7 +112,7 @@
   place: [190, 1000]
   checked: 2026-12
   added: 2026-12-25
-  viewed: 2026-12-26
+  viewed: 2026-12-27
 
 - id: postman
   title: Postman
@@ -224,7 +224,7 @@
   place: [770, 570]
   checked: 2026-12
   added: 2026-12-24
-  viewed: 2026-12-24
+  viewed: 2026-12-27
 
 - id: on-prem
   title: On-prem
