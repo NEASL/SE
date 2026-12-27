@@ -8,7 +8,7 @@
 #
 # What the words mean:
 #   short     the meaning in one line
-#   hint      what this lesson should show. Only for the writer of the lesson, never on the site
+#   hint      what this lesson should show, or an idea for it. Only for the writer, never on the site
 #   also      other names, so the search finds them
 #   area      an id from content/areas.yml
 #   level     1, 2 or 3. Their names are in site/names.ts
@@ -229,6 +229,7 @@
 - id: on-prem
   title: On-prem
   short: Apps run on servers of the company itself, not in the cloud of a provider
+  hint: "An idea: the disk of the server is full at night, and no order arrives. The reader chooses where the app runs, and sees who notices it, who repairs it, and what one year costs. Take real prices."
   also: [on-premises, data centre]
   area: infrastructure
   level: 1
@@ -241,6 +242,7 @@
 - id: kinds-of-tests
   title: Kinds of tests
   short: "Unit, integration and end-to-end tests: what each one checks, and what it costs"
+  hint: "An idea: the reader puts one of six bugs into the order service, and guesses which kind of test turns red. Show the real code of each test, and how long each one took."
   also: [unit test, integration test, end-to-end test]
   area: testing
   level: 1
@@ -255,6 +257,7 @@
 - id: git-basics
   title: Git basics
   short: Keeps the history of your files, so you can go back and work together
+  hint: "An idea: the reader types real commands into a very small Git, and sees the folder, the next commit and the history."
   also: [commit, branch, version control]
   area: tools
   level: 2
@@ -267,7 +270,7 @@
 - id: state-management
   title: State management
   short: Where the data of a page lives, who may change it, and what updates after a change
-  hint: React first, then a short table with the same ideas in Angular and Vue. Does the reader know what a component is by then? If not, a bridge comes first.
+  hint: "React first, then a short table with the same ideas in Angular and Vue. Does the reader know what a component is by then? If not, a bridge comes first. An idea: two parts of a page keep their own copy of the same order, and after one click they do not agree any more."
   also: [React, Angular, Vue]
   area: frontend
   level: 2
@@ -280,6 +283,7 @@
 - id: small-commits
   title: Small changes and clean commits
   short: Why one small and clear change at a time is safer to check and to undo
+  hint: "An idea: version 2 has a bug, and the reader must take it back. With one big commit, two good changes go away too. With small ones, only the bug goes away."
   also: [Git, commit]
   area: mindset
   level: 2
@@ -292,6 +296,7 @@
 - id: storybook
   title: Storybook
   short: A place to build and look at each part of a page on its own
+  hint: "An idea: one order button with a very long name, while it loads, and after an error. The reader tries to see each case on the real page first."
   also: [components, UI]
   area: frontend
   level: 2
@@ -308,7 +313,7 @@
 - id: spring-boot
   title: Spring Boot
   short: A Java framework to build a backend service with little setup
-  hint: Build the order service again, in Java. So the reader can compare it with the one in Node.js.
+  hint: "Build the order service again, in Java. So the reader can compare it with the one in Node.js. An idea: the reader writes one annotation, and sees what Spring Boot does because of it."
   also: [Java, backend]
   area: backend
   level: 2
@@ -341,7 +346,7 @@
 - id: playwright
   title: Playwright
   short: Tests your site in a real browser, the way a visitor uses it
-  hint: Use TypeScript, and no other language. This website uses Playwright too, so its own tests can be an example.
+  hint: "Use TypeScript, and no other language. This website uses Playwright too, so its own tests can be an example. An idea: the page needs two seconds for its orders. The reader compares a fixed pause with a test that waits for the text."
   also: [end-to-end test, TypeScript, browser test]
   area: testing
   level: 2
@@ -358,6 +363,7 @@
 - id: docker-on-mac
   title: Docker on Mac
   short: Why a Mac needs a small virtual machine with Linux to run containers
+  hint: "An idea: one request goes from the browser on the Mac through the virtual machine into the container, and back. The reader stops one part, and reads the real error."
   also: [Docker Desktop, macOS]
   area: containers
   level: 2
@@ -374,6 +380,7 @@
 - id: read-code
   title: Read code you did not write
   short: How to find your way in code that is new to you, without reading every line
+  hint: "An idea: a real small project, and one question about it. The reader may open only five files, and finds the line."
   also: [codebase]
   area: mindset
   level: 2
@@ -386,6 +393,7 @@
 - id: lima
   title: Lima
   short: Starts small virtual machines with Linux on a Mac, from the terminal
+  hint: "An idea: the reader changes one line in the real settings file, like the memory or a shared folder. Then the inside of the virtual machine is different."
   also: [limactl, Colima, virtual machine]
   area: tools
   level: 2
@@ -398,6 +406,7 @@
 - id: docker-in-lima
   title: Docker in Lima
   short: Runs the Docker engine inside a virtual machine of Lima, without Docker Desktop
+  hint: "An idea: the reader follows one docker ps from the Mac through a socket into the virtual machine. What does the reader look after now that Docker Desktop did before?"
   also: [limactl]
   area: containers
   level: 2
@@ -414,6 +423,7 @@
 - id: alpine
   title: Alpine
   short: A very small Linux, often used as the base of an image
+  hint: "An idea: the same app on Debian and on Alpine, with real sizes. Then a package that was built for Debian does not start on Alpine. Show the real error, and why."
   also: [Alpine Linux, base image, musl]
   area: containers
   level: 2
@@ -426,6 +436,7 @@
 - id: images-and-registries
   title: Images and registries
   short: Where images are stored, how they get a name, and how you share them
+  hint: "An idea: a tag is a name that can move, and a digest cannot. The reader pushes a new image with the old tag, and guesses which server runs which version."
   also: [Docker Hub, tag, digest]
   area: containers
   level: 2
@@ -442,6 +453,7 @@
 - id: code-review
   title: Code review
   short: How to give feedback that helps, and how to take it
+  hint: "An idea: a real change of 20 lines, with one real problem in it. The reader writes a comment first, and then compares it with a good one."
   also: [pull request, feedback]
   area: mindset
   level: 2
@@ -454,7 +466,7 @@
 - id: nexus
   title: Nexus Repository
   short: One place where a company stores and shares its packages and images
-  hint: The products of Sonatype, Nexus Repository and Nexus Repository Cloud. Not the network switches with the same name.
+  hint: "The products of Sonatype, Nexus Repository and Nexus Repository Cloud. Not the network switches with the same name. An idea: npm asks Nexus and not the internet. The reader switches the internet off, and sees which installs still work."
   also: [Nexus Cloud, Nexus Repository Cloud, Sonatype]
   area: tools
   level: 2
@@ -471,7 +483,7 @@
 - id: managed-stack
   title: Managed stack applications
   short: "Who runs which layer of an app: you, the platform team or a vendor"
-  hint: These words have no fixed meaning, and the lesson says so. Teach it as the question who runs which layer.
+  hint: "These words have no fixed meaning, and the lesson says so. Teach it as the question who runs which layer. An idea: the reader moves the border between two teams, layer by layer, and sees who gets the call at night."
   also: [managed service, platform team]
   area: infrastructure
   level: 2
@@ -484,6 +496,7 @@
 - id: infrastructure-as-code
   title: Infrastructure as code
   short: Describes servers and networks in files, so a tool can create them the same way each time
+  hint: "An idea: somebody changed a server by hand. The reader runs the tool again, and guesses first: does it keep the change, or put the old value back?"
   also: [IaC, Terraform]
   area: infrastructure
   level: 2
@@ -500,6 +513,7 @@
 - id: bicep
   title: Bicep
   short: A language from Microsoft that describes Azure resources in files
+  hint: "An idea: the reader changes one line in a real file, and reads what the command what-if says before anything happens. Can you not run it? Then take the output from the docs, and say so."
   also: [Azure, ARM template]
   area: infrastructure
   level: 2
@@ -512,6 +526,7 @@
 - id: what-to-test
   title: What to test, and what not
   short: How to choose the tests that find real problems, and leave out the rest
+  hint: "An idea: there is time for five tests. The reader chooses them for the order service. Then ten real bugs arrive, and some of them get through."
   also: [test strategy]
   area: mindset
   level: 2
@@ -528,6 +543,7 @@
 - id: kubernetes
   title: Kubernetes
   short: Runs containers on a group of servers, and starts a new copy when one stops
+  hint: "An idea: the reader says that three copies must run, and then stops a copy or a whole server. The cluster compares the wish with what is there, again and again."
   also: [K8s, cluster, pod]
   area: infrastructure
   level: 2
@@ -544,6 +560,7 @@
 - id: helm
   title: Helm
   short: Installs an app on Kubernetes as one package, with one set of settings
+  hint: "An idea: one template, and one file with values for the test and one for the shop. The reader changes a value, and sees the finished files for both."
   also: [chart]
   area: infrastructure
   level: 2
@@ -575,6 +592,7 @@
 - id: pact
   title: Pact
   short: Checks that two services agree on their messages, without running both together
+  hint: "An idea: the order service gives one field another name. The reader guesses who notices it: the tests of the page, the tests of the service, or the contract."
   also: [contract testing, contract-driven testing]
   area: testing
   level: 3
@@ -591,6 +609,7 @@
 - id: security-basics
   title: Security basics
   short: "Secrets, access and updates: the habits that keep a system safe"
+  hint: "An idea: the log of the order service, and one request in it is an attack. The reader finds it, and then chooses which repair would have stopped it."
   also: [secrets, passwords, least privilege]
   area: mindset
   level: 3
@@ -607,6 +626,7 @@
 - id: docker-hardened-images
   title: Docker Hardened Images
   short: Small base images from Docker, with very few known security problems
+  hint: "An idea: two real scans, of a normal base image and of a hardened one. The second image has no shell, so how does the reader look for a bug in there?"
   also: [DHI, secure base image]
   area: containers
   level: 3
@@ -623,6 +643,7 @@
 - id: docker-in-docker
   title: Docker in Docker
   short: "Runs Docker inside a container: when it helps, and why it is risky"
+  hint: "An idea: three ways to use Docker inside a container. For each one, a real command shows what a program in there can reach on the host."
   also: [DinD]
   area: containers
   level: 3
@@ -639,6 +660,7 @@
 - id: cloud-foundry
   title: Cloud Foundry
   short: A platform that takes your app and runs it, without a Dockerfile
+  hint: "An idea: the same folder goes online with a Dockerfile, and with cf push. The reader goes through ten decisions, and sees who makes each one."
   also: [cf push, buildpack, platform as a service]
   area: infrastructure
   level: 3
@@ -658,6 +680,7 @@
 - id: openshift
   title: OpenShift
   short: Kubernetes from Red Hat, with more tools and stricter rules around it
+  hint: "An idea: an image runs on Kubernetes and fails here, because its program wants to be root. Show the real error, and the repair."
   also: [Red Hat]
   area: infrastructure
   level: 3
@@ -670,6 +693,7 @@
 - id: trade-offs
   title: "Trade-offs: every choice has a price"
   short: How to see the price of a choice before you make it
+  hint: "An idea: one real decision of the shop, with real numbers. The reader moves one slider, like the answer time or the cost, and sees what gets worse."
   also: [decision]
   area: mindset
   level: 3
@@ -686,6 +710,7 @@
 - id: kata-containers
   title: Kata Containers
   short: Runs containers inside small virtual machines, to keep them further apart
+  hint: 'An idea: ask uname -r in a normal container and in a Kata container, like in the lesson "VM or container". Then measure what the second kernel costs.'
   also: [isolation, micro VM]
   area: containers
   level: 3
@@ -702,6 +727,7 @@
 - id: logs-and-metrics
   title: Logs and metrics
   short: How to see what a running system does, and when it is in trouble
+  hint: "An idea: one slow morning, once as log lines and once as a chart. The average looks fine, but one guest in a hundred waits for ten seconds."
   also: [monitoring, observability]
   area: mindset
   level: 3
@@ -718,6 +744,7 @@
 - id: design-note
   title: Good questions and a short design note
   short: How to ask so that you get an answer, and how to put a plan on one page
+  hint: "An idea: the same question, once as most people write it, and once with the facts. The reader improves it line by line, and sees which answer comes back."
   also: [design doc, asking questions]
   area: mindset
   level: 3
