@@ -116,7 +116,7 @@
 
 - id: postman
   title: Postman
-  short: Sends requests to an API and shows the answers, without a web page
+  short: Saves requests to an API with their tests, so a team can run them again
   also: [API client]
   area: testing
   level: 1
@@ -128,6 +128,9 @@
     - to: spring-boot
       word: tests
       why: With Postman you send requests to the service you built
+    - to: ci-cd
+      word: runs in
+      why: A pipeline can run a saved collection before every new version
   place: [250, 20]
   checked: 2026-12
   added: 2026-12-26

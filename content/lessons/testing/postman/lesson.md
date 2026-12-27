@@ -457,6 +457,7 @@ grep -rniE 'token|password|bearer' postman
 ### Works together with
 
 - [Spring Boot](topic:spring-boot): It builds the order service again in Java. The same collection shows if the new one answers like the old one.
+- [CI/CD pipelines](topic:ci-cd): A pipeline can run the collection before every new version.
 
 ## Take it with you
 
