@@ -33,6 +33,11 @@
   meaning: The image that your own image starts from. It often brings a small Linux and a language like Node.js.
   topic: docker
 
+- id: breakpoint
+  name: Breakpoint
+  meaning: A screen width where the layout of a page changes. For example, three cards stand next to each other from 768 pixels on, and below each other on a phone.
+  topic: bootstrap
+
 - id: cascade
   name: Cascade
   also: [specificity]
@@ -67,6 +72,18 @@
   also: [stylesheet, Cascading Style Sheets]
   meaning: The language for the look of a web page, like colours, sizes and places. It is made of rules, and each rule says for which elements it is.
   topic: html-and-css
+
+- id: css-framework
+  name: CSS framework
+  also: [UI framework]
+  meaning: A big set of finished CSS rules with class names, like Bootstrap. You write the names into your HTML, and the look is there.
+  topic: bootstrap
+
+- id: css-variable
+  name: CSS variable
+  also: [custom property]
+  meaning: A name with a value inside CSS, like --bs-btn-bg for a background colour. Many rules can use it, so one change reaches all of them.
+  topic: bootstrap
 
 - id: database
   name: Database
@@ -274,6 +291,11 @@
   also: [automated test]
   meaning: A small program that runs your code and compares the answer with the right one. Green means that they are the same.
   topic: kinds-of-tests
+
+- id: utility-class
+  name: Utility class
+  meaning: A class that does one small thing, like w-100 for the full width. In Bootstrap, it wins against almost every other rule.
+  topic: bootstrap
 
 - id: virtual-machine
   name: Virtual machine

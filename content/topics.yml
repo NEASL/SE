@@ -158,11 +158,11 @@
   title: Bootstrap
   short: Ready-made styles for buttons, forms and layouts on a web page
   hint: The CSS framework, not the start of an app. Does the reader know HTML and CSS by then? If not, a bridge comes first.
-  also: [CSS framework]
+  also: [CSS framework, grid, utility classes]
   area: frontend
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [html-and-css, npm]
   related:
@@ -170,6 +170,8 @@
       word: styles
       why: Bootstrap can style the parts that you show in Storybook
   place: [370, 210]
+  checked: 2026-12
+  added: 2026-12-27
 
 - id: vm-or-container
   title: VM or container

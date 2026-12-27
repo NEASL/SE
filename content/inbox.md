@@ -22,7 +22,7 @@
 - [ ] Lima → lima
 
 ### Frontend
-- [ ] Bootstrap in UI → bootstrap
+- [x] Bootstrap in UI → bootstrap
 - [ ] State management → state-management
 - [ ] Storybook → storybook
 
