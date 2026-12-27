@@ -180,10 +180,12 @@
   area: foundations
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: bridge
-  needs: []
+  needs: [terminal]
   place: [950, 220]
+  checked: 2026-12
+  added: 2026-12-27
 
 - id: docker
   title: Docker
@@ -194,7 +196,7 @@
   track: now
   status: ready
   origin: inbox
-  needs: [terminal, vm-or-container]
+  needs: [vm-or-container]
   related:
     - to: npm
       word: uses
@@ -392,7 +394,7 @@
   status: coming
   origin: inbox
   needs: [vm-or-container]
-  place: [460, 430]
+  place: [450, 510]
 
 - id: docker-in-lima
   title: Docker in Lima

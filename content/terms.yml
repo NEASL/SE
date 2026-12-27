@@ -59,7 +59,7 @@
 - id: container
   name: Container
   meaning: A running app with its own files and its own network, closed off from the rest of the machine. It starts from an image and uses the kernel of its host.
-  topic: docker
+  topic: vm-or-container
 
 - id: context
   name: Context
@@ -223,7 +223,7 @@
   name: Processor
   also: [CPU]
   meaning: The part of a computer that runs programs. Two common types are ARM, as in newer Macs, and x86, as in many servers.
-  topic: vm-or-container
+  topic: docker
 
 - id: prompt
   name: Prompt

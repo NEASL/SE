@@ -1,0 +1,13 @@
+/* "See it" of the lesson about VMs and containers: every square is one copy of the program.
+   A VM has a line under its square, its own kernel. The containers all stand on one long line. */
+
+.v-sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+.v-sides .d-part { display: grid; align-content: space-between; }
+.v-side { display: grid; gap: var(--space-4); }
+.v-copies { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-4); }
+.v-place { display: grid; gap: var(--space-4); }
+.v-free { visibility: hidden; }
+.v-program { aspect-ratio: 1; border: var(--line-accent) solid var(--accent); border-radius: 25%; background: var(--accent); }
+.v-program.v-stopped { border-color: var(--warn); background: none; }
+.v-kernel { min-height: var(--space-4); border-radius: var(--corner-round); background: var(--muted); }
+.v-kernel.v-stopped { background: var(--warn); }

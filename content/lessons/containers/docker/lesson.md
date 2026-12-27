@@ -296,7 +296,6 @@ Then read the first line of the Dockerfile. `node:26-slim` stays on Node.js 26 a
 
 ### Learn first
 
-- [Terminal and shell](topic:terminal): You type all Docker commands there.
 - [VM or container](topic:vm-or-container): It shows what a container shares with its host, and what a virtual machine does not.
 
 ### Works together with

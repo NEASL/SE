@@ -341,7 +341,7 @@ The agent shows you a line and waits for your yes. These questions take ten seco
 - [The .zshrc file](topic:zshrc): It gives your long lines short names, in every new window.
 - [npm](topic:npm): You use it from the terminal, to install code that others wrote.
 - [Git basics](topic:git-basics): It gives your files the way back that the shell does not have.
-- [Docker](topic:docker): You type all its commands in a terminal.
+- [VM or container](topic:vm-or-container): It asks a computer three questions in the terminal, and the answers show a wall.
 
 ## Take it with you
 
