@@ -4,7 +4,7 @@ Docker packs your app with everything it needs into one closed package, an [imag
 
 ## The problem
 
-The order service of our coffee shop works on your laptop. The shop has an old server for tests. So you copy the folder to it, and start the service there:
+The order service of our coffee shop works on your laptop. Now the shop gets a second server, an old one, only for tests. So you copy the folder to it, and start the service there:
 
 ```text Output on the test server
 Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'express'
@@ -52,7 +52,7 @@ Version 1 of the order service is running. Now you change the code. How does the
 3. **The image travels.** You send it to a [registry](term:registry), a store for images. The server gets it from there, but only the layers that it does not have yet. Nobody has to install Node.js on the server.
 4. **Docker starts a container.** It puts one thin, empty layer on top of the image, for the files that the app writes. Then it starts your program, as a normal [process](term:process) with walls around it.
 
-This is the last step on the server. Play it once. Then go back, and look at what is copied and what is shared:
+On the server, steps 3 and 4 are one command: `docker run`. Play it once. Then go back, and look at what is copied and what is shared:
 
 ::drawing run
 
