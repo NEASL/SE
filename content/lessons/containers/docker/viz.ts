@@ -2,8 +2,11 @@
 //
 // The idea of "See it": a change in your code reaches a running container only through
 // a new image and a new container. Nothing in this chain updates by itself.
+//
+// "One level deeper" has a small copy of the build: which lines of the Dockerfile are new after a change?
 
-import { arrow, box, column, figure, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { html } from '../../../../site/html.ts';
+import { arrow, box, column, figure, group, part, parts, row, seeIt, stack } from '../../../../site/viz/kit.ts';
 
 // --- See it: from your code to a container -----------------------------------
 
@@ -127,26 +130,85 @@ export default seeIt<State>({
   ],
 });
 
-// --- Still drawings in the text ----------------------------------------------
+// --- One level deeper: which lines are new? ----------------------------------
+
+type Change = 'server.js' | 'README.md' | 'package.json' | 'Node.js';
+type Order = 'packages first' | 'everything first';
+
+/** A line of the Dockerfile: what it reads, and how many kB its layer has on the way to the server. */
+type Line = { text: string; reads: Change[]; kB: number };
+
+const FIRST: Line[] = [
+  { text: 'FROM node:26-slim', reads: ['Node.js'], kB: 87_185 },
+  { text: 'WORKDIR /app', reads: [], kB: 0.1 },
+];
+const INSTALL: Line = { text: 'RUN npm ci --omit=dev', reads: [], kB: 2017 };
+const EVERYTHING: Change[] = ['server.js', 'README.md', 'package.json'];
+
+/** Both ways to write the Dockerfile. USER and CMD only change settings, so they have no layer and are not here. */
+const DOCKERFILES: Record<Order, Line[]> = {
+  'packages first': [
+    ...FIRST,
+    { text: 'COPY package.json package-lock.json ./', reads: ['package.json'], kB: 7.6 },
+    INSTALL,
+    { text: 'COPY . .', reads: EVERYTHING, kB: 0.7 },
+  ],
+  'everything first': [...FIRST, { text: 'COPY . .', reads: EVERYTHING, kB: 8 }, INSTALL],
+};
+
+const size = (kB: number): string => (kB < 1000 ? `${kB < 10 ? kB.toFixed(1) : Math.round(kB)} kB` : `${kB < 10_000 ? (kB / 1000).toFixed(1) : Math.round(kB / 1000)} MB`);
+const weight = (all: Line[]): number => all.reduce((sum, { kB }) => sum + kB, 0);
+
+/** The rule of Docker: the first line with a new input is new, and so is every line after it. */
+const firstNew = (all: Line[], change: Change): number => all.findIndex(({ reads }) => reads.includes(change));
+
+const CACHE_WORDS: Record<Order, Record<Change, string>> = {
+  'packages first': {
+    'server.js': 'Only the last line copies your code, so only this line is new. The server needs less than 1 kB.',
+    'README.md': 'No program reads this file, but Docker does not know that. For the last line, it is a new input like any other.',
+    'package.json': 'The list of packages is new, so npm must install them again. Your code comes later, so its layer is new as well.',
+    'Node.js': 'A newer Node.js changes the first line, so nothing old is left. This is right, because all the rest stands on it.',
+  },
+  'everything first': {
+    'server.js': 'You changed one letter in your code, and npm installs all 65 packages again. Its own line is the same, but the line before it is new.',
+    'README.md': 'You changed one sentence in the README, and npm installs all 65 packages again. It does not even read this file.',
+    'package.json': 'Here the work is needed, because the packages are different. So this order is only bad when something else changed.',
+    'Node.js': 'A newer Node.js changes the first line. Then the order of the other lines does not matter.',
+  },
+};
+
+const cache = seeIt<{ change: Change; order: Order }>({
+  kind: 'Switch',
+  title: 'One change: which lines are new?',
+  start: { change: 'server.js', order: 'packages first' },
+  draw: ({ change, order }) => {
+    const all = DOCKERFILES[order];
+    const from = firstNew(all, change);
+    return parts(
+      part(
+        'The Dockerfile, at the next build',
+        html`<div class="v-build">${all.map(({ text }, index) => html`<div class="v-line${index >= from && ' v-new'}"><span class="v-code">${text}</span><span>${index < from ? 'CACHED' : index === from ? `new, because of ${change}` : 'new, because of the line before'}</span></div>`)}</div>`,
+      ),
+      part('The server must download', html`<p class="v-size">${size(weight(all.slice(from)))} <span>of ${size(weight(all))}</span></p>`),
+    );
+  },
+  words: ({ change, order }) => CACHE_WORDS[order][change],
+  controls: [
+    {
+      ask: 'What did you change?',
+      choose: (['server.js', 'README.md', 'package.json', 'Node.js'] as const).map((change) => ({ label: change, tap: (state) => ({ ...state, change }), on: (state) => state.change === change })),
+    },
+    {
+      ask: 'The order of the lines',
+      choose: ([['Packages first', 'packages first'], ['Everything first', 'everything first']] as const).map(([label, order]) => ({ label, tap: (state) => ({ ...state, order }), on: (state) => state.order === order })),
+    },
+  ],
+});
+
+// --- The drawings in the text ------------------------------------------------
 
 export const drawings = {
-  /** The problem: the same code, and a different world around it. */
-  'two-machines': () =>
-    figure(
-      row(
-        box({
-          label: 'Your laptop',
-          note: 'It works',
-          inside: [box({ label: 'Order service', look: 'topic' }), box({ label: 'Node.js 26' }), box({ label: 'Packages' })],
-        }),
-        box({
-          label: 'Test server',
-          note: 'It fails',
-          inside: [box({ label: 'Order service', look: 'topic' }), box({ label: 'Node.js 18', look: 'now' }), box({ label: 'No packages', look: 'dashed' })],
-        }),
-      ),
-      'The code is the same on both machines. The server has an older Node.js, and the packages that the app uses are missing.',
-    ),
+  cache,
 
   /** How it works: two containers share one image and one kernel. */
   layers: () =>

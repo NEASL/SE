@@ -1,0 +1,12 @@
+/* "One level deeper" of the Docker lesson: the lines of a Dockerfile. The new ones have the accent colour. */
+
+.v-build { padding: var(--space-4) 0; border-radius: var(--corner-small); background: var(--surface-2); }
+.v-line { display: grid; gap: 0 var(--space-16); padding: var(--space-4) var(--space-12) var(--space-4) calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid transparent; color: var(--muted); }
+.v-new { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.v-code { color: var(--text); font-family: var(--code-font); overflow-wrap: anywhere; }
+.v-size { margin: 0; font: var(--type-intro); }
+.v-size span { color: var(--muted); }
+
+@media (--wide) {
+  .v-line { grid-template-columns: 1fr auto; }
+}

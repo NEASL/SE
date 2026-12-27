@@ -1,12 +1,26 @@
 ## In short
 
-Docker packs your app with everything it needs into one closed package, an [image](term:image). A [container](term:container) is that package while it runs, and it runs the same way on your laptop and on a server. Think of a coffee pod: the right coffee is already inside, so every machine makes the same cup.
+Docker packs your app with everything it needs into one closed package, an [image](term:image). In it are your code, Node.js, the packages and a small Linux. A [container](term:container) is a process that starts from this image, and sees only the files in it. A `requirements.txt` names the packages of a Python project, but an image also brings Python itself, and every library below it.
 
 ## The problem
 
-The order service of our coffee shop works on your laptop. You copy the code to the test server, and there it does not start.
+The order service of our coffee shop works on your laptop. The shop has an old server for tests. So you copy the folder to it, and start the service there:
 
-::drawing two-machines
+```text Output on the test server
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'express'
+```
+
+Nobody installed `express` and the other [packages](term:package) there. You type `npm ci`, and try again:
+
+```text Output on the test server
+  const reviver = options?.reviver
+                          ^
+SyntaxError: Unexpected token '.'
+```
+
+This line comes from a package, and there is nothing wrong with it. But the server has Node.js 12, because this version came with its Linux. It is older than the sign `?.`, so it cannot read the line. And you cannot put a new Node.js there, because an old program on this server needs exactly this one.
+
+Your code is the same on both computers. What is different is everything around it.
 
 ### What people did before
 
@@ -15,9 +29,9 @@ The order service of our coffee shop works on your laptop. You copy the code to 
 
 ### Why this was the solution
 
-Docker turns it around. You do not prepare each machine for your app. You pack the app with everything it needs, and you move one package.
+Docker turns it around. You do not prepare each server for your app. You pack the app with everything it needs, and you move one package.
 
-The core of the operating system stays out of the package. All containers share the one of the machine they run on. So the package is much smaller than a virtual machine, and it starts in about a second.
+The core of the operating system stays out of the package, because every container uses the one of its [host](term:host). So the package is much smaller than a virtual machine, and it starts in about a second.
 
 Linux could put walls around a program long before Docker. What Docker added is the package, and a simple way to build it and share it.
 
@@ -35,32 +49,61 @@ Version 1 of the order service is running. Now you change the code. How does the
 
 1. **You write the steps.** The Dockerfile starts from a [base image](term:base-image). Ours brings a small Linux with Node.js. The next lines say which files to copy and which commands to run.
 2. **Docker builds the image.** It runs the steps from top to bottom. Each step that changes files adds a [layer](term:layer), which holds only what that step changed. The image is all layers together, plus a few settings, like the command that starts the app.
-3. **The image travels.** You send it to a [registry](term:registry), a store for images. The server gets it from there. Nobody has to install Node.js on the server.
-4. **Docker starts a container.** It puts one thin, empty layer on top of the image, for the files that the app writes. Then it starts your program.
+3. **The image travels.** You send it to a [registry](term:registry), a store for images. The server gets it from there, but only the layers that it does not have yet. Nobody has to install Node.js on the server.
+4. **Docker starts a container.** It puts one thin, empty layer on top of the image, for the files that the app writes. Then it starts your program, as a normal [process](term:process) with walls around it.
 
 ::drawing layers
 
-### A container is a process, not a small computer
-
-Your app sees its own files, its own network and its own list of programs. From the inside, it looks like a separate machine. But it is a normal [process](term:process) on the [host](term:host), the machine that runs it. Docker only puts walls around it.
-
-The small Linux from the base image is only a set of files and tools. The [kernel](term:kernel), the core that you read about in part 2, is not in there. All containers use the one kernel of the host.
+From the inside, this looks like a computer of its own. But the small Linux in the image is only a set of files and tools. The [kernel](term:kernel) is not in there, as you saw in the lesson [VM or container](topic:vm-or-container).
 
 ::: simplified
-Our container needs a Linux kernel, but macOS and Windows have a different one. So on those computers, Docker runs a small Linux machine in the background. The lesson [Docker on Mac](topic:docker-on-mac) opens that box.
+Our container needs a Linux kernel, but macOS and Windows have a different one. So on those computers, Docker runs a small virtual machine with Linux in the background. The lesson [Docker on Mac](topic:docker-on-mac) opens that box.
 :::
 
-::: closed Why is the second build so fast?
-Docker keeps the layers of earlier builds. When a step, its files and all steps before it are the same as last time, Docker does not run it again. This is a second build, after one change in `server.js`:
+### One level deeper
 
-```text Output
+You can look at the layers of an image. The newest one is on top:
+
+```bash
+docker history order-service:1 \
+  --format '{{.Size}}\t{{.CreatedBy}}'
+```
+
+```text Output, a bit shorter
+0B      CMD ["node" "server.js"]
+0B      USER node
+20.5kB  COPY . .
+9.51MB  RUN npm ci --omit=dev
+45.1kB  COPY package.json package-lock.json ./
+8.19kB  WORKDIR /app
+183MB   RUN ... (this is Node.js)
+88MB    ... (this is a small Debian Linux)
+```
+
+Docker keeps all of them for the next build. Then each line works like a function with saved results, like `lru_cache` in Python. Its input is the layer before it, the text of the line, and the files that it copies. Is all of this the same as last time? Then Docker takes the old layer. This is a build after one change in `server.js`:
+
+```text Output of docker build
 => CACHED [2/5] WORKDIR /app
 => CACHED [3/5] COPY package.json package-lock.json ./
 => CACHED [4/5] RUN npm ci --omit=dev
 => [5/5] COPY . .
 ```
 
-After the first step that changed, all later steps run again. So the order in a Dockerfile matters. Your code changes all day, but the list of packages does not. That is why the packages come first, and the code comes last.
+And when something is different? Then the layer is new, and it is the input of the next line. So every line after it is new too, also when nothing changed there. This is why the order of the lines matters. Guess before each tap:
+
+::drawing cache
+
+Our app is small, so `npm ci` takes one second. With a big Python package like PyTorch, the wrong order costs you minutes and gigabytes, for every letter that you change.
+
+::: guess By mistake, `COPY . .` took the file `.env` along, with a password in it. So you add the line `RUN rm .env` after it. Is the password still in the image?
+Yes. A line can add a layer, but it cannot change an older one. We built this image, opened all its layers, and searched for `.env`:
+
+```text Output, from two layers
+app/.env
+app/.wh..env
+```
+
+The second one is an empty file. Its name is a note for Docker: hide the file `.env`. So the app does not see the password any more. But the image travels with all its layers, and everybody who has it can open the first one.
 :::
 
 ## Example
@@ -88,7 +131,7 @@ USER node
 CMD ["node", "server.js"]
 ```
 
-`npm ci` installs the [packages](term:package) in exactly the versions from `package-lock.json`. With `--omit=dev` it leaves out the tools that only developers need.
+`npm ci` installs the [packages](term:package) in exactly the versions from `package-lock.json`. With `--omit=dev` it leaves out the tools that only developers need. In a Python project, these two lines copy `requirements.txt` and run `pip install`. The order stays the same.
 
 A second file says what must stay out of the image:
 
@@ -165,13 +208,49 @@ app.listen(3000, (error) => {
 
 **2. Pack it and run it.** Add the `Dockerfile` and the `.dockerignore` from above. Then build the image, start the container, and order a latte with the commands from above.
 
-**3. Change the code.** Give every order a status:
+**3. Change the code.** Version 2 also saves the price of each drink. It needs a new file, `menu.json`:
 
-```js server.js
-const order = { id: orders.length + 1, drink: request.body.drink, status: 'new' };
+```json menu.json
+[
+  { "id": "espresso", "name": "Espresso", "cents": 220 },
+  { "id": "cappuccino", "name": "Cappuccino", "cents": 320 },
+  { "id": "latte", "name": "Latte", "cents": 350 },
+  { "id": "tea", "name": "Tea", "cents": 280 }
+]
 ```
 
-Save the file and order again. The answer is still the old one. Do you know why?
+And this is the new `server.js`:
+
+```js server.js
+import express from 'express';
+import { readFileSync } from 'node:fs';
+
+const app = express();
+const orders = [];
+const menu = JSON.parse(readFileSync('menu.json', 'utf8'));
+
+app.use(express.json());
+
+app.get('/orders', (request, response) => {
+  response.json(orders);
+});
+
+app.post('/orders', (request, response) => {
+  const { drink } = request.body;
+  const item = menu.find((entry) => entry.id === drink);
+  if (!item) return response.status(400).json({ error: `Not on the menu: ${drink}` });
+  const order = { id: orders.length + 1, drink, cents: item.cents };
+  orders.push(order);
+  response.status(201).json(order);
+});
+
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
+```
+
+Save both files and order again. The answer is still the old one, without a price. Do you know why?
 
 **4. Bring version 2 to your guests.** Build it, remove the old container, and start a new one:
 
@@ -182,7 +261,7 @@ docker run -d --name orders \
   -p 127.0.0.1:3000:3000 order-service:2
 ```
 
-Order again, and the answer has a status. The number starts at 1 again. The old container kept its orders in memory, so they are gone.
+Look at the output of the build. Which lines say `CACHED`, and why is `npm ci` one of them? Then order again, and the answer has a price. The number starts at 1 again. The old container kept its orders in memory, so they are gone.
 
 **5. Clean up.** This removes the container and both images:
 
@@ -220,9 +299,9 @@ Fix: Put `.env` in `.dockerignore` before the first build. Give secrets to the c
 
 ## Think like a senior
 
-### The same image can still fail on another machine
+### The same image can still fail on another computer
 
-In part 1 you read that a container runs the same way on your laptop and on a server. That is true for everything inside the image. A senior also looks at what comes from outside:
+An image brings the same files to every computer. A senior also looks at what comes from outside:
 
 | Always the same | Can be different |
 |---|---|
@@ -245,13 +324,15 @@ docker build --platform linux/amd64 -t order-service:1 .
 
 The lesson behind it: when an image works here and fails there, do not start with your code. First ask what is different around it.
 
+And is it really the same image? A Dockerfile is not an image. Build it again in a month, and `node:26-slim` has newer files inside. So the same text gives you another image. This is good for security, and bad for a test. So build the image once, test it, and send exactly this one to the shop.
+
 ### The six questions
 
 1. Docker Engine is open source. Docker Desktop needs a paid plan in larger companies. The bigger cost is work: you must rebuild every image when a security fix comes out.
 2. For a small script that only you run. Or when a platform already packs the app for you, like [Cloud Foundry](topic:cloud-foundry).
 3. The start. A container that stops after one second is not in the list of `docker ps`. But `docker ps -a` shows it, and `docker logs orders` says why.
 4. Start the old version again. The image `order-service:1` is still there, so this takes seconds. It does not bring back data: what version 2 changed in the database stays changed.
-5. No secrets in the image, and no app that runs as [root](term:root). Rebuild often with `--pull`, so you get the newest fixes of the base image. And whoever may start containers on a machine can take over that machine.
+5. No secrets in the image, and no app that runs as [root](term:root). Rebuild often with `--pull`, so you get the newest fixes of the base image. And whoever may start containers on a server can take over that server.
 6. The people who run the servers. The image is now the thing that you hand over. So agree on its name, its port, its settings and where its logs go.
 
 ## You and the agent
@@ -266,6 +347,7 @@ Write a Dockerfile for this Node.js service.
 - Run as a normal user, not as root.
 - Keep secrets, .git and node_modules out of the image.
 - Build it, start it, send one request, and show me the output.
+- Change one line in server.js and build again. Show me that npm ci is CACHED.
 Then tell me in three lines what you chose, and why.
 ```
 
@@ -287,7 +369,7 @@ docker image inspect order-service:1 \
 ```
 
 1. The first answer is not `root`. In our image it is `node`.
-2. The list of files has no `.env` and nothing else that is secret.
+2. The list of files has no `.env` and nothing else that is secret. And no line in the Dockerfile deletes a secret, because then it is still in an older layer.
 3. The type of processor is the one of your server, like `linux/amd64`.
 
 Then read the first line of the Dockerfile. `node:26-slim` stays on Node.js 26 and still gets security fixes. With `node:latest`, the next build can bring Node.js 27 before you are ready for it.
@@ -311,25 +393,25 @@ Then read the first line of the Dockerfile. `node:26-slim` stays on Node.js 26 a
 
 ## Take it with you
 
-- The Dockerfile is the list of steps. The image is the package. The container is the running app.
-- A running container never gets your new code. Build a new image, and start a new container from it.
+- The Dockerfile is the list of steps, the image is the package, and the container is the running app. A running container never gets your new code.
+- From the first line with a new input, Docker builds every line again. So the packages come first, and your code comes last.
 - The image is the same everywhere. Settings, data, kernel and processor still come from outside.
 
 ### Sources
 
 - [Building best practices](https://docs.docker.com/build/building/best-practices/), Docker docs
-- [Storage](https://docs.docker.com/engine/storage/), Docker docs
+- [Build cache invalidation](https://docs.docker.com/build/cache/invalidation/), Docker docs
 - [Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/), Docker docs
 - [Multi-platform builds](https://docs.docker.com/build/building/multi-platform/), Docker docs
 - [Docker and Node.js best practices](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md), Node.js
 
-All commands ran with Docker Engine 29.10 and Node.js 26.
+All commands ran with Docker Engine 29.10 and Node.js 26. The old server was an Ubuntu 22.04 with its own Node.js 12.
 
 ## Two questions
 
 ### Understand
 
-The order service runs fine on my laptop but fails on the test server. Why can a container image help here, and what can still be different between the two machines?
+The order service runs fine on my laptop but fails on the test server. Why can a container image help here, and what can still be different between the two computers?
 
 ::: answer
 The image holds the code, Node.js, the packages and a small Linux. So the test server runs the same files as my laptop. A missing package or an older Node.js can no longer be the reason.
@@ -341,14 +423,14 @@ Some things still come from outside: settings and secrets, the data, the network
 
 ### Decide
 
-It is Friday afternoon. Version 2 of the order service shows wrong prices, and guests complain. A colleague wants to go into the running container and repair the file there, because that is fast. You could also start version 1 again. What do you do first, what do you do next, and why?
+It is Friday afternoon. Since the quick repair of a colleague, version 2 saves every order with the price 0.00. The colleague now wants to go into the running container and repair the file there, because that is fast. You could also start version 1 again. What do you do first, what do you do next, and why?
 
 ::: answer
-First I start version 1 again. It takes seconds, I know that it worked, and the guests see the right prices.
+First I start version 1 again. It takes seconds, and I know that it worked. It saves no price at all, and that is better than a wrong one.
 
 I do not repair the file inside the container. That repair is gone with the next container, and nobody finds it in Git.
 
 Next I look for the cause, fix the code, build version 3, and test it before the guests get it.
 
-**The nuance:** the old image does not repair old data. So I also check which orders version 2 saved with a wrong price.
+**The nuance:** the old image does not repair old data. So I also look for every order with 0.00, and correct it.
 :::
