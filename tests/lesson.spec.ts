@@ -57,6 +57,7 @@ for (const id of LESSONS) {
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
     for (const block of await page.locator('.lesson section .closed-body').all()) await expect(block).toBeVisible();
-    await expect(page.locator('.lesson button:visible, .contents:visible, .header:visible, .footer:visible')).toHaveCount(0);
+    // A box in a drawing that you can tap is a part of the picture, so it stays.
+    await expect(page.locator('.lesson button:not([data-tap]):visible, .contents:visible, .header:visible, .footer:visible')).toHaveCount(0);
   });
 }
