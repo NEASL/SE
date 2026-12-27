@@ -3,7 +3,7 @@
 // The idea of "See it": the look comes from the CSS, and what a thing is comes from the HTML.
 // So two buttons can look the same, and one of them works only for some of the guests.
 
-import { arrow, arrowBack, box, column, figure, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { arrow, arrowBack, box, column, figure, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
 
 // --- See it: one button, built in two ways -----------------------------------------
 
@@ -91,7 +91,7 @@ export const drawings = {
   /** How it works: the three pieces of a rule. */
   rule: () =>
     figure(
-      group(
+      stack(
         box({ label: '.order', note: 'the selector: for which elements', look: 'topic' }),
         box({ label: 'background', note: 'the property: what to change' }),
         box({ label: 'saddlebrown', note: 'the value: how it should be' }),
