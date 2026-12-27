@@ -18,7 +18,7 @@
 .see-it-choice .see-it-ask { flex: 1 0 100%; }
 .see-it-choice .button { flex: 1 1 auto; }
 .see-it-slider { display: block; }
-.see-it-slider input { display: block; width: 100%; height: var(--size-tap); margin: 0; accent-color: var(--accent); cursor: pointer; }
+.see-it-slider input { display: block; width: 100%; height: var(--size-tap); margin: var(--space-4) 0 0; accent-color: var(--accent); cursor: pointer; }
 
 /* A field stands above the drawing, so the keyboard of a phone does not cover the drawing. */
 .see-it-field { margin-bottom: var(--space-24); }
