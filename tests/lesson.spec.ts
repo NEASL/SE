@@ -1,9 +1,17 @@
 // Every lesson: its 11 parts, the words with a meaning, the copy buttons, and paper. "See it" has its own tests in see-it.spec.ts.
 
+import { globSync, readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import { PARTS } from '../site/names.ts';
 import { openAllBlocks, test, watchClipboard } from './helpers.ts';
 import { LESSONS } from './pages.ts';
+
+/** The code boxes in the two questions of a lesson, without those in the answers. */
+function codeInQuestions(id: string): string[] {
+  const [file] = globSync(`content/lessons/*/${id}/lesson.md`);
+  const questions = readFileSync(file!, 'utf8').split('\n## Two questions\n')[1]!.replace(/^::: answer\n[^]*?\n:::$/gm, '');
+  return [...questions.matchAll(/^```.*\n([^]*?)\n```$/gm)].map((match) => match[1]!);
+}
 
 for (const id of LESSONS) {
   const address = `lessons/${id}/`;
@@ -47,9 +55,15 @@ for (const id of LESSONS) {
       await expect(button.locator('[data-copy-word]')).toHaveText('Copied');
       expect(await copied()).toBe(await button.locator('xpath=ancestor::*[@data-copy-box]').locator('pre').textContent());
     }
-    // The last block is question 2. It must hold everything that another AI needs.
+    // The last two blocks are the questions. They must hold everything that another AI needs, and code keeps its lines.
     const title = await page.locator('h1').textContent();
-    expect(await copied()).toMatch(new RegExp(`^I am learning: ${title} \\(level [123] of 3: .+\\)\\.\nStory: .+\n\nQuestion: .+\n\nMy answer: .+\n\nPlease check my answer\\. .+$`));
+    const questions = await page.locator('.question [data-copy-box] pre').allTextContents();
+    expect(questions).toHaveLength(2);
+    for (const question of questions) {
+      expect(question).toMatch(new RegExp(`^I am learning: ${title} \\(level [123] of 3: .+\\)\\.\nStory: .+\n\nQuestion: .[^]+\n\nMy answer: .+\n\nPlease check my answer\\. .+$`));
+      expect(question, 'the signs around a code box are not for the reader').not.toContain('```');
+    }
+    for (const code of codeInQuestions(id)) expect(questions.join('\n'), 'code in a question keeps its lines').toContain(code);
   });
 
   test(`${id}: on paper every closed block is open, and the buttons are gone`, async ({ page }) => {

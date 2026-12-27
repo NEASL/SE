@@ -80,7 +80,7 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 | 8. You and the agent | What the agent can do, what you decide, and what you check |
 | 9. How it connects | Learn first, works together with, comes after. One sentence for each |
 | 10. Take it with you | 3 lines to remember, then the sources and the versions |
-| 11. Two questions | Understand: does the main idea stand? Decide: a real situation with a choice |
+| 11. Two questions | Understand: does the main idea stand? Decide: a real situation with a choice. A question may show code or an output |
 
 The signs for terms, links, drawings, guesses and closed blocks are at the top of `scripts/lesson-text.ts`. The model lesson uses all of them. A long command has no room in a table on a phone, so put it into a list. And in a block, a long line is cut off until the reader moves it. So the important word stands at the start, or in the text.
 

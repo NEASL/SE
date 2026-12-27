@@ -218,17 +218,27 @@ ${renderBlock(nuance.body)}
     return html`${renderBlock(before)}${groups}`;
   }
 
+  /** A question as plain text for a chat: a paragraph is one line, and code keeps its lines. */
+  function plainText(text: string): string {
+    const blocks = marked.lexer(text).filter((token) => token.type !== 'space');
+    return blocks.map((token) => {
+      if (token.type === 'paragraph') return token.raw.trim().replace(/\s*\n\s*/g, ' ');
+      if (token.type !== 'code') return token.raw.trim();
+      const title = (token as Tokens.Code).lang?.split(' ').slice(1).join(' ');
+      return title ? `${title}:\n${token.text}` : token.text;
+    }).join('\n\n');
+  }
+
   /** Part 11. Two questions, each in a block to copy, each with a closed model answer. */
   function questions(body: string): Html {
     const { before, sections } = cutAt('###', body);
     return html`${renderBlock(before)}${sections.map(({ title, body: text }, index) => {
       const [, words, answer] = QUESTION_FORM.exec(text)!;
-      const question = words!.replace(/\s*\n\s*/g, ' ').trim();
       return html`<section class="question">
 <h3>${index + 1}. ${title}</h3>
 <figure class="code copy-block" data-copy-box>
 <figcaption>Copy this question</figcaption>
-<pre tabindex="0"><code>${copyText(topic, question)}</code></pre>
+<pre tabindex="0"><code>${copyText(topic, plainText(words!))}</code></pre>
 <button class="button copy-big" type="button" data-copy>${icon('copy', 'icon-small')}<span data-copy-word>Copy question</span></button>
 </figure>
 ${closedBlock('See a good answer', renderBlock(answer!))}
