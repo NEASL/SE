@@ -24,13 +24,13 @@ const STORIES: Record<Way, Story> = {
     file: 'background: saddlebrown',
     isLast: false,
     isBrown: [false, false, false],
-    words: 'Nothing is brown. Both files have a rule for this button, and both rules are equally exact. So the later one wins, and that is Bootstrap.',
+    words: 'Nothing is brown. Both rules are equally exact, so the later one wins, and that is Bootstrap.',
   },
   'rule-last': {
     file: 'background: saddlebrown',
     isLast: true,
     isBrown: [true, false, false],
-    words: 'It looks ready, until somebody touches it. For the mouse and for the press, Bootstrap has more exact rules, and they are still blue.',
+    words: 'It looks ready, until somebody touches it. Then more exact rules of Bootstrap win, and they are blue.',
   },
   values: {
     file: '--bs-btn-bg, --bs-btn-hover-bg ...',
@@ -87,6 +87,6 @@ export const drawings = {
         box({ label: 'On a phone', note: 'each order takes 12 of 12 columns', inside: stack(...orders()) }),
         box({ label: 'On a tablet', note: 'each order takes 4 of 12 columns', inside: row(...orders()) }),
       ),
-      'The HTML is the same on both screens. Only at 768 pixels, the name col-md-4 begins to count.',
+      'The HTML is the same on both screens. The name col-md-4 counts only from 768 pixels on.',
     ),
 };
