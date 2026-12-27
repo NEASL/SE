@@ -230,7 +230,10 @@ app.post('/orders', (request, response) => {
   response.status(201).json(order);
 });
 
-app.listen(3000, () => console.log('Order service listens on port 3000'));
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
 ```
 
 **2. Make the bug happen.** Start the service with `node --watch server.js`. It starts again by itself each time you save `server.js`. In a second window, send the first request from above. Then read the error in the first window: which lines are yours?

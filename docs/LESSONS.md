@@ -104,7 +104,7 @@ One small coffee shop app runs through all lessons. All examples come from it. I
 - **Menu page:** runs in the browser and shows the drinks. Its files are `index.html` and `menu.css`, in the folder `menu-page`. Every order button has the class `order`.
 - **The drinks:** espresso 2.20, cappuccino 3.20, latte 3.50 and tea 2.80. In code, a price is a whole number of cents, like `350`.
 - **Kitchen screen:** asks for the orders again and again, and shows them on a tablet. Its files are `index.html` and `kitchen.css`, in the folder `kitchen-screen`. It uses Bootstrap, with brown buttons.
-- **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too.
+- **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too. The function in `app.listen` throws the error that it gets. Without this, Express 5 says "listens" also when the port is taken.
 - **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one, and the answer is `{"id":1,"drink":"latte"}`.
 - **Its log:** the file `requests.log` in the folder `coffee-shop`. Every request is one line with the time, the method, the path, the status and the duration: `09:40 POST /orders 500 31ms`.
 - **Its versions:** version 1 takes orders. Version 2 also looks up the price in `menu.json`. It goes online one morning at 09:40, and from then on every new order fails. `tools/terminal` finds out what fails and since when. `mindset/find-the-cause` finds out why: in `menu.json` the drink is `Latte`, and the page sends `latte`.

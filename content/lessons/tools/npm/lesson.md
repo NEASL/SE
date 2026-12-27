@@ -110,7 +110,10 @@ app.get('/orders', (request, response) => {
   response.json(orders);
 });
 
-app.listen(3000, () => console.log('Order service listens on port 3000'));
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
 ```
 
 Express does the rest. In `package.json`, these are the lines that matter:

@@ -137,7 +137,10 @@ app.post('/orders', (request, response) => {
   response.status(201).json(order);
 });
 
-app.listen(3000, () => console.log('Order service listens on port 3000'));
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
 ```
 
 **2. Send an order from the app.** Open Postman. Choose "Continue without an account", and then "Open Lightweight API Client". Copy this line, and paste it into the field for the address:

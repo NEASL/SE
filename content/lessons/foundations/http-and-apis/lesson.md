@@ -153,7 +153,10 @@ app.post('/orders', (request, response) => {
   response.status(201).json(order);
 });
 
-app.listen(3000, () => console.log('Order service listens on port 3000'));
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
 ```
 
 **2. Start it, and order.** Type `npm start`. This window is busy now, so open a second one. Send both requests from above. Then open `http://localhost:3000/orders` in your browser. It is the same `GET`.

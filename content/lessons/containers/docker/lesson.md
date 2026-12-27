@@ -157,7 +157,10 @@ app.post('/orders', (request, response) => {
   response.status(201).json(order);
 });
 
-app.listen(3000, () => console.log('Order service listens on port 3000'));
+app.listen(3000, (error) => {
+  if (error) throw error;
+  console.log('Order service listens on port 3000');
+});
 ```
 
 **2. Pack it and run it.** Add the `Dockerfile` and the `.dockerignore` from above. Then build the image, start the container, and order a latte with the commands from above.
