@@ -259,7 +259,7 @@ export const markOf = (topic: Topic): 'now' | 'later' | 'coming' => (topic.statu
  * The language "prompt" is a task for an agent. That is normal text, so long lines wrap.
  */
 function codeBlock(code: string, language: string, title: string): Html {
-  const isOutput = title === 'Output';
+  const isOutput = title.startsWith('Output');
   return html`<figure class="code${language === 'prompt' && ' code-prompt'}" data-copy-box>
 <figcaption>${title}</figcaption>
 <pre tabindex="0"><code>${raw(highlight(code, language))}</code></pre>
