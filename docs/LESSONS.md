@@ -110,7 +110,7 @@ One small coffee shop app runs through all lessons. All examples come from it. I
 - **Its versions:** version 1 takes orders. Version 2 also looks up the price in `menu.json`. It goes online one morning at 09:40, and from then on every new order fails. `tools/terminal` finds out what fails and since when. `mindset/find-the-cause` finds out why: in `menu.json` the drink is `Latte`, and the page sends `latte`.
 - **Its saved requests** are the Postman collection `Coffee shop`, as files in `postman/collections`. The address is the variable `base_url`.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
-- **The daily report:** the script `report.sh` counts the requests and the errors in `requests.log`. A timer starts it every morning at 06:00.
+- **The daily report:** the script `report.sh` in the folder `coffee-shop` prints `100 requests, 20 errors`. cron starts it every morning at 06:00. The value `LOG` says where the log is, and this line must stand in the script itself. The alias `errors` shows the errors of each path.
 - **The monthly report:** the function `revenueOf(orders, month)` in `revenue.js` adds up the cents of one month. For this, an order also has `cents` and `at`: `{"id":7,"drink":"latte","cents":350,"at":"2026-12-31T16:05:00"}`.
 - **Database:** keeps the orders. The first lesson that needs it chooses which one, and writes it here.
 - **People:** guests, a colleague, the owner of the shop. They never have names.

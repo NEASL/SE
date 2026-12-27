@@ -44,7 +44,7 @@
 
 - id: zshrc
   title: The .zshrc file
-  short: The settings file that zsh reads each time you open a terminal
+  short: A file with commands that zsh runs each time you open a terminal window
   also: [dotfile, shell settings, .bashrc]
   area: tools
   level: 1

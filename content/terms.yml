@@ -73,6 +73,12 @@
   meaning: A rule of the browser. A page may read answers from another address only when that address allows it.
   topic: postman
 
+- id: cron
+  name: cron
+  also: [crontab, timer]
+  meaning: A timer on Linux and macOS that starts programs at fixed times, like every morning at 06:00. It knows nothing about the settings in your windows.
+  topic: zshrc
+
 - id: css
   name: CSS
   also: [stylesheet, Cascading Style Sheets]

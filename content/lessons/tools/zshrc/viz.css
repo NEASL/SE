@@ -1,0 +1,18 @@
+/* "See it": the tree of processes. A thin line goes from each one to the processes that it started. */
+
+.v-starter { color: var(--muted); }
+.v-starter + .v-starter { margin-top: var(--space-12); }
+.v-started { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
+.v-process { position: relative; padding-left: var(--space-16); }
+
+/* From the starter around the corner to this process, and further down when there is a next one. */
+.v-process::before { content: ''; position: absolute; top: calc(-1 * var(--space-8)); left: 0; width: var(--space-16); height: var(--space-32); border: solid var(--control); border-width: 0 0 var(--line-mark) var(--line-mark); border-bottom-left-radius: var(--corner-small); }
+.v-process:not(:last-child)::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; border-left: var(--line-mark) solid var(--control); }
+
+/* Real text of the shell. */
+.v-text { font-family: var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.v-process > .d-now > .v-text { color: var(--accent); }
+
+@media (--wide) {
+  .v-who { display: flex; gap: var(--space-8); }
+}
