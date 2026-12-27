@@ -27,6 +27,12 @@
   meaning: "The agreed way for one program to use another: which requests it takes, and what it answers. The menu page of our shop uses the API of the order service."
   topic: http-and-apis
 
+- id: assertion
+  name: Assertion
+  also: [check]
+  meaning: A line in a test that says what must be true, and throws an error when it is not. Postman counts each pm.test as one.
+  topic: postman
+
 - id: base-image
   name: Base image
   also: [parent image]
@@ -70,7 +76,7 @@
 - id: cors
   name: CORS
   also: [Cross-Origin Resource Sharing]
-  meaning: A rule of the browser. A page may read answers from another address only when that address allows it.
+  meaning: The way for a service to say which pages from other addresses may read its answers. Without this permission, the browser hides them.
   topic: postman
 
 - id: cron
@@ -198,6 +204,12 @@
   also: [OS]
   meaning: The software that runs a computer and all its programs, like Linux, macOS or Windows.
   topic: vm-or-container
+
+- id: origin
+  name: Origin
+  also: [same origin]
+  meaning: "The first part of a web address: http or https, the name, and the port. For a browser, a page with another port has another origin."
+  topic: postman
 
 - id: package
   name: Package

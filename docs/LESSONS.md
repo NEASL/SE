@@ -113,7 +113,8 @@ One small coffee shop app runs through all lessons. All examples come from it. I
 - **The script of the owner:** `count.py` counts the orders. It sends `GET /orders` with the Python package `requests`.
 - **Its log:** the file `requests.log` in the folder `coffee-shop`. Every request is one line with the time, the method, the path, the status and the duration: `09:40 POST /orders 500 31ms`.
 - **Its versions:** version 1 takes orders. Version 2 also looks up the price in `menu.json`. It goes online one morning at 09:40, and from then on every new order fails. `tools/terminal` finds out what fails and since when. `mindset/find-the-cause` finds out why: in `menu.json` the drink is `Latte`, and the page sends `latte`.
-- **Its saved requests** are the Postman collection `Coffee shop`, as files in `postman/collections`. The address is the variable `base_url`.
+- **Its saved requests** are the Postman collection `Coffee shop`, as files in `postman/collections`: first `New order`, then `All orders`. The address is the variable `base_url`, with a value for each place, `My laptop` and `The shop`.
+- **Its address on the internet** is `https://coffee.example`. A name with this ending never exists, so nobody sends an order to a stranger.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
 - **Its servers:** one server with 4 GB of memory, where the guests order. Version 1, the monthly report and a tool of another company for the taxes run on it too. Since the Docker lesson there is also an old server for tests, with Node.js 12.
 - **The daily report:** the script `report.sh` in the folder `coffee-shop` prints `100 requests, 20 errors`. cron starts it every morning at 06:00. The value `LOG` says where the log is, and this line must stand in the script itself. The alias `errors` shows the errors of each path.

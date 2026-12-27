@@ -323,7 +323,7 @@ export function sequenceProblems({ steps }: Sequence): string[] {
 }
 
 /** These lessons get "One level deeper" next. Until then, only their old rules count. Take a name out when its lesson is ready. */
-const NEXT: readonly string[] = ['postman'];
+const NEXT: readonly string[] = [];
 
 /** Compares lesson.md with the form. Returns everything that is different, in words. */
 export function lessonProblems(text: string, lesson: string): string[] {
