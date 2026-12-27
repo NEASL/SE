@@ -150,9 +150,10 @@
     - to: http-and-apis
       word: travels over
       why: The browser gets both files with the same kind of request as the list of orders
-  place: [480, 270]
+  place: [570, 280]
   checked: 2026-12
   added: 2026-12-27
+  viewed: 2026-12-27
 
 - id: bootstrap
   title: Bootstrap
