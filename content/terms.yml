@@ -218,7 +218,7 @@
 
 - id: port
   name: Port
-  meaning: A numbered door of a machine. A request needs the right address and the right port to reach a program.
+  meaning: A number that belongs to one program on a computer at a time. A request needs the right address and the right port to reach a program.
 
 - id: process
   name: Process

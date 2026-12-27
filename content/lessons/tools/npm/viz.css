@@ -1,0 +1,6 @@
+/* The folder node_modules: one square for each package. A full square is another version than yours.
+   There is always room for six rows, so the slider stays in its place when some packages come twice. */
+
+.v-folders { display: grid; grid-template: repeat(6, var(--space-16)) / repeat(13, 1fr); gap: var(--space-4); }
+.v-folder { border: var(--line-thin) solid var(--control); border-radius: var(--space-4); }
+.v-different { border-color: var(--accent); background: var(--accent); }
