@@ -187,6 +187,12 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **Why:** A kit with only boxes and buttons made every idea look like boxes and buttons. The build plays with every drawing and tries strange texts, so more freedom does not mean more mistakes.
 - **What else:** A package for charts and animations. It is heavy, it looks the same on every site, and somebody must update it.
 
+### Each coming topic has an idea, and not a rule
+
+- **What:** The `hint` of a topic can end with "An idea:" and one real thing that the reader could try. The teacher may take it, or find a better one. Since 27 December 2026.
+- **Why:** A topic like "On-prem" or "Trade-offs" has no file and no command that everybody knows, so it soon gets abstract. One concrete start keeps it real, and it costs one line.
+- **What else:** Say exactly how each drawing must look. We had that for two topics, and it closed the door for better ideas.
+
 ### Every fifth lesson is about the engineering mindset
 
 - **What:** These lessons come also when their topic is marked Later.
