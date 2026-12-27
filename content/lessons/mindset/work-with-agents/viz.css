@@ -1,0 +1,21 @@
+/* See it: the orders to tap on, and the four versions with the answer of each one. */
+.v-orders { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.v-versions { padding: var(--space-4) 0; border-radius: var(--corner-small); background: var(--surface-2); font-family: var(--code-font); }
+.v-version { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-16); padding: var(--space-4) var(--space-12) var(--space-4) calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid var(--area); }
+.v-says { color: var(--muted); }
+.v-out { border-color: transparent; color: var(--muted); }
+.v-out .v-line { text-decoration: line-through; }
+.v-just { border-color: var(--warn); background: var(--warn-soft); }
+.v-just .v-says { color: var(--warn); }
+
+/* One level deeper: the list of messages. Each row says who wrote it, and a wish of the model looks like code. */
+.v-list { padding: var(--space-4) 0; border-radius: var(--corner-small); background: var(--surface-2); overflow-wrap: anywhere; }
+.v-message { display: grid; grid-template-columns: 4.3em 1fr; align-items: baseline; gap: var(--space-8); padding: var(--space-4) var(--space-8) var(--space-4) calc(var(--space-8) - var(--line-accent)); border-left: var(--line-accent) solid transparent; }
+.v-from, .v-read { color: var(--muted); }
+.v-wish { font-family: var(--code-font); }
+.v-new { border-color: var(--accent); background: var(--accent-soft); }
+.v-read { padding: var(--space-4) var(--space-8); }
+
+@media (--wide) {
+  .v-orders { grid-template-columns: repeat(3, 1fr); }
+}

@@ -1,116 +1,192 @@
-// The drawings of the lesson about work with an agent.
+// The drawings of the lesson about work with agents.
 //
-// The idea of "See it": the agent says the same words every time, for good work and for bad work.
-// Only the task and the check make the difference.
+// The idea of "See it": a task never describes one program. It leaves all programs that fit your examples.
+// The reader puts orders into the task, and every version that fails on them drops out.
+// The four versions are real code. They run here, with the orders that the reader chose.
 
-import { arrow, box, column, figure, flow, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { html, raw } from '../../../../site/html.ts';
+import { box, group, part, parts, seeIt, tapBox } from '../../../../site/viz/kit.ts';
 
-// --- See it: one sentence, and three things that make it a task --------------------
+// --- See it: which order finds the wrong versions? ---------------------------------
 
-type Piece = 'example' | 'limit' | 'check';
+type Order = { cents: number; at: string };
 
-type State = Record<Piece, boolean> & {
-  /** The piece that the reader tapped last. It gets the accent colour and the words. */
-  last?: Piece;
+/** Six orders on their way through time. The agent chose the two in the middle by itself. */
+const ORDERS: Record<string, Order & { day: string }> = {
+  lastYear: { day: '20 Dec 2025', cents: 280, at: '2025-12-20T10:30:00' },
+  november: { day: '10 Nov 2026', cents: 350, at: '2026-11-10T14:20:00' },
+  first: { day: '14 Dec 2026', cents: 320, at: '2026-12-14T09:12:00' },
+  second: { day: '15 Dec 2026', cents: 280, at: '2026-12-15T10:30:00' },
+  lastDay: { day: '31 Dec 2026', cents: 350, at: '2026-12-31T16:05:00' },
+  january: { day: '1 Jan 2027', cents: 220, at: '2027-01-01T11:00:00' },
 };
 
-/** Each piece is one short line, so it keeps its place on every screen. */
-const TASK: Record<Piece, { with: string; without: string }> = {
-  example: { with: 'Example: 10 coffees, pay 9', without: 'No example: the agent guesses' },
-  limit: { with: 'Limit: change only stamps.js', without: 'No limit: it may change all' },
-  check: { with: 'Check: show me what you ran', without: 'No check: you must believe it' },
+/** What an agent could write for "add up December 2026". "line" is the important line of each version. The last one is right. */
+const VERSIONS: { line: string; counts: (order: Order) => boolean }[] = [
+  { line: "to = new Date('2026-12-31')", counts: ({ at }) => new Date(at) >= new Date('2026-12-01') && new Date(at) <= new Date('2026-12-31') },
+  { line: "at.slice(5, 7) === '12'", counts: ({ at }) => at.slice(5, 7) === '12' },
+  { line: "from = new Date('2026-12-01')", counts: ({ at }) => new Date(at) >= new Date('2026-12-01') },
+  { line: "at.startsWith('2026-12')", counts: ({ at }) => at.startsWith('2026-12') },
+];
+
+/** What an order shows: the three at an edge find one version each, and the others find nothing. */
+const SHOWS: Record<string, string> = {
+  lastDay: 'The first version lost this order. A date without a time means midnight, so the last day ended when it began.',
+  lastYear: 'The second version looks only at the month. So it also counts December of last year.',
+  january: 'The third version has a first day and no last day. So it also counts January.',
+  november: 'Every version leaves this order out, and that is right. So it finds nothing.',
+  first: 'An order from the middle of the month is right in every version. So it finds nothing.',
+  second: 'An order from the middle of the month is right in every version. So it finds nothing.',
 };
 
-function draw(state: State) {
-  const { example, limit, check, last } = state;
-  const look = (piece: Piece) => (last === piece ? 'now' : 'quiet');
-  const piece = (name: Piece) =>
-    state[name] ? box({ label: TASK[name].with, look: last === name ? 'now' : 'topic' }) : box({ label: TASK[name].without, look: 'dashed' });
+type Given = { given: string[]; last?: string | undefined };
 
-  return column(
-    part('Your task', stack(box({ label: '"Ten coffees, one free."', look: 'topic' }), piece('example'), piece('limit'), piece('check'))),
-    arrow('the agent works'),
-    part(
-      'What the agent says',
-      stack(
-        box({ label: '"Done. It works."', look: 'topic' }),
-        check
-          ? box({ label: example ? '10 coffees, pay 9: ok' : '11 coffees, pay 10: ok', note: example ? 'your example' : 'an example of the agent', look: look('check') })
-          : box({ label: 'No proof', note: 'only these words', look: 'dashed' }),
-      ),
-    ),
-    arrow('and what it did'),
-    row(
-      part('For 10 coffees', box({ label: example ? 'pay 9' : 'pay 10', note: example ? 'right' : 'wrong', look: look('example') })),
-      part('Files that changed', box({ label: limit ? '1 file' : '7 files', note: limit ? 'stamps.js' : 'too many', look: look('limit') })),
-    ),
-  );
+const sum = (orders: Order[]): number => orders.reduce((all, { cents }) => all + cents, 0);
+
+/** Every version adds up the orders in the task. "passes" means that it gives the right number. */
+function tryAll(given: string[]) {
+  const orders = given.map((id) => ORDERS[id]!);
+  const right = sum(orders.filter(({ at }) => at.startsWith('2026-12')));
+  const versions = VERSIONS.map(({ line, counts }) => ({ line, says: sum(orders.filter(counts)), passes: sum(orders.filter(counts)) === right }));
+  return { right, versions, left: versions.filter(({ passes }) => passes).length };
 }
 
-function words({ example, limit, check, last }: State): string {
-  if (example && limit && check) return 'The price is right, the change is small, and you see a proof. But the agent says the same words as at the start.';
-  switch (last) {
-    case undefined:
-      return 'The agent thinks: ten paid coffees, and then one more for free. The owner means that the tenth is free. Nobody asked.';
-    case 'example':
-      return example
-        ? 'Your example fits only one meaning of the sentence, so the price is right. Did the agent say anything new? No.'
-        : 'Without the example, the sentence has two meanings again. In this story, the agent takes the wrong one.';
-    case 'limit':
-      return limit
-        ? 'Now there is one small change to read. A limit does not make it right, but it makes it possible to check.'
-        : 'The agent also changed six other files, because they looked old. Nobody asked for that, and now you must read them all.';
-    case 'check':
-      if (!check) return 'The agent says the same as before. Is it true? You cannot see it from here.';
-      return example
-        ? 'The agent ran your example, and shows you the answer. You know that 9 is right, so this is a proof.'
-        : 'Here is a proof, and it is green. But the agent chose this example itself, and the price is still wrong.';
-  }
+export default seeIt<Given>({
+  kind: 'Find it',
+  title: 'Which order finds the wrong versions?',
+  start: { given: ['first', 'second'] },
+  draw: ({ given, last }) => {
+    const { right, versions } = tryAll(given);
+    const before = tryAll(given.filter((id) => id !== last)).versions;
+    return parts(
+      part(
+        'Tap the examples for your task',
+        html`<div class="v-orders">${Object.entries(ORDERS).map(([id, { day, cents, at }]) => tapBox({ label: day, note: `${cents} at ${at.slice(11, 16)}`, tap: ['give', id], isOn: given.includes(id) }))}</div>`,
+      ),
+      part(
+        'What the agent could write',
+        html`<div class="v-versions">${versions.map(({ line, says, passes }, index) => {
+          const look = passes ? '' : before[index]!.passes ? ' v-just' : ' v-out';
+          return html`<div class="v-version${look}"><span class="v-line">${line}</span><span class="v-says">${passes ? `${says}: "All tests pass."` : `${says} and not ${right}`}</span></div>`;
+        })}</div>`,
+      ),
+    );
+  },
+  words: ({ given, last }) => {
+    const { left } = tryAll(given);
+    if (given.length === 0) return 'Without an example, nothing can fail. So every version passes, and you may get any of them.';
+    if (left === 1) return `${last ? SHOWS[last] : 'Every wrong version is out.'} Now only the right one is left.`;
+    if (last) return `${SHOWS[last]} ${left === 2 ? 'One wrong version is' : `${left === 3 ? 'Two' : 'Three'} wrong versions are`} still there.`;
+    if (left === 4) return 'An order from the middle of the month is right in all four versions. So all of them say "All tests pass", and three are wrong.';
+    return `${left === 3 ? 'Three' : 'Two'} versions pass, and only one of them is right. You cannot see the difference in what the agent says.`;
+  },
+  controls: [],
+  taps: {
+    give: ({ given }, id) => (given.includes(id) ? { given: given.filter((other) => other !== id) } : { given: Object.keys(ORDERS).filter((other) => other === id || given.includes(other)), last: id }),
+  },
+});
+
+// --- One level deeper: the list ----------------------------------------------------
+
+/** With "wish", the model wants something to be done. Without it, an answer is only words. */
+type Message = { from: 'you' | 'model' | 'program'; text: string; wish?: boolean };
+
+type Session = {
+  list: Message[];
+  /** How many messages the model read, in each round of this session. */
+  read: number[];
+  /** Your folder. It stays when a session ends. */
+  hasPackage: boolean;
+  code: 'not there yet' | 'uses date-fns' | 'uses no package';
+  /** What the reader did last. */
+  last: 'start' | 'round' | 'told' | 'known' | 'new' | 'ended';
+};
+
+const TASK: Message = { from: 'you', text: 'Write revenueOf(orders, month) in revenue.js.' };
+const RULE: Message = { from: 'you', text: 'No new package.' };
+const INSTALL = 'npm install date-fns';
+const REMOVE = 'npm uninstall date-fns';
+const WRITE = 'write revenue.js';
+const TEST = 'node revenue.test.js';
+
+const has = (list: Message[], text: string): boolean => list.some((message) => message.text === text);
+
+/** A very small model. The list is everything that it gets, and it keeps nothing between two calls. */
+function model(list: Message[]): Message {
+  const sinceYou = list.slice(list.findLastIndex(({ from }) => from === 'you'));
+  const steps = !has(list, RULE.text) ? [INSTALL, WRITE, TEST] : has(list, INSTALL) ? [REMOVE, WRITE, TEST] : [WRITE, TEST];
+  const next = steps.find((step) => !has(sinceYou, step));
+  return next ? { from: 'model', text: next, wish: true } : { from: 'model', text: 'Done. All tests pass.' };
 }
 
-const toggle = (label: string, name: Piece) => ({
-  label,
-  tap: (state: State): State => ({ ...state, [name]: !state[name], last: name }),
-  on: (state: State) => state[name],
+/** What the program does with a wish: the text for the list, and what is new in the folder. */
+function run(wish: string, { list, hasPackage }: Session): [result: string, folder: Partial<Session>] {
+  if (wish === INSTALL) return [hasPackage ? 'up to date' : 'added 1 package', { hasPackage: true }];
+  if (wish === REMOVE) return ['removed 1 package', { hasPackage: false }];
+  if (wish === WRITE) return ['saved', { code: has(list, RULE.text) ? 'uses no package' : 'uses date-fns' }];
+  return ['ok', {}];
+}
+
+/** One round of the loop: the whole list goes to the model, and its answer comes to the end of the list. */
+function round(session: Session): Session {
+  const { list, read } = session;
+  const before = list.at(-1)!;
+  if (before.from === 'model') return { ...session, last: 'ended' };
+  const answer = model(list);
+  const after: Session = { ...session, list: [...list, answer], read: [...read, list.length], last: 'round' };
+  if (!answer.wish) return after;
+  const [text, folder] = run(answer.text, session);
+  return { ...after, ...folder, list: [...after.list, { from: 'program', text }] };
+}
+
+const total = (read: number[]): number => read.reduce((all, count) => all + count, 0);
+
+const list = seeIt<Session>({
+  kind: 'Play it',
+  title: 'What the model gets, round by round',
+  start: { list: [TASK], read: [], hasPackage: false, code: 'not there yet', last: 'start' },
+  draw: ({ list: all, read, hasPackage, code, last }) => {
+    const before = last === 'round' ? read.at(-1)! : last === 'told' ? all.length - 1 : all.length;
+    return parts(
+      part(
+        'In your folder',
+        group(
+          box({ label: 'revenue.js', note: code, look: code === 'not there yet' ? 'dashed' : 'quiet' }),
+          box({ label: 'date-fns', note: hasPackage ? 'installed' : 'not installed', look: hasPackage ? 'quiet' : 'dashed' }),
+        ),
+      ),
+      part(
+        'The list',
+        html`<div class="v-list">${all.map(({ from, text, wish }, index) => html`${last === 'round' && index === before && html`<div class="v-read">The model read ${before === 1 ? 'this message' : `these ${before} messages`}, and answered:</div>`}<div class="v-message${index >= before && ' v-new'}"><span class="v-from">${from}</span><span${wish && raw(' class="v-wish"')}>${text}</span></div>`)}</div>`,
+        html`<div class="v-read">Messages read so far: ${read.length > 1 && `${read.join(' + ')} = `}${total(read)}</div>`,
+      ),
+      ...(has(all, RULE.text) ? [] : [box({ label: 'Only in your head', note: RULE.text, look: 'dashed' })]),
+    );
+  },
+  words: ({ list: all, read, hasPackage, code, last }) => {
+    const knowsRule = has(all, RULE.text);
+    const answer = all.findLast(({ from }) => from === 'model')?.text;
+    if (last === 'start') return 'One message is on the list, and that is all that the model gets. It cannot know what you want and did not say.';
+    if (last === 'new' && code === 'not there yet' && !hasPackage) return 'Nothing happened yet, so there is nothing to forget. The list has only your task.';
+    if (last === 'new') return 'The files are still there, but the talk is gone. The list has only your task again.';
+    if (last === 'told') return 'Now the rule is on the list. In the next round, the model reads it together with everything else.';
+    if (last === 'known') return 'The rule is on the list already. The model reads it again in every round.';
+    if (last === 'ended') return 'The last answer had no wish in it, so the loop is over. Only a new message from you starts it again.';
+    if (answer === INSTALL && code === 'uses no package') return 'You said the rule in the old session, but it is not on this list. So the model wants the package again.';
+    if (answer === INSTALL && all.at(-1)!.text === 'up to date') return 'The model wants the package again. It cannot know that the package is there already.';
+    if (answer === INSTALL) return 'The model answered with a wish. The program did it, and put the result on the list.';
+    if (answer === REMOVE) return 'The list says that a package came in, and that you do not want one. So the model takes it away.';
+    if (answer === WRITE || answer === TEST) return read.at(-1)! > 2 ? `The model remembers nothing by itself. So it read the whole list again, all ${read.at(-1)} messages.` : 'The rule was on the list from the start. So the model does not even ask for the package.';
+    if (knowsRule && hasPackage) return 'The code is what you wanted. But the package of the old session is still there, because nothing on this list speaks about it.';
+    if (knowsRule && has(all, INSTALL)) return `Now it is right, but the model read ${total(read)} messages for it. With the rule at the start, it reads only 12.`;
+    if (knowsRule) return `This answer has no wish, so the loop ends. The rule was there early, and the model read only ${total(read)} messages.`;
+    return 'This answer has no wish, so the loop ends. That is all that "Done" means here. Nobody looked for a package that you did not want.';
+  },
+  controls: [
+    { label: 'Next round', tap: round },
+    { label: 'Say: "No new package"', tap: (session) => (has(session.list, RULE.text) ? { ...session, last: 'known' } : { ...session, list: [...session.list, RULE], last: 'told' }) },
+    { label: 'New session', tap: (session) => ({ ...session, list: [TASK], read: [], last: 'new' }) },
+  ],
 });
 
-export default seeIt<State>({
-  kind: 'Build it',
-  title: 'Make a task out of one sentence',
-  start: { example: false, limit: false, check: false },
-  draw,
-  words,
-  controls: [toggle('An example', 'example'), toggle('A limit', 'limit'), toggle('A check', 'check')],
-});
-
-// --- Still drawings in the text ----------------------------------------------
-
-export const drawings = {
-  /** The problem: one sentence, two meanings. */
-  'two-meanings': () =>
-    figure(
-      row(
-        box({ label: 'The owner means', note: 'the 10th is free', inside: [box({ label: '10 coffees', note: 'pay 9', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
-        box({ label: 'The agent reads', note: 'the 11th is free', look: 'topic', inside: [box({ label: '10 coffees', note: 'pay 10', look: 'now' }), box({ label: '11 coffees', note: 'pay 10' })] }),
-      ),
-      'Both meanings fit the same sentence. With 11 coffees you see no difference. With 10 coffees, one guest pays too much.',
-    ),
-
-  /** How it works: the agent goes round and round, and only your words come in from outside. */
-  loop: () =>
-    figure(
-      column(
-        part('From you', group(box({ label: 'Goal', look: 'now' }), box({ label: 'Limits', look: 'now' }), box({ label: 'Check', look: 'now' }))),
-        arrow(),
-        box({
-          label: 'The agent',
-          note: 'again and again, until the work looks done',
-          look: 'topic',
-          inside: flow(box({ label: 'Read', note: 'your words and files' }), arrow(), box({ label: 'Do one step', note: 'change a file, run a command' }), arrow(), box({ label: 'Look', note: 'what happened?' })),
-        }),
-        arrow(),
-        part('Back to you', group(box({ label: 'The work' }), box({ label: 'The proof', look: 'now' }))),
-      ),
-      'The agent does the middle part alone. You have the beginning and the end: what you ask for, and how you check it.',
-    ),
-};
+export const drawings = { list };

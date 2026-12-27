@@ -97,7 +97,7 @@
 
 - id: work-with-agents
   title: Give work to an agent, and check the result
-  short: How to describe a task, set limits, and check the work before you accept it
+  short: How to give a task with examples, keep one back, and check the work before you accept it
   also: [AI, prompt]
   area: mindset
   level: 1
