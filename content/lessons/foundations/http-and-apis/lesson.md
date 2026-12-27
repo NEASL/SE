@@ -41,7 +41,7 @@ But the network does not disappear. So a request is not quite a function call:
 | Can it fail halfway? | No, you get a result or an error | Yes, a message can get lost |
 | Do you know if it ran? | Yes, always | Not when no answer comes |
 
-I measured both times in Python. There is one more price: the service speaks only when somebody asks. So the kitchen screen must ask again and again.
+We measured both times in Python. There is one more price: the service speaks only when somebody asks. So the kitchen screen must ask again and again.
 
 Keep this picture in your head:
 
@@ -126,7 +126,7 @@ On the internet, two more things happen. The name of the server becomes a number
 
 Between the two programs is a connection. They use it almost like an open file: one writes bytes, and the other reads them in the same order. HTTP/1.1 is only an agreement about this text.
 
-Here is the proof: a server without Express that knows nothing about HTTP. It prints what comes in, and answers with a text that I typed by hand:
+Here is the proof: a server without Express that knows nothing about HTTP. It prints what comes in, and answers with a text that we typed by hand:
 
 ```js raw.js
 import { createServer } from 'node:net';

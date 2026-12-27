@@ -364,7 +364,7 @@ grep -nE '!important|style=|onclick' index.html menu.css
 - [Read me first: a role is a promise](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/), W3C
 - [Find invalid and overridden CSS](https://developer.chrome.com/docs/devtools/css/issues), Chrome docs
 
-HTML and CSS have no version for the whole language any more. I tried everything here in Chromium 159 on Linux.
+HTML and CSS have no version for the whole language any more. We tried everything here in Chromium 159 on Linux.
 
 ## Two questions
 
