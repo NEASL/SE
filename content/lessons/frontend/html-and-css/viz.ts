@@ -3,7 +3,7 @@
 // The idea of "See it": the look comes from the CSS, and what a thing is comes from the HTML.
 // So two buttons can look the same, and one of them works only for some of the guests.
 
-import { arrow, box, column, figure, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { arrow, arrowBack, box, column, figure, group, part, row, seeIt, stack } from '../../../../site/viz/kit.ts';
 
 // --- See it: one button, built in two ways -----------------------------------------
 
@@ -24,10 +24,11 @@ function draw(state: State) {
   const { tag, hasCss, last } = state;
   const isButton = tag === 'button';
   const guest = (label: string, note: string, works: boolean) => box({ label, note, look: works ? 'topic' : 'dashed' });
+  // The HTML stands in the middle, because both ways begin there. The CSS is only on the way up, to the look.
   return column(
-    part('Your HTML', box({ label: `<${tag}>Latte</${tag}>`, note: isButton ? 'means: a button' : 'means nothing, only a box', look: last === 'tag' ? 'now' : 'topic' })),
-    arrow(hasCss ? 'with your CSS' : 'without your CSS', hasCss ? 'quiet' : 'dashed'),
     part('What you see', box({ label: 'Latte', note: lookOf(state), look: last === 'css' ? 'now' : 'quiet' })),
+    arrowBack(hasCss ? 'with your CSS' : 'without your CSS', hasCss ? 'quiet' : 'dashed'),
+    part('Your HTML', box({ label: `<${tag}>Latte</${tag}>`, note: isButton ? 'means: a button' : 'means nothing, only a box', look: last === 'tag' ? 'now' : 'topic' })),
     arrow(),
     part(
       'Who can order',
@@ -48,7 +49,7 @@ function words({ tag, hasCss, last }: State): string {
     return isButton ? 'Without your CSS, it is small and grey. But it is still a button, and everybody can order.' : 'Without your CSS, you see what it really is: a word. Nobody can know that a tap would order a latte.';
   }
   if (isButton) return hasCss ? 'It looks the same as the <div>. But the browser knows that it is a button, so every guest can use it.' : 'Also without CSS, the browser draws a button and knows how to use it. You get all of that from one word in the HTML.';
-  return hasCss ? 'It looks exactly the same, and your finger notices nothing. But the keyboard cannot reach it, and a screen reader does not say that it is a button.' : 'Now it does not look like a button, and it never was one.';
+  return hasCss ? 'It looks the same, and a tap works. But Tab skips it, and a screen reader never says that it is a button.' : 'Now it does not look like a button, and it never was one.';
 }
 
 const build = (tag: State['tag']) => ({
