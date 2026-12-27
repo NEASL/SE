@@ -135,6 +135,13 @@ test.describe('a sequence', () => {
   const isAt = (page: Page, step: number) => expect(words(page)).toContainText(SEQUENCE.steps[step - 1]!.name);
   const minute = 60_000;
 
+  /** Here the clock stands still, and only the test moves it. So a slow computer gets the same answer as a fast one. */
+  const openWithClock = async (page: Page): Promise<void> => {
+    await page.clock.install({ time: 0 });
+    await openDemo(page, SEQUENCE);
+    await page.clock.pauseAt(minute);
+  };
+
   test('goes one step forward and one step back, and stops at both ends', async ({ page }) => {
     await openDemo(page, SEQUENCE);
     await isAt(page, 1);
@@ -154,8 +161,7 @@ test.describe('a sequence', () => {
   });
 
   test('plays by itself, gives time to read, stops for me, and ends at the last step', async ({ page }) => {
-    await page.clock.install();
-    await openDemo(page, SEQUENCE);
+    await openWithClock(page);
     const play = button(page, 'play');
     await play.click();
     await isAt(page, 2);
@@ -186,8 +192,7 @@ test.describe('a sequence', () => {
   });
 
   test('stops to play when I go to a step by hand, and when I look at another page', async ({ page }) => {
-    await page.clock.install();
-    await openDemo(page, SEQUENCE);
+    await openWithClock(page);
     for (const [name, step] of [['back', 1], ['next', 3], ['again', 1]] as const) {
       await button(page, 'again').click();
       await button(page, 'play').click();
