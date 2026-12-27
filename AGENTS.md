@@ -64,7 +64,7 @@ After the push, GitHub checks everything again and puts the site online. When th
 | What | Who | What watches it |
 |---|---|---|
 | Wishes, path, lessons, notes, terms: `content/` | Teacher | `build`, `text` |
-| Drawings and the map: every `viz.ts`, `site/viz/`, `place` and `viewed` in `content/topics.yml` | Designer | `browser`, `design` |
+| Drawings and the map: every `viz.ts`, `site/viz/`, `place` and `viewed` in `content/topics.yml` | Designer | `build`, `browser`, `design` |
 | Pages, styles and code: `site/`, `scripts/`, `tests/`, `.github/` | Caretaker | `types`, `pages`, `design`, `browser` |
 | Old facts, dead links, packages, and these docs | Caretaker | `npm run todo -- maintenance` |
 | Settings, names, areas and design: `site.config.yml`, `site/names.ts`, `content/areas.yml`, `design/tokens.yml` | Owner | `build`, `design` |
