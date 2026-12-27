@@ -79,7 +79,6 @@
 - id: http-and-apis
   title: HTTP and APIs
   short: "How two programs talk over a network: one asks, the other answers"
-  hint: '"See it" is a sequence: one request travels to the order service, and the answer comes back.'
   also: [request, response, REST]
   area: foundations
   level: 1

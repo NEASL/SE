@@ -1,0 +1,14 @@
+/* A request and its answer: one text, with the names of its parts next to it. */
+.v-message {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-4) var(--space-8);
+  margin: 0;
+  padding: var(--space-12);
+  border-radius: var(--corner-small);
+  background: var(--surface-2);
+  font-size: var(--type-label);
+
+  & dt { color: var(--muted); }
+  & dd { margin: 0; font-family: var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+}
