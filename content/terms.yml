@@ -94,7 +94,7 @@
 - id: css-variable
   name: CSS variable
   also: [custom property]
-  meaning: A name with a value inside CSS, like --bs-btn-bg for a background colour. Many rules can use it, so one change reaches all of them.
+  meaning: A name with a value inside CSS, like --bs-btn-bg for a background colour. A rule reads it with var(), so one change reaches every rule that reads it.
   topic: bootstrap
 
 - id: database

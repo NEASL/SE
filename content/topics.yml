@@ -155,7 +155,7 @@
 - id: bootstrap
   title: Bootstrap
   short: Ready-made styles for buttons, forms and layouts on a web page
-  hint: The CSS framework, not the start of an app. Does the reader know HTML and CSS by then? If not, a bridge comes first.
+  hint: The CSS framework, not the start of an app.
   also: [CSS framework, grid, utility classes]
   area: frontend
   level: 1

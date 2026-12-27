@@ -1,0 +1,80 @@
+/* The look of the small kitchen screen, of the rules above it, and of the button. Only the Bootstrap lesson needs this. */
+
+/* --- One scale: the names of the widths, the rules, and the page. A line shows where the screen ends. --- */
+
+.v-scale { position: relative; display: grid; gap: var(--space-8); }
+.v-heading { display: block; margin-bottom: var(--space-8); color: var(--muted); }
+.v-steps { position: relative; z-index: 2; display: block; height: 1.4em; }
+.v-step { fill: var(--muted); stroke: var(--surface); stroke-width: var(--space-4); paint-order: stroke; font-family: var(--code-font); }
+.v-step-now { fill: var(--accent); font-weight: var(--strong); }
+.v-edge { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.v-edge-line { stroke: var(--accent); stroke-width: var(--line-accent); }
+
+.v-rules { display: grid; gap: var(--space-12); }
+.v-rule { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4) var(--space-12); color: var(--muted); }
+.v-selector, .v-says, .v-title { position: relative; z-index: 2; justify-self: start; padding-right: var(--space-4); background: var(--surface); }
+.v-selector { font-family: var(--code-font); }
+.v-line { display: block; grid-column: 1 / -1; }
+.v-rail { fill: var(--surface-2); }
+.v-counts { fill: var(--control); }
+.v-wins { color: var(--accent); font-weight: var(--strong); }
+.v-wins .v-counts { fill: var(--accent); }
+.v-loses .v-selector { text-decoration: line-through; }
+.v-title { margin-top: var(--space-4); color: var(--muted); }
+
+/* --- The page. It is always as high as its longest version, so the slider stays under the finger. --- */
+
+.v-width { --v-order: 2.2em; display: flex; }
+.v-page { display: flex; flex: 1 1 0; flex-wrap: wrap; align-content: start; min-width: 0; min-height: calc(6 * (var(--v-order) + var(--space-4)) + 2 * var(--space-4)); padding: var(--space-4) calc(var(--space-4) / 2); border: var(--line-mark) solid var(--control); border-radius: var(--corner-small); background: var(--bg); }
+.v-rest { display: block; flex: none; }
+.v-of-1 { width: calc(100% / 12); }
+.v-of-2 { width: calc(100% / 12 * 2); }
+.v-of-3 { width: calc(100% / 12 * 3); }
+.v-of-4 { width: calc(100% / 12 * 4); }
+.v-of-5 { width: calc(100% / 12 * 5); }
+.v-of-6 { width: calc(100% / 12 * 6); }
+.v-of-7 { width: calc(100% / 12 * 7); }
+.v-of-8 { width: calc(100% / 12 * 8); }
+.v-of-9 { width: calc(100% / 12 * 9); }
+.v-of-10 { width: calc(100% / 12 * 10); }
+.v-of-11 { width: calc(100% / 12 * 11); }
+.v-of-12 { width: 100%; }
+.v-page > * { padding: calc(var(--space-4) / 2); }
+.v-order { container-type: inline-size; height: var(--v-order); border: var(--line-thin) solid var(--control); border-bottom: var(--space-4) solid var(--warn); border-radius: var(--space-4); background: var(--surface); line-height: 1.5; text-align: center; white-space: nowrap; }
+.v-number { display: none; font-weight: var(--strong); }
+.v-drink { display: none; color: var(--muted); }
+@container (min-width: 0.7em) {
+  .v-number { display: inline; }
+}
+@container (min-width: 8em) {
+  .v-drink { display: inline; }
+}
+
+/* --- The button, in its five looks. "Blue" and "brown" are words in the text, and their colours come from the tokens. --- */
+
+.v-btn { display: inline-block; min-width: 5em; padding: var(--space-8) var(--space-12); border-radius: var(--corner-small); color: var(--on-accent); background: var(--v-paint); font: var(--type-small); line-height: 1.2; text-align: center; }
+.v-brown { --v-paint: var(--warn); }
+.v-blue { --v-paint: var(--area-foundations); }
+.v-mouse, .v-tab { background: color-mix(in srgb, var(--v-paint) 80%, var(--text)); }
+.v-pressed { background: color-mix(in srgb, var(--v-paint) 60%, var(--text)); }
+.v-tab { outline: var(--space-4) solid color-mix(in srgb, var(--area-foundations) 50%, transparent); }
+.v-off { color: var(--text); background: color-mix(in srgb, var(--v-paint) 35%, var(--surface)); }
+
+.v-looks { display: grid; grid-template-columns: auto 1fr; gap: var(--space-12) var(--space-16); align-items: center; line-height: 1.4; }
+.v-look { display: grid; min-width: 0; }
+.v-code { color: var(--muted); font-family: var(--code-font); overflow-wrap: anywhere; }
+
+.v-cards { display: grid; gap: var(--space-8); }
+.v-card { display: grid; gap: var(--space-8); padding: var(--space-12); border: var(--line-thin) solid var(--control); border-radius: var(--corner-small); background: var(--surface); }
+.v-big { font: var(--type-heading); }
+
+.v-two { display: grid; gap: var(--space-24); }
+.v-lines { display: grid; gap: var(--space-4); }
+.v-lines .d-label { font-family: var(--code-font); }
+
+@media (--wide) {
+  .v-width { --v-order: 2.6em; }
+  .v-order { line-height: 1.8; }
+  .v-two { grid-template-columns: 1fr 1fr; }
+  .v-cards { grid-template-columns: repeat(3, 1fr); }
+}
