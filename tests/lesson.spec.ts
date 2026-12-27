@@ -10,7 +10,7 @@ for (const id of LESSONS) {
 
   test(`${id}: every part has its icon and its line, and "On this page" leads there`, async ({ page }) => {
     await page.goto(address);
-    await page.getByText('On this page').click();
+    await page.getByText('On this page', { exact: true }).click();
     const links = page.locator('.contents a');
     await expect(links).toHaveText(PARTS.map((part) => part.title));
     const header = (await page.locator('.header').boundingBox())!;

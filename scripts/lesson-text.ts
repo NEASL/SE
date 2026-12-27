@@ -5,9 +5,10 @@
 //   [image](term:image)          a term: a tap shows its meaning
 //   [npm](topic:npm)             a link to a lesson, or to the map when it is not written yet
 //   ::: closed Title ... :::     a closed block that the reader can open
+//   ::: guess Question ... :::   the reader guesses first, and then opens the real answer
 //   ::: simplified ... :::       the small box "Simplified here"
 //   ::: answer ... :::           the model answer under a question (only in part 11)
-//   ::drawing name               a drawing from viz.ts of the same lesson
+//   ::drawing name               a drawing from viz.ts of the same lesson, still or to play with
 //   ```bash                      a box with code and a copy button. After the language you can
 //                                write a title: ```dockerfile Dockerfile, ```text Output,
 //                                or ```prompt A task for the agent (its long lines wrap)
@@ -19,7 +20,9 @@ import { escapeHtml, html, raw, type Html } from '../site/html.ts';
 import { icon, mark } from '../site/icons/icons.ts';
 import { CONNECTIONS, LEVELS, MISTAKE, PARTS, type PartId } from '../site/names.ts';
 import { closedBlock } from '../site/pages/parts.ts';
+import { playBox } from '../site/pages/see-it.ts';
 import type { Site, Topic } from '../site/types.ts';
+import type { Drawing } from '../site/viz/kit.ts';
 import { highlight } from './highlight.ts';
 import { cutAt, MISTAKE_FORM, QUESTION_FORM, SENIOR_QUESTIONS, withoutClosedBlocks, type Section } from './lesson-form.ts';
 
@@ -33,7 +36,7 @@ export type LessonText = {
 type Options = {
   site: Site;
   topic: Topic;
-  drawings: Record<string, () => Html>;
+  drawings: Record<string, Drawing>;
   fail: (text: string) => never;
 };
 
@@ -98,7 +101,7 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         return fail(`there is HTML in the text: "${text.trim().slice(0, 40)}". Is it a part of a command? Then put it between backticks.`);
       },
       image({ href }: Tokens.Image) {
-        return fail(`there is a picture in the text: "${href}". Make a drawing in viz.ts, with the parts from site/viz/kit.ts.`);
+        return fail(`there is a picture in the text: "${href}". Make a drawing in viz.ts, see site/viz/kit.ts.`);
       },
       // An option like --pull stays in one piece. At the end of a line, a browser would cut it after the hyphens.
       codespan({ text }: Tokens.Codespan) {
@@ -131,8 +134,9 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         renderer(token) {
           const body = raw(this.parser.parse(token.tokens ?? []));
           if (token.kind === 'closed') return closedBlock(renderLine(token.title), body).html;
+          if (token.kind === 'guess') return closedBlock(html`<span class="guess-first">Your guess first</span>${renderLine(token.title)}`, body).html;
           if (token.kind === 'simplified') return html`<aside class="simplified"><p class="simplified-title">Simplified here</p>${body}</aside>`.html;
-          return fail(`I do not know the block "::: ${token.kind}". Use "closed", "simplified" or "answer".`);
+          return fail(`I do not know the block "::: ${token.kind}". Use "closed", "guess", "simplified" or "answer".`);
         },
       },
       {
@@ -145,6 +149,7 @@ export function createRenderer({ site, topic, drawings, fail }: Options) {
         },
         renderer(token) {
           const draw = drawings[token.name] ?? fail(`viz.ts has no drawing with the name "${token.name}".`);
+          if (typeof draw !== 'function') return playBox(draw, site.config.reading_speed, token.name).html;
           const drawing = draw().html;
           if (!drawing.startsWith('<figure')) fail(`in viz.ts, the drawing "${token.name}" must begin with figure(...). It needs one or two sentences that say the same in words.`);
           return drawing;

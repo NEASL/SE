@@ -72,6 +72,7 @@ export type PartId = Part['id'];
 export const SUB_TITLES = {
   'what-people-did-before': 'What people did before',
   'why-this-was-the-solution': 'Why this was the solution',
+  'one-level-deeper': 'One level deeper',
   'the-six-questions': 'The six questions',
   'what-the-agent-can-do': 'What the agent can do',
   'what-you-decide': 'What you decide',

@@ -1,8 +1,9 @@
 // What the tests share: the screen sizes, and a few small helpers.
 
 import { expect, test as plainTest, type Page } from '@playwright/test';
-import { sequenceBox } from '../site/pages/see-it.ts';
-import { DEMO } from './demo.ts';
+import { build } from 'esbuild';
+import { playBox } from '../site/pages/see-it.ts';
+import { PLAYGROUND, SEQUENCE } from './demo.ts';
 import { MODEL } from './pages.ts';
 
 /** Phones, a split screen, an iPad in both directions, a computer, and a phone on its side. */
@@ -42,12 +43,20 @@ export const setTheme = (page: Page, theme: string): Promise<void> => page.evalu
 
 export const openAllBlocks = (page: Page): Promise<void> => page.evaluate(() => document.querySelectorAll('details').forEach((block) => { block.open = true; }));
 
-/** Opens the model lesson, but with the sequence of demo.ts in its "See it". So the tests do not need a lesson that has one. */
-export async function openDemo(page: Page): Promise<void> {
-  const box = sequenceBox(DEMO, 180).html;
+/** One box to play with, from its start to the button "Start again" at its end. */
+const BOX = /<div class="see-it"[\s\S]*?Start again<\/button>\n<\/div>\n<\/div>/g;
+
+/** Opens the model lesson, but with one drawing from demo.ts in place of its own. So a test does not need a lesson that has one like it. */
+export async function openDemo(page: Page, demo: typeof SEQUENCE | typeof PLAYGROUND): Promise<void> {
+  const box = playBox(demo, 180).html;
+  const { outputFiles } = await build({ entryPoints: ['tests/demo.ts'], bundle: true, format: 'esm', write: false });
+  await page.route('**/demo.js', (route) => route.fulfill({ contentType: 'text/javascript', body: outputFiles[0]!.text }));
   await page.route(`**/${MODEL}`, async (route) => {
     const response = await route.fetch();
-    const body = (await response.text()).replace(/<div class="see-it"[\s\S]*?(?=<\/section>)/, () => box);
+    let isFirst = true;
+    const body = (await response.text())
+      .replace(BOX, () => (isFirst ? ((isFirst = false), box) : ''))
+      .replace(/data-drawings="[^"]*"/, `data-drawings="${new URL('demo.js', route.request().url()).pathname}"`);
     await route.fulfill({ response, body });
   });
   await page.goto(MODEL);

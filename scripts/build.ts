@@ -21,17 +21,18 @@ import { notFoundPage } from '../site/pages/not-found.ts';
 import { notePage } from '../site/pages/note.ts';
 import type { TopicView } from '../site/pages/parts.ts';
 import { pathPage } from '../site/pages/path.ts';
-import { seeItBox, sequenceBox } from '../site/pages/see-it.ts';
+import { playBox } from '../site/pages/see-it.ts';
 import { startPage } from '../site/pages/start.ts';
 import { termsPage } from '../site/pages/terms.ts';
 import type { Site, Theme, Topic } from '../site/types.ts';
-import { isSequence, type SeeIt, type Sequence } from '../site/viz/kit.ts';
+import { isSequence, type Drawing, type SeeIt, type Sequence } from '../site/viz/kit.ts';
 import { checkInbox, Problems, readAreas, readConfig, readInbox, readTerms, readTopics } from './content.ts';
 import { favicon, feed, manifest, movedPage, robots, searchIndex, sitemap } from './extras.ts';
 import { lessonProblems, sequenceProblems, vizProblems } from './lesson-form.ts';
 import { countWords, createRenderer, type LessonText } from './lesson-text.ts';
 import { picture } from './pictures.ts';
-import { allStyles, readTokens } from './styles.ts';
+import { play } from './play.ts';
+import { allStyles, readTokens, vizStyles } from './styles.ts';
 
 const OUT = 'dist';
 /** Where the site will stand. GitHub tells the real address during the build there. */
@@ -56,7 +57,13 @@ const ready = topics.filter((topic) => topic.status === 'ready');
 
 // --- 2. Lessons and notes ----------------------------------------------------
 
-type Lesson = LessonText & { topic: Topic; seeIt: SeeIt<any> | Sequence; vizFile: string };
+type Lesson = LessonText & {
+  topic: Topic;
+  seeIt: SeeIt<any> | Sequence;
+  /** The script and the styles that this lesson brings along. A lesson with only sequences and still drawings needs no script. */
+  script: string | undefined;
+  styles: string | undefined;
+};
 type Note = { view: NoteView; topic: Topic; text: Html; terms: string[] };
 
 /** Something in a text is wrong. The message goes into the list of problems. */
@@ -84,11 +91,13 @@ const readLesson = async (topic: Topic): Promise<Lesson | undefined> => {
   if (wrong.length + wrongInViz.length > 0) return undefined;
 
   return check(file, async (fail) => {
-    const { default: seeIt, drawings = {} } = await import(pathToFileURL(resolve(vizFile)).href);
+    const { default: seeIt, drawings = {} } = (await import(pathToFileURL(resolve(vizFile)).href)) as { default: Lesson['seeIt']; drawings?: Record<string, Drawing> };
     if (!seeIt) fail('viz.ts has no "export default seeIt(...)" or "export default sequence(...)", so the part "See it" is empty.');
-    if (isSequence(seeIt)) for (const problem of sequenceProblems(seeIt)) problems.add(vizFile, undefined, problem);
+    const toPlay = [seeIt, ...Object.values(drawings).filter((drawing) => typeof drawing !== 'function')];
+    for (const problem of toPlay.flatMap((drawing) => (isSequence(drawing) ? sequenceProblems(drawing) : play(drawing).problems))) problems.add(vizFile, undefined, problem);
     const text = createRenderer({ site, topic, drawings, fail }).lesson(markdown);
-    return { ...text, topic, seeIt, vizFile };
+    const stylesFile = `${folder}/viz.css`;
+    return { ...text, topic, seeIt, script: toPlay.every(isSequence) ? undefined : vizFile, styles: existsSync(stylesFile) ? stylesFile : undefined };
   });
 };
 
@@ -119,7 +128,7 @@ const lessons = (await Promise.all(ready.map(readLesson))).filter((lesson) => le
 const notes = (await Promise.all(filesIn('content/notes', '.md').map(readNote))).filter((note) => note !== undefined);
 
 /** The closed blocks do not count. They are for readers who want to know more. */
-const MOST_MINUTES = 12;
+const MOST_MINUTES = 15;
 for (const { topic, words } of lessons) {
   const minutes = Math.ceil(words / config.reading_speed);
   site.minutes.set(topic.id, minutes);
@@ -152,8 +161,7 @@ const { metafile } = await bundle({
     main: 'site/scripts/main.ts',
     map: 'site/scripts/map.ts',
     search: 'site/scripts/search.ts',
-    // A sequence needs no script of its own: all its steps are in the page.
-    ...Object.fromEntries(lessons.filter(({ seeIt }) => !isSequence(seeIt)).map((lesson) => [`see-it-${lesson.topic.id}`, lesson.vizFile])),
+    ...Object.fromEntries(lessons.flatMap(({ topic, script, styles }) => [...(script ? [[`drawings-${topic.id}`, script]] : []), ...(styles ? [[`styles-${topic.id}`, styles]] : [])])),
     styles: 'all-styles',
   },
   plugins: [{
@@ -161,6 +169,7 @@ const { metafile } = await bundle({
     setup(esbuild) {
       esbuild.onResolve({ filter: /^all-styles$/ }, () => ({ path: 'all-styles', namespace: 'styles' }));
       esbuild.onLoad({ filter: /.*/, namespace: 'styles' }, () => ({ contents: allStyles(tokens, areas), loader: 'css', resolveDir: 'site/styles' }));
+      esbuild.onLoad({ filter: /viz\.css$/ }, ({ path }) => ({ contents: vizStyles(path, tokens), loader: 'css' }));
     },
   }],
   outdir: `${OUT}/assets`,
@@ -215,7 +224,7 @@ writePage({ address: 'lessons/', title: TABS.lessons, description: 'All lessons 
 writePage({ address: 'map/', title: TABS.map, description: `The big picture: ${topics.length} topics and how they connect.`, tab: 'map', className: 'page-map', scripts: [assets.map], body: mapPage(areas, topics, views) });
 writePage({ address: 'terms/', title: TABS.terms, description: 'Every special word of the lessons, in two sentences or less.', tab: 'terms', scripts: [assets.search], body: termsPage(terms, views) });
 
-for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
+for (const { topic, parts, sources, terms: used, seeIt, script, styles } of lessons) {
   const at = topics.indexOf(topic);
   writePage({
     address: `lessons/${topic.id}/`,
@@ -224,6 +233,7 @@ for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
     tab: 'lessons',
     picture: topic.area,
     type: 'article',
+    ...(styles && { styles: [assetOf(`styles-${topic.id}`)] }),
     body: lessonPage({
       topic,
       topics,
@@ -231,7 +241,8 @@ for (const { topic, parts, sources, terms: used, seeIt } of lessons) {
       parts,
       sources,
       terms: termsOf(used),
-      seeIt: isSequence(seeIt) ? sequenceBox(seeIt, config.reading_speed) : seeItBox(seeIt, assetOf(`see-it-${topic.id}`)),
+      seeIt: playBox(seeIt, config.reading_speed),
+      drawings: script && assetOf(`drawings-${topic.id}`),
       next: topics[at + 1] && viewOf(topics[at + 1]!),
       base,
     }),

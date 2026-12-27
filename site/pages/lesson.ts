@@ -17,6 +17,8 @@ type LessonPage = {
   terms: Term[];
   /** The box where the reader plays. */
   seeIt: Html;
+  /** The address of the script with the drawings of this lesson. */
+  drawings: string | undefined;
   next: TopicView | undefined;
   base: string;
 };
@@ -74,7 +76,7 @@ function partBody(id: PartId, page: LessonPage): Html {
 
 export function lessonPage(page: LessonPage): Html {
   const { view, topic, terms, next, base } = page;
-  return html`<article class="lesson area-${topic.area}" data-lesson="${topic.id}" data-topic="${topic.id}" data-track="${topic.track}">
+  return html`<article class="lesson area-${topic.area}" data-lesson="${topic.id}" data-topic="${topic.id}" data-track="${topic.track}"${page.drawings && html` data-drawings="${page.drawings}"`}>
 <p class="back"><a href="${base}lessons/">${icon('back', 'icon-small')}${TABS.lessons}</a></p>
 ${eyebrow(topic.area, view.areaName, `${KINDS.level} ${topic.level}`, `${view.minutes} min read`)}
 <h1 class="title" tabindex="-1">${topic.title}</h1>

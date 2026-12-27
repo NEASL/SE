@@ -29,8 +29,9 @@ export type Page = {
   tab?: Tab;
   /** Extra class for the body, for a page with its own layout. */
   className?: string;
-  /** Extra scripts for this page only. */
+  /** Extra scripts and styles for this page only. */
   scripts?: string[];
+  styles?: string[];
   /** The preview picture in chats and on social media. */
   picture?: string;
   type?: 'website' | 'article';
@@ -79,8 +80,7 @@ export function layout(page: Page, config: Config, assets: Assets, origin: strin
 <meta name="theme-color" content="${assets.themeColours[config.default_theme]}">
 <script>${raw(script)}</script>
 <link rel="preload" href="${assets.font}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${assets.styles}">
-<link rel="canonical" href="${address}">
+${[assets.styles, ...(page.styles ?? [])].map((file) => html`<link rel="stylesheet" href="${file}">\n`)}<link rel="canonical" href="${address}">
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">

@@ -1,4 +1,4 @@
-// A lesson: the "See it" part, the meaning of a word, and the buttons at the end.
+// A lesson: the drawings to play with, the meaning of a word, and the buttons at the end.
 
 import { END_BUTTONS } from '../names.ts';
 import type { Progress } from '../pages/parts.ts';
@@ -28,14 +28,19 @@ export function setUpTerms(): void {
 }
 
 /**
- * Makes "See it" work. A sequence has all its steps in the page already. The other drawings bring their own script:
- * without a connection, the first drawing stays, and the buttons go.
+ * Makes the drawings work. A sequence has all its steps in the page already. The others need the script of their lesson:
+ * without a connection, the first drawing stays, and the controls go.
  */
-export async function setUpSeeIt(box: HTMLElement): Promise<void> {
-  if (box.hasAttribute('data-sequence')) return playSequence(box);
-  const loaded = await import(box.dataset.seeIt!).catch(() => undefined);
-  if (loaded) playSeeIt(box, loaded.default);
-  else box.querySelector<HTMLElement>('.see-it-controls')!.hidden = true;
+export async function setUpDrawings(lesson: HTMLElement): Promise<void> {
+  lesson.querySelectorAll<HTMLElement>('[data-sequence]').forEach(playSequence);
+  const boxes = lesson.querySelectorAll<HTMLElement>('[data-see-it]');
+  if (boxes.length === 0) return;
+  const loaded = await import(lesson.dataset.drawings!).catch(() => undefined);
+  for (const box of boxes) {
+    const name = box.dataset.seeIt;
+    if (loaded) playSeeIt(box, name ? loaded.drawings[name] : loaded.default);
+    else box.querySelectorAll<HTMLElement>('.needs-js').forEach((controls) => { controls.hidden = true; });
+  }
 }
 
 export function setUpLesson(lesson: HTMLElement): void {

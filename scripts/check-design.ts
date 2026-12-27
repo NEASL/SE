@@ -25,7 +25,8 @@ function eachLine(file: string, look: (line: string, number: number) => void): v
 const COLOUR = /#[0-9a-f]{3,8}(?=[;,)\s"'])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(|:\s*(?:white|black|red|green|blue|gr[ae]y|orange|purple|pink|yellow)\b/i;
 const SIZE = /(?<![\w.-])(?!0px)\d*\.?\d+(?:px|rem|pt|cm|mm)\b/; // "0px" is fine: calc() needs the unit
 
-const styles = filesOf('site/styles/*.css');
+const own = filesOf('content/lessons/**/viz.css');
+const styles = [...filesOf('site/styles/*.css'), ...own];
 const known = new Set(tokensToCss(tokens, areas).match(/--[\w-]+(?=:)/g));
 for (const file of styles) for (const name of readFileSync(file, 'utf8').match(/--[\w-]+(?=:)/g) ?? []) known.add(name);
 
@@ -36,6 +37,14 @@ for (const file of styles) {
     for (const [, name] of line.matchAll(/var\((--[\w-]+)/g)) {
       if (!known.has(name!)) problems.add(file, number, `the variable "${name}" does not exist. See design/tokens.yml.`);
     }
+  });
+}
+// The styles of a lesson are for its own drawings, and for nothing else on the page. So all their classes begin with "v-".
+for (const file of own) {
+  eachLine(file, (line, number) => {
+    const [, selectors] = /^\s*([^@{}]+?)\s*(?:\{|,$)/.exec(line) ?? [];
+    const wrong = selectors?.split(',').map((selector) => selector.trim()).find((selector) => selector && !/^(?:\.v-|&)/.test(selector));
+    if (wrong) problems.add(file, number, `"${wrong}" could change other things on the page. Begin with a class of this lesson, like ".v-screen".`);
   });
 }
 for (const file of filesOf('site/{pages,viz,scripts,icons}/*.ts', 'content/lessons/**/*.ts')) {

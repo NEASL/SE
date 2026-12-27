@@ -3,6 +3,7 @@
 //   npm run look -- lessons/docker/                               the first screen of the page
 //   npm run look -- lessons/docker/ "#see-it"                     only one part of the page
 //   npm run look -- lessons/docker/ "#see-it" "Build an image"    the same, after a tap on these buttons
+//   npm run look -- lessons/docker/ "#see-it" "Copies = 7"        the same, with 7 on the slider "Copies". This also fills a field
 //
 // Run "npm run build" first. The pictures go to .cache/look/, and never into the repo.
 
@@ -33,7 +34,10 @@ async function takePicture(width: number, height: number, theme: string): Promis
   const isLong = !!part && taps.length === 0 && (await page.locator(part).locator('[data-sequence]').count()) > 0;
   if (isLong) await page.evaluate(() => document.documentElement.classList.remove('js'));
   if (part) await page.evaluate(() => { document.querySelector<HTMLElement>('.header')!.style.visibility = 'hidden'; }); // or it would cover a part of the picture
-  for (const tap of taps) await page.getByRole('button', { name: tap, exact: true }).click();
+  for (const tap of taps) {
+    const [label, value] = tap.split(' = ');
+    await (value === undefined ? page.getByRole('button', { name: tap, exact: true }).click() : page.getByLabel(label!).fill(value));
+  }
   await page.waitForTimeout(150);
   const name = `${width}-${theme}.png`;
   const path = `${OUT}/${name}`;

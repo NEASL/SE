@@ -1,4 +1,4 @@
-// Turns design/tokens.yml and content/areas.yml into CSS variables, and puts all styles in one file.
+// Turns design/tokens.yml and content/areas.yml into CSS variables, and puts all styles of the site in one file.
 
 import { readdirSync, readFileSync } from 'node:fs';
 import type { Area, Theme } from '../site/types.ts';
@@ -119,3 +119,6 @@ export function allStyles(tokens: Tokens, areas: Area[]): string {
   const styles = files.map((name) => readFileSync(`${folder}/${name}`, 'utf8')).join('\n');
   return fillBreakpoints(`${tokensToCss(tokens, areas)}\n${styles}`, tokens.breakpoints);
 }
+
+/** The styles that one lesson brings along for its drawings. */
+export const vizStyles = (file: string, tokens: Tokens): string => fillBreakpoints(readFileSync(file, 'utf8'), tokens.breakpoints);

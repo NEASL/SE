@@ -1,7 +1,7 @@
 // Runs on every page. It starts only the things that this page has.
 
 import { setUpCopyButtons } from './copy.ts';
-import { setUpLesson, setUpSeeIt, setUpTerms } from './lesson.ts';
+import { setUpDrawings, setUpLesson, setUpTerms } from './lesson.ts';
 import { setUpLists } from './lists.ts';
 import { setUpStart } from './start.ts';
 import { KEYS, write } from './storage.ts';
@@ -65,6 +65,4 @@ if (progressView) setUpStart(progressView);
 const lesson = document.querySelector<HTMLElement>('[data-lesson]');
 if (lesson) setUpLesson(lesson);
 setUpLists();
-
-const seeIt = document.querySelector<HTMLElement>('.see-it');
-if (seeIt) void setUpSeeIt(seeIt);
+if (lesson) void setUpDrawings(lesson);

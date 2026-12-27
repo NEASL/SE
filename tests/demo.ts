@@ -1,8 +1,10 @@
-// A sequence for the tests. It is not on the site, so the tests do not change when a lesson changes.
-// For your own sequence, look at a real one: content/lessons/tools/terminal/viz.ts.
+// Two drawings for the tests: a sequence, and one with every kind of control and every part of the kit.
+// They are not on the site, so the tests do not change when a lesson changes.
 
 import type { Html } from '../site/html.ts';
-import { arrow, arrowBack, box, column, part, row, sequence } from '../site/viz/kit.ts';
+import { arrow, arrowBack, bars, box, column, lines, part, row, screen, seeIt, sequence, table, tapBox } from '../site/viz/kit.ts';
+
+// --- Things happen one after the other -------------------------------------------
 
 type Scene = {
   /** What stands in the window, and what the shell does. An empty place is a dashed box, so nothing jumps. */
@@ -30,7 +32,7 @@ const scene = ({ terminal, shell, program, moves }: Scene) =>
     ),
   );
 
-export const DEMO = sequence({
+export const SEQUENCE = sequence({
   title: 'What happens after you press Enter',
   steps: [
     {
@@ -60,3 +62,37 @@ export const DEMO = sequence({
     },
   ],
 });
+
+// --- The reader changes something ------------------------------------------------
+
+type State = { name: string; copies: number; isFast: boolean; open: string; taps: number };
+
+export const PLAYGROUND = seeIt<State>({
+  kind: 'Try it',
+  title: 'Every kind of control',
+  start: { name: 'orders', copies: 2, isFast: false, open: 'port', taps: 0 },
+  draw: ({ name, copies, isFast, open, taps }) =>
+    column(
+      screen('localhost:3000/orders', box({ label: name || 'nothing', note: `${taps} taps`, look: name ? 'topic' : 'dashed' })),
+      arrow(),
+      lines(`GET /${name}`, { text: 'host: localhost', look: 'quiet' }, { text: isFast ? '200 in 4 ms' : '500 in 900 ms', look: isFast ? 'now' : 'warn' }, { text: 'the old line', look: 'gone' }, { text: 'the topic', look: 'topic' }),
+      arrow(),
+      table(['', 'Answer', 'Time'], ['one', '200', { text: '4 ms', look: 'now' }], ['two', { text: '500', look: 'warn' }, '900 ms']),
+      arrow(),
+      bars(10, { label: 'Copies', value: copies, says: String(copies) }, { label: 'Most', value: 10, says: '10', look: 'now' }),
+      arrow(),
+      row(...['port', 'host'].map((word) => tapBox({ label: word, note: open === word ? 'open' : 'closed', tap: ['open', word], isOn: open === word }))),
+    ),
+  words: ({ name, copies, open }) => `The name has ${name.length} letters, and there are ${copies} copies. The box "${open}" is open.`,
+  controls: [
+    { ask: 'A name', text: ({ name }) => name, type: (state, name) => ({ ...state, name }), tries: ['orders', '*.log "a b"'] },
+    { ask: 'How fast?', choose: [false, true].map((isFast) => ({ label: isFast ? 'Fast' : 'Slow', tap: (state) => ({ ...state, isFast }), on: (state) => state.isFast === isFast })) },
+    { ask: 'Copies', from: 1, to: 10, at: ({ copies }) => copies, says: ({ copies }) => `${copies} of 10`, move: (state, copies) => ({ ...state, copies }) },
+    { label: 'Tap', tap: (state) => ({ ...state, taps: state.taps + 1 }) },
+    { label: 'Fast', tap: (state) => ({ ...state, isFast: !state.isFast }), on: ({ isFast }) => isFast },
+  ],
+  taps: { open: (state, open) => ({ ...state, open }) },
+});
+
+/** The page loads the drawings of a lesson like this. */
+export default PLAYGROUND;

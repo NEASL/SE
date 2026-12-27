@@ -4,10 +4,14 @@
 //   - a word like `just` or `easy`, or a word of hype
 //
 // Words in `code marks` and in code blocks do not count.
+// A drawing can make its own sentences. So this check plays with every drawing, and reads what it says.
 // Nobody checks content/inbox.md: these are the words of the owner.
 
 import { globSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import type { Drawing, SeeIt, Sequence } from '../site/viz/kit.ts';
 import { Problems } from './content.ts';
+import { wordsOf } from './play.ts';
 
 const MOST_WORDS = 25;
 const FORBIDDEN = /\b(?:just|simply|obviously|easy|easily|of course|seamless(?:ly)?|leverages?|effortless(?:ly)?|awesome|amazing|cutting-edge|game.changer)\b/i;
@@ -26,7 +30,7 @@ const onlyWords = (text: string): string =>
     .replace(/https?:\/\/\S+/g, 'link')
     .replace(/[*_#>]/g, ' ');
 
-function checkText(file: string, line: number, text: string): void {
+function checkText(file: string, line: number | undefined, text: string): void {
   const words = onlyWords(text);
   const forbidden = FORBIDDEN.exec(words);
   if (forbidden) problems.add(file, line, `take out the word "${forbidden[0]}". See "How to write" in AGENTS.md.`);
@@ -72,6 +76,12 @@ const checkCode = (file: string): void =>
     for (const [, , text] of line.matchAll(/(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g)) if (/\s\w+\s/.test(text!)) checkText(file, index + 1, text!);
   });
 
+/** The sentences under the drawings of a lesson. Many of them have a number or a name inside that changes. */
+async function checkDrawings(file: string): Promise<void> {
+  const { default: seeIt, drawings = {} } = (await import(pathToFileURL(file).href)) as { default: SeeIt<any> | Sequence; drawings?: Record<string, Drawing> };
+  for (const drawing of [seeIt, ...Object.values(drawings)]) if (typeof drawing !== 'function') for (const text of wordsOf(drawing)) checkText(file, undefined, text);
+}
+
 const filesOf = (...patterns: string[]) => globSync(patterns).filter((file) => !/node_modules|private|PROMPT_|content\/inbox\.md/.test(file)).sort();
 
 const files = {
@@ -82,6 +92,7 @@ const files = {
 files.markdown.forEach(checkMarkdown);
 files.yaml.forEach(checkYaml);
 files.code.forEach(checkCode);
+for (const file of filesOf('content/lessons/**/viz.ts')) await checkDrawings(file);
 
 problems.stopIfAny();
 console.log(`Text check: ${count} sentences are short and plain.`);

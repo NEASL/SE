@@ -1,7 +1,7 @@
 /* On paper: light colours, only the text, and every closed block open. */
 
 @media print {
-  .header, .footer, .back, .skip, .copy, .copy-big, .see-it-controls, .lesson-end, .filters, [data-search], .term-card, .map, .chevron, .closed:has(.contents) { display: none !important; }
+  .header, .footer, .back, .skip, .copy, .copy-big, .see-it-controls, .see-it-field, .lesson-end, .filters, [data-search], .term-card, .map, .chevron, .closed:has(.contents) { display: none !important; }
   .js .page-map .map-list { display: block !important; }
   .js .steps, .js .step { visibility: visible; display: block; }
   .js .step + .step { margin-top: var(--space-32); }

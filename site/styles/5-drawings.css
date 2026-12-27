@@ -1,14 +1,30 @@
-/* Drawings, and the "See it" part where the reader plays.
-   All drawings use these few parts. See site/viz/kit.ts. */
+/* Drawings, and the boxes where the reader plays. These are the parts that many drawings share, see site/viz/kit.ts.
+   Something that only one lesson needs is in a file viz.css, next to its viz.ts. */
 
 .see-it { margin-top: var(--space-24); padding: var(--space-16); border: var(--line-thin) solid var(--rule); border-radius: var(--corner-box); background: var(--surface); }
 .see-it-kind { color: var(--muted); font: var(--type-label); }
 .lesson .see-it h3 { margin: 0 0 var(--space-24); }
 .see-it-words { min-height: 6.2em; margin-top: var(--space-24); }
-.see-it-controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-16); }
-.see-it-controls .button { padding: var(--space-8) var(--space-12); font: var(--type-small); }
-.see-it-controls [aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); }
+.lesson section > .see-it + * { margin-top: var(--space-24); }
+.see-it-controls { display: grid; gap: var(--space-16); margin-top: var(--space-16); }
+.see-it .button { padding: var(--space-8) var(--space-12); font: var(--type-small); }
+.see-it .button[aria-pressed='true'] { color: var(--accent); background: var(--accent-soft); }
 .see-it-again { grid-column: 1 / -1; color: var(--muted); background: none !important; }
+
+.see-it-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.see-it-ask { color: var(--muted); font: var(--type-small); }
+.see-it-ask strong { color: var(--text); }
+.see-it-choice { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.see-it-choice .see-it-ask { flex: 1 0 100%; }
+.see-it-choice .button { flex: 1 1 auto; }
+.see-it-slider { display: block; }
+.see-it-slider input { display: block; width: 100%; height: var(--size-tap); margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+/* A field stands above the drawing, so the keyboard of a phone does not cover the drawing. */
+.see-it-field { margin-bottom: var(--space-24); }
+.see-it-field input { font-family: var(--code-font); }
+.see-it-tries { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-8); }
+.see-it-tries .button { font: var(--type-label); font-family: var(--code-font); }
 
 .drawing { margin: var(--space-32) 0; }
 .drawing figcaption { margin-top: var(--space-16); color: var(--muted); font: var(--type-small); }
@@ -30,7 +46,7 @@
 .js .step { visibility: hidden; display: grid; grid-area: 1 / 1 / span 2; grid-template-rows: subgrid; margin: 0; }
 .js .step[aria-current] { visibility: visible; }
 
-[data-sequence] .see-it-controls { grid-template-columns: repeat(3, 1fr); }
+[data-sequence] .see-it-controls { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
 [data-sequence] .see-it-controls .button { gap: var(--space-4); padding: var(--space-8) var(--space-4); }
 .see-it-controls [aria-disabled='true'] { color: var(--muted); background: none; cursor: default; }
 .when-still, .when-playing { display: inline-flex; align-items: center; gap: var(--space-4); }
@@ -45,6 +61,7 @@
 .d-group { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .d-group > * { flex: 1 1 auto; }
 .d-stack { display: grid; gap: var(--space-4); }
+.d-parts { display: grid; gap: var(--space-16); }
 .d-part { min-width: 0; }
 .d-part-title { display: block; margin-bottom: var(--space-8); color: var(--muted); }
 
@@ -57,6 +74,40 @@
 .d-box.d-now { border-color: var(--accent); background: var(--accent-soft); }
 .d-box.d-dashed { border-style: dashed; color: var(--muted); background: none; }
 .d-box.d-dashed .d-label { font-weight: inherit; }
+
+/* What you can tap on has the colour of a link. */
+.d-tap { display: block; width: 100%; min-height: var(--size-tap); font: inherit; line-height: 1.4; text-align: left; }
+.d-tap .d-label { color: var(--accent); }
+.d-tap[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
+
+.d-lines { margin: 0; padding: var(--space-8) 0; border-radius: var(--corner-small); background: var(--surface-2); font: inherit; font-family: var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.d-line { display: block; }
+.d-lines .d-line { min-height: 1lh; padding: 0 var(--space-12) 0 calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid transparent; }
+.d-line-now { color: var(--accent); }
+.d-line-warn { color: var(--warn); }
+.d-line-quiet { color: var(--muted); }
+.d-line-gone { color: var(--muted); text-decoration: line-through; }
+.d-lines .d-line-now { border-color: var(--accent); }
+.d-lines .d-line-topic { border-color: var(--area); }
+.d-lines .d-line-warn { border-color: var(--warn); background: var(--warn-soft); }
+
+.d-table { width: 100%; border-collapse: collapse; text-align: left; line-height: 1.4; }
+.d-table th, .d-table td { padding: var(--space-8) var(--space-8) var(--space-8) 0; border-bottom: var(--line-thin) solid var(--rule); font-weight: inherit; vertical-align: top; }
+.d-table th:last-child, .d-table td:last-child { padding-right: 0; }
+.d-table thead th { color: var(--muted); }
+.d-table tbody th { font-weight: var(--strong); }
+
+.d-bars { display: grid; gap: var(--space-12); }
+.d-bar { display: grid; grid-template-columns: 1fr auto; gap: var(--space-4) var(--space-12); line-height: 1.4; }
+.d-bar-value { color: var(--muted); }
+.d-bar-line { display: block; grid-column: 1 / -1; height: var(--space-8); }
+.d-bar-rail { fill: var(--surface-2); }
+.d-bar-fill { fill: var(--area); }
+.d-bar.d-now .d-bar-fill { fill: var(--accent); }
+
+.d-screen { overflow: hidden; min-width: 0; border: var(--line-mark) solid var(--control); border-radius: var(--corner-small); background: var(--bg); }
+.d-screen-address { display: block; padding: var(--space-4) var(--space-12); border-bottom: var(--line-thin) solid var(--rule); color: var(--muted); background: var(--surface-2); font-family: var(--code-font); overflow-wrap: anywhere; }
+.d-screen-page { display: grid; gap: var(--space-8); padding: var(--space-12); }
 
 .d-arrow { display: flex; align-items: center; justify-content: center; gap: var(--space-12); min-height: var(--size-tap); padding: var(--space-4) 0; color: var(--muted); }
 .d-arrow-line { flex: none; width: var(--space-32); fill: none; stroke: var(--control); stroke-width: var(--line-mark); stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }

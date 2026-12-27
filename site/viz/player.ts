@@ -1,7 +1,7 @@
-// Makes a "See it" part work in the browser. It listens to the buttons, shows the next drawing,
+// Makes a drawing work in the browser. It listens to the controls, shows the next drawing,
 // and lets boxes travel from their old place to their new place.
 
-import type { SeeIt } from './kit.ts';
+import { buttonsOf, isField, isSlider, type SeeIt } from './kit.ts';
 
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -34,27 +34,76 @@ function travel(stage: HTMLElement, before: Map<string, DOMRect>): void {
   }
 }
 
-/** The reader changes something: each button makes a new state, and the stage shows it. */
-export function playSeeIt<State>(root: HTMLElement, { start, draw, words, controls }: SeeIt<State>): void {
+/** Every new drawing is new HTML. So the box that the reader tapped on is gone, and its twin gets the focus back. */
+function rememberTap(stage: HTMLElement): () => void {
+  const tapped = document.activeElement;
+  if (!(tapped instanceof HTMLElement) || !stage.contains(tapped)) return () => {};
+  const { tap, value } = tapped.dataset;
+  return () => [...stage.querySelectorAll<HTMLElement>('[data-tap]')].find((box) => box.dataset.tap === tap && box.dataset.value === value)?.focus({ preventScroll: true });
+}
+
+/** The reader changes something: each control makes a new state, and the stage shows it. */
+export function playSeeIt<State>(root: HTMLElement, { start, draw, words, controls, taps = {} }: SeeIt<State>): void {
   const stage = root.querySelector<HTMLElement>('.d-stage')!;
   const text = root.querySelector<HTMLElement>('.see-it-words')!;
+  const actions = buttonsOf(controls);
   const buttons = root.querySelectorAll<HTMLButtonElement>('[data-control]');
+  const sliders = controls.filter(isSlider);
+  const sliderBoxes = [...root.querySelectorAll<HTMLElement>('[data-slider]')];
+  const fields = controls.filter(isField);
+  const inputs = root.querySelectorAll<HTMLInputElement>('[data-field] input');
   let state = start;
+
+  /** While the reader plays, the drawing only gets higher. So the controls stay under the finger. With a new width, it begins again. */
+  let [highest, width] = [0, 0];
+  function keepHeight(): void {
+    if (width !== stage.offsetWidth) [highest, width] = [0, stage.offsetWidth];
+    stage.style.minHeight = '';
+    highest = Math.max(highest, stage.offsetHeight);
+    stage.style.minHeight = `${highest}px`;
+  }
 
   function show(next: State): void {
     const before = places(stage);
+    const focusAgain = rememberTap(stage);
+    keepHeight();
     state = next;
     stage.innerHTML = draw(state).html;
+    keepHeight();
+    focusAgain();
     text.textContent = words(state);
     buttons.forEach((button, index) => {
-      const { on } = controls[index]!;
+      const { on } = actions[index]!;
       if (on) button.setAttribute('aria-pressed', String(on(state)));
+    });
+    sliders.forEach(({ at, says }, index) => {
+      const input = sliderBoxes[index]!.querySelector('input')!;
+      input.value = String(at(state));
+      input.setAttribute('aria-valuetext', says(state));
+      sliderBoxes[index]!.querySelector('[data-says]')!.textContent = says(state);
+    });
+    fields.forEach((field, index) => {
+      const input = inputs[index]!;
+      if (input.value !== field.text(state)) input.value = field.text(state); // only then, or the cursor jumps while you type
     });
     if (!lessMotion.matches) travel(stage, before);
   }
 
-  buttons.forEach((button, index) => button.addEventListener('click', () => show(controls[index]!.tap(state))));
+  buttons.forEach((button, index) => button.addEventListener('click', () => show(actions[index]!.tap(state))));
+  sliders.forEach((slider, index) => sliderBoxes[index]!.querySelector('input')!.addEventListener('input', (event) => show(slider.move(state, Number((event.target as HTMLInputElement).value)))));
+  fields.forEach((field, index) => {
+    const input = inputs[index]!;
+    input.addEventListener('input', () => show(field.type(state, input.value)));
+    // On a phone, Enter closes the keyboard, so the reader sees the whole drawing.
+    input.addEventListener('keydown', ({ key }) => { if (key === 'Enter' && matchMedia('(pointer: coarse)').matches) input.blur(); });
+  });
+  stage.addEventListener('click', (event) => {
+    const { tap = '', value = '' } = (event.target as Element).closest<HTMLElement>('[data-tap]')?.dataset ?? {};
+    const change = taps[tap];
+    if (change) show(change(state, value));
+  });
   root.querySelector('[data-again]')!.addEventListener('click', () => show(start));
+  addEventListener('resize', () => { if (highest > 0 && width !== stage.offsetWidth) keepHeight(); });
 }
 
 /** Things happen one after the other: one step forward, one step back, or all of them by themselves. */

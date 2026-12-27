@@ -48,7 +48,7 @@ function checkAddress(where: string, address: string): void {
 
 const withoutScripts = (text: string): string => text.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, '');
 for (const [file, text] of texts) {
-  for (const [, address] of withoutScripts(text).matchAll(/\s(?:href|src|data-see-it)="([^"]*)"/g)) checkAddress(file, address!.replaceAll('&amp;', '&'));
+  for (const [, address] of withoutScripts(text).matchAll(/\s(?:href|src|data-drawings)="([^"]*)"/g)) checkAddress(file, address!.replaceAll('&amp;', '&'));
   const picture = /property="og:image" content="https?:\/\/[^/]+([^"]+)"/.exec(text)?.[1];
   if (picture) checkAddress(file, picture);
 }
