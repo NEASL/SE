@@ -56,7 +56,7 @@
 ## Later
 
 ### Engineering mindset (ideas from an agent, delete what you do not want)
-- [ ] How to find the cause of a bug, not only the symptom → find-the-cause
+- [x] How to find the cause of a bug, not only the symptom → find-the-cause
 - [ ] How to read code that I did not write → read-code
 - [ ] Git: small changes and clean commits → small-commits
 - [ ] Code review: how to give it and how to take it → code-review

@@ -44,6 +44,12 @@
   meaning: The way a browser chooses when two CSS rules want different things for the same element. First it asks who wrote the rule, then how exact it is, and then which one comes later.
   topic: html-and-css
 
+- id: cause
+  name: Cause
+  also: [root cause]
+  meaning: The place where a right value becomes a wrong one for the first time. A repair there stops the bug, and not only what you see of it.
+  topic: find-the-cause
+
 - id: collection
   name: Collection
   also: [Postman collection]
@@ -230,6 +236,11 @@
   meaning: A store for images or packages on the network. One machine sends something there, and other machines get it from there.
   topic: images-and-registries
 
+- id: reproduce
+  name: Reproduce
+  meaning: To make a bug happen again on purpose, every time, with one small command. Then you can test an idea in seconds.
+  topic: find-the-cause
+
 - id: root
   name: Root
   also: [superuser]
@@ -274,11 +285,22 @@
   also: [SIGTERM, SIGKILL]
   meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
 
+- id: stack-trace
+  name: Stack trace
+  also: [traceback]
+  meaning: The part of an error that lists the lines of code on the way to it. It shows where the program noticed the problem, and that is often not the cause.
+  topic: find-the-cause
+
 - id: status-code
   name: Status code
   also: [HTTP status, "404"]
   meaning: The number at the start of every HTTP answer. With 2 in front it worked, with 4 the request is wrong, and with 5 the server has a problem.
   topic: http-and-apis
+
+- id: symptom
+  name: Symptom
+  meaning: What somebody sees of a bug, like an error or a wrong number. Many different causes can have the same symptom.
+  topic: find-the-cause
 
 - id: terminal
   name: Terminal

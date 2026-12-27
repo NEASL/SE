@@ -211,14 +211,19 @@
   area: mindset
   level: 1
   track: later
-  status: coming
+  status: ready
   origin: inbox
-  needs: []
+  needs: [http-and-apis]
   related:
+    - to: terminal
+      word: begins with
+      why: Three commands on the log tell you what fails and since when
     - to: read-code
       word: leads to
       why: To find a cause, you often read code from someone else
   place: [460, 1070]
+  checked: 2026-12
+  added: 2026-12-27
 
 - id: on-prem
   title: On-prem

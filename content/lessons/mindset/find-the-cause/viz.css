@@ -1,0 +1,10 @@
+/* "See it" of the lesson about bugs: the way of an order, step by step.
+   The coloured line shows where the first wrong value can still be. With every look, it gets shorter. */
+
+.v-way { display: grid; }
+.v-step { display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 0 var(--space-12); width: 100%; min-height: var(--size-tap); padding: var(--space-8) var(--space-12); border-bottom: var(--line-thin) solid var(--rule); border-left: var(--line-accent) solid var(--rule); color: var(--muted); font: inherit; line-height: 1.4; text-align: left; }
+.v-possible { border-left-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.v-possible .v-does { font-weight: var(--strong); }
+.v-possible .v-says { color: var(--accent); }
+.v-wrong .v-says { color: var(--warn); }
+.v-value { grid-column: 1 / -1; font-family: var(--code-font); overflow-wrap: anywhere; }
