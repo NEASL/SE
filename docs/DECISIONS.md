@@ -160,14 +160,14 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** One file, `scripts/lesson-form.ts`, says what each of the 11 parts must have. It makes the empty lesson, and the build compares every lesson with it. Since 24 December 2026.
 - **Why:** The reader always knows where to look, and that saves energy for the topic. Every run starts without a memory, so a rule in words slowly changes. A rule in the build does not.
 - **What else:** Only describe the form in `docs/LESSONS.md`. Then lesson 40 looks different from lesson 1, and nobody notices when it began.
-- **Changed on 27 December 2026:** Part 4 also has "One level deeper", with a proof and a guess. All lessons got it on the same day.
+- **Changed on 27 December 2026:** Part 4 also has "One level deeper", with a proof and a guess. The older lessons got it too.
 
-### Three lessons are the examples
+### A few lessons are the examples
 
-- **What:** `docs/LESSONS.md` names Docker, the terminal and the .zshrc file, with what each one shows. A writer reads the model, and then only the one that is closest. Since 24 December 2026.
+- **What:** `docs/LESSONS.md` names a few lessons, and what each one shows. A writer reads the model, and then only the one that is closest. Since 24 December 2026.
 - **Why:** The form says which parts a lesson has. It cannot say what makes a part good, so that needs real examples. And reading all lessons before each new one costs more with every lesson.
 - **What else:** Learn from the newest lesson each time. Then a weak lesson makes the next one weak too.
-- **Changed on 27 December 2026:** The model is the terminal now, because it has the new depth. The list is in "Lessons to learn from".
+- **Changed on 27 December 2026:** The model is the terminal now, because it has the new depth. The others show a way of thinking, a choice, a rule and a tool.
 
 ### Lessons go one level deeper
 
@@ -208,7 +208,7 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 ### Lima and Nexus belong to Tools
 
 - **What:** Both are in the area "Tools and workflow", not in "Containers".
-- **Why:** Lima runs any small Linux machine. Nexus stores packages of every kind. Lines on the map show how they work with containers.
+- **Why:** Lima runs any small virtual machine with Linux. Nexus stores packages of every kind. Lines on the map show how they work with containers.
 - **What else:** Put them into "Containers", because many people meet them there first.
 
 ### JWT comes after HTTP

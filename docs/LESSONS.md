@@ -9,9 +9,12 @@ Read the first one once in a session. Then take the lesson that is closest to yo
 | Lesson | Its "See it" | What else it shows |
 |---|---|---|
 | `tools/terminal` | Type it: the reader types any line, and a very small shell works it out | The model for all 11 parts. One real problem goes through the whole lesson |
-| `containers/docker` | Build it: every tap builds on the one before | A big tool with one clear picture, and a second drawing to play with in the text |
+| `mindset/find-the-cause` | Find it: eight bugs, and a chain of values to look into | How to teach a way of thinking: with facts, one experiment, and a small program as the proof |
+| `foundations/vm-or-container` | Break it: one kernel stops, and the reader counts what is gone | How to teach a choice between two good things, with numbers that we measured |
+| `foundations/http-and-apis` | Type it: one request, line by line through the service and back | A second drawing in "Think like a senior", where the reader loses an answer |
+| `containers/docker` | Build it: every tap builds on the one before | A tool with one clear picture, a sequence for "what happens after this command", and a drawing that calculates |
 
-Take the pattern, not the words. Both have a small surprise in "See it". Their nuance is something that you can see for yourself, with one command. And in "Decide", both ways sound good at first.
+Take the pattern, not the words. Each of them has a small surprise in "See it". Their nuance is something that you can see for yourself, with one command or one tap. And in "Decide", both ways sound good at first.
 
 ## The reader
 

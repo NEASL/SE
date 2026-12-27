@@ -70,12 +70,12 @@ These ways to play worked well. Another way is fine, and its name is one or two 
 | Name | Good for | Example |
 |---|---|---|
 | Type it | A rule that turns one text into another | What the shell makes of your line, in `tools/terminal` |
-| Find it | A way to search or to decide | The first wrong step in a chain, with few looks |
-| Switch | With and without, this or that | The same line in a new window and in a script |
-| Slider | Cause and effect, more and less | A wider screen, more copies, a later day |
+| Find it | A way to search or to decide | The first wrong step in a chain, with few looks, in `mindset/find-the-cause` |
+| Switch | With and without, this or that | The same line in a new window and in a script, in `tools/zshrc` |
+| Slider | Cause and effect, more and less | A later day, and another version arrives, in `tools/npm` |
 | Build it | Parts that fit together | From your code to a running container, in `containers/docker` |
-| Break it | What goes wrong, and how it heals | Lose the answer, and send the request again |
-| Steps | Things that happen in order | A request and its answer, forward and back |
+| Break it | What goes wrong, and how it heals | Stop one kernel and count what is gone, in `foundations/vm-or-container` |
+| Steps | Things that happen in order | What `docker run` does, forward and back, in `containers/docker` |
 
 ### What always holds
 
