@@ -162,7 +162,19 @@ export function readAreas(problems: Problems): Area[] {
 
 /** Two topics on the map stay at least this far from each other, so a finger can choose one. */
 const LEAST_ROOM = 80;
+/** And a line stays this far from every topic that it does not connect. Nearer than that, it looks like a line to this topic. */
+const LEAST_ROOM_FOR_A_LINE = 12;
 const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'place', 'checked', 'added', 'viewed'];
+
+const NOWHERE: Topic['place'] = [NaN, NaN]; // a topic without a place gets its own message
+
+/** How near the line between two topics comes to a third one. */
+function distanceToLine({ place: [x, y] = NOWHERE }: Topic, { place: [x1, y1] = NOWHERE }: Topic, { place: [x2, y2] = NOWHERE }: Topic): number {
+  const [right, down] = [x2 - x1, y2 - y1];
+  const at = ((x - x1) * right + (y - y1) * down) / (right ** 2 + down ** 2); // 0 is the start of the line, and 1 its end
+  const nearest = Math.min(1, Math.max(0, at));
+  return Math.hypot(x - x1 - nearest * right, y - y1 - nearest * down);
+}
 
 export function readTopics(areas: Area[], problems: Problems): Topic[] {
   const { yaml, items: topics } = readItems<Topic>('content/topics.yml', problems);
@@ -213,6 +225,11 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
     if (!Number.isFinite(x) || !Number.isFinite(y)) wrong(['place'], `"${topic.id}" needs a place on the map, like [420, 180].`);
     const tooClose = topics.slice(0, index).find((other) => Math.hypot(other.place?.[0] - x!, other.place?.[1] - y!) < LEAST_ROOM);
     if (tooClose) wrong(['place'], `on the map, "${topic.id}" is too close to "${tooClose.id}". Keep at least ${LEAST_ROOM} between them.`);
+    for (const id of [...topic.needs, ...topic.related.map((link) => link.to)]) {
+      const end = topics.find((other) => other.id === id);
+      const inTheWay = end && topics.find((other) => other !== topic && other !== end && distanceToLine(other, topic, end) < LEAST_ROOM_FOR_A_LINE);
+      if (inTheWay) wrong(['place'], `on the map, the line between "${topic.id}" and "${id}" runs through "${inTheWay.id}". Move one of the three by 20 or 30, and best the newest one.`);
+    }
 
     if (topic.status === 'ready') {
       const folder = `content/lessons/${topic.area}/${topic.id}`;

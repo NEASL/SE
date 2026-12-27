@@ -268,7 +268,7 @@
   status: coming
   origin: bridge
   needs: [terminal]
-  place: [220, 710]
+  place: [200, 710]
 
 - id: state-management
   title: State management
