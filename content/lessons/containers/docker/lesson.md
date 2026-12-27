@@ -52,9 +52,11 @@ Version 1 of the order service is running. Now you change the code. How does the
 3. **The image travels.** You send it to a [registry](term:registry), a store for images. The server gets it from there, but only the layers that it does not have yet. Nobody has to install Node.js on the server.
 4. **Docker starts a container.** It puts one thin, empty layer on top of the image, for the files that the app writes. Then it starts your program, as a normal [process](term:process) with walls around it.
 
-::drawing layers
+This is the last step on the server. Play it once. Then go back, and look at what is copied and what is shared:
 
-From the inside, this looks like a computer of its own. But the small Linux in the image is only a set of files and tools. The [kernel](term:kernel) is not in there, as you saw in the lesson [VM or container](topic:vm-or-container).
+::drawing run
+
+From the inside, a container looks like a computer of its own. But the small Linux in the image is only a set of files and tools. The [kernel](term:kernel) is not in there, as you saw in the lesson [VM or container](topic:vm-or-container).
 
 ::: simplified
 Our container needs a Linux kernel, but macOS and Windows have a different one. So on those computers, Docker runs a small virtual machine with Linux in the background. The lesson [Docker on Mac](topic:docker-on-mac) opens that box.
@@ -386,7 +388,7 @@ Then read the first line of the Dockerfile. `node:26-slim` stays on Node.js 26 a
 
 ### Comes after
 
-- [Docker on Mac](topic:docker-on-mac): It opens the small Linux machine that runs your containers on a Mac.
+- [Docker on Mac](topic:docker-on-mac): It opens the virtual machine that runs your containers on a Mac.
 - [Alpine](topic:alpine): It is a very small Linux to start your images from.
 - [Images and registries](topic:images-and-registries): It follows an image from your laptop to the server.
 - [Docker in Docker](topic:docker-in-docker): It explains when a container should start other containers, and what that risks.

@@ -3,10 +3,11 @@
 // The idea of "See it": a change in your code reaches a running container only through
 // a new image and a new container. Nothing in this chain updates by itself.
 //
+// "How it works" plays docker run, step by step.
 // "One level deeper" has a small copy of the build: which lines of the Dockerfile are new after a change?
 
-import { html } from '../../../../site/html.ts';
-import { arrow, box, column, figure, group, part, parts, row, seeIt, stack } from '../../../../site/viz/kit.ts';
+import { html, type Html } from '../../../../site/html.ts';
+import { arrow, box, column, group, part, parts, row, seeIt, sequence } from '../../../../site/viz/kit.ts';
 
 // --- See it: from your code to a container -----------------------------------
 
@@ -205,27 +206,79 @@ const cache = seeIt<{ change: Change; order: Order }>({
   ],
 });
 
+// --- How it works: docker run, step by step ----------------------------------
+
+type Place = 'empty' | 'layer' | 'runs' | 'gone';
+
+/** One moment on the server. "now" is the one thing that happens in this step. */
+type Moment = { hasImage: boolean; a: Place; b: Place; now?: 'image' | 'layer' | 'program' | 'second' };
+
+/** The three groups of layers in our image, with the newest on top. */
+const LAYERS = ['Your code', 'Packages', 'Node.js and a small Linux'];
+
+/** An empty place has the same boxes inside, so nothing moves when they get filled. */
+function drawContainer(name: string, place: Place, now?: 'layer' | 'program' | 'all'): Html {
+  const empty = (label: string): Html => box({ label, look: 'dashed' });
+  if (place === 'empty') return box({ label: name, look: 'dashed', inside: [empty('program'), empty('layer')] });
+  if (place === 'gone') return box({ label: name, look: 'dashed', inside: [box({ label: 'stopped', look: 'now' }), box({ label: 'deleted', look: 'now' })] });
+  const program = place === 'runs' ? box({ label: 'server.js', look: now === 'program' || now === 'all' ? 'now' : 'quiet' }) : empty('program');
+  return box({ label: name, inside: [program, box({ label: 'its layer', look: now === 'layer' || now === 'all' ? 'now' : 'quiet' })] });
+}
+
+const drawServer = ({ hasImage, a, b, now }: Moment): Html =>
+  parts(
+    part(
+      'The containers on the server',
+      row(
+        drawContainer('Container A', a, now === 'layer' || now === 'program' ? now : undefined),
+        drawContainer('Container B', b, now === 'second' ? 'all' : undefined),
+      ),
+    ),
+    part(
+      'The images on the server',
+      hasImage
+        ? box({ label: 'order-service:1', note: 'read only', look: now === 'image' ? 'now' : 'topic', key: 'image', from: 'registry', inside: LAYERS.map((label) => box({ label })) })
+        : box({ label: 'order-service:1', note: 'not there yet', look: 'now', inside: LAYERS.map((label) => box({ label, look: 'dashed' })) }),
+    ),
+    part('The registry', box({ label: 'order-service:1', key: 'registry' })),
+  );
+
+const run = sequence({
+  title: 'What docker run does',
+  steps: [
+    {
+      name: 'Docker looks for the image',
+      drawing: drawServer({ hasImage: false, a: 'empty', b: 'empty' }),
+      words: 'You type docker run on the server. The image is not there yet, so Docker asks the registry for it.',
+    },
+    {
+      name: 'The layers arrive',
+      drawing: drawServer({ hasImage: true, a: 'empty', b: 'empty', now: 'image' }),
+      words: 'Docker downloads the layers that the server does not have. For the next container, it can leave out this step.',
+    },
+    {
+      name: 'One empty layer on top',
+      drawing: drawServer({ hasImage: true, a: 'layer', b: 'empty', now: 'layer' }),
+      words: 'Nobody may write into the image. So container A gets an empty layer of its own, for every file that the app writes.',
+    },
+    {
+      name: 'Your program starts',
+      drawing: drawServer({ hasImage: true, a: 'runs', b: 'empty', now: 'program' }),
+      words: 'Linux starts node server.js as a normal process, with walls around it. It sees the files of the image and of its own layer, and no others.',
+    },
+    {
+      name: 'You start a second container',
+      drawing: drawServer({ hasImage: true, a: 'runs', b: 'runs', now: 'second' }),
+      words: 'The image is there already, so this took 0.2 seconds on our server. Both containers read the same layers, and nothing is copied.',
+    },
+    {
+      name: 'You remove container A',
+      drawing: drawServer({ hasImage: true, a: 'gone', b: 'runs' }),
+      words: 'docker rm also deletes the layer of A, with every file in it. The image and container B do not notice it.',
+    },
+  ],
+});
+
 // --- The drawings in the text ------------------------------------------------
 
-export const drawings = {
-  cache,
-
-  /** How it works: two containers share one image and one kernel. */
-  layers: () =>
-    figure(
-      stack(
-        row(
-          box({ label: 'Container A', inside: box({ label: 'Its own thin layer', look: 'now' }) }),
-          box({ label: 'Container B', inside: box({ label: 'Its own thin layer', look: 'now' }) }),
-        ),
-        box({
-          label: 'Image order-service:1',
-          note: 'read only, both containers share it',
-          look: 'topic',
-          inside: [box({ label: 'Your code' }), box({ label: 'Packages' }), box({ label: 'Node.js and a small Linux', note: 'the base image' })],
-        }),
-        box({ label: 'Linux kernel of the host', note: 'every container uses the same one' }),
-      ),
-      'Two containers start from one image and share its layers. Each container has one thin layer of its own on top. There is one kernel for all of them.',
-    ),
-};
+export const drawings = { run, cache };
