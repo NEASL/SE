@@ -315,9 +315,9 @@ const order = (guest: Guest, drink: string): string[] => [...guest.orders, drink
 // The two drinks are real elements. So the real Tab key and the real Enter key work here too, or they do not.
 const drinkLook = (hasFocus: boolean): string => `v-button v-shop v-saddlebrown${hasFocus ? ' v-focus' : ''}`;
 
-/** A real button. On paper, the page has no buttons, so a picture of it stands in its place. */
+/** A real button. */
 const drawButton = (drink: string, hasFocus: boolean): Html =>
-  html`<button class="${drinkLook(hasFocus)}" type="button" data-tap="order" data-value="${drink.toLowerCase()}">${drink}</button><span class="${drinkLook(false)} v-paper" aria-hidden="true">${drink}</span>`;
+  html`<button class="${drinkLook(hasFocus)}" type="button" data-tap="order" data-value="${drink.toLowerCase()}">${drink}</button>`;
 
 const drawTea = ({ way, at, orders }: Guest): Html => {
   if (way === 'button') return drawButton('Tea', at === 'tea');

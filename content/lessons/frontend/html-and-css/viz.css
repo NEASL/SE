@@ -39,7 +39,6 @@
 
 .v-drinks { display: flex; flex-wrap: wrap; gap: var(--space-16); padding: var(--space-8) 0; }
 .v-drinks .v-button { display: grid; place-items: center; min-width: 6em; min-height: var(--size-tap); margin: 0; cursor: pointer; }
-.v-drinks .v-paper { display: none; }
 .v-focus { outline: var(--line-accent) solid var(--accent); outline-offset: var(--line-focus-gap); }
 .v-drinks:focus-within .v-focus { outline-style: none; }
 .v-drinks .v-button:focus-visible { outline: var(--line-accent) solid var(--accent); outline-offset: var(--line-focus-gap); }
@@ -54,9 +53,4 @@
   .v-two { grid-template-columns: 1fr 1fr; }
   .v-rules { grid-template-columns: 1fr repeat(3, auto); }
   .v-rule-text { grid-column: auto; }
-}
-
-@media print {
-  .v-drinks button.v-button { display: none; }
-  .v-drinks .v-paper { display: grid; }
 }
