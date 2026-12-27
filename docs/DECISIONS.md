@@ -160,12 +160,32 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** One file, `scripts/lesson-form.ts`, says what each of the 11 parts must have. It makes the empty lesson, and the build compares every lesson with it. Since 24 December 2026.
 - **Why:** The reader always knows where to look, and that saves energy for the topic. Every run starts without a memory, so a rule in words slowly changes. A rule in the build does not.
 - **What else:** Only describe the form in `docs/LESSONS.md`. Then lesson 40 looks different from lesson 1, and nobody notices when it began.
+- **Changed on 27 December 2026:** Part 4 also has "One level deeper", with a proof and a guess. All lessons got it on the same day.
 
 ### Three lessons are the examples
 
 - **What:** `docs/LESSONS.md` names Docker, the terminal and the .zshrc file, with what each one shows. A writer reads the model, and then only the one that is closest. Since 24 December 2026.
 - **Why:** The form says which parts a lesson has. It cannot say what makes a part good, so that needs real examples. And reading all lessons before each new one costs more with every lesson.
 - **What else:** Learn from the newest lesson each time. Then a weak lesson makes the next one weak too.
+- **Changed on 27 December 2026:** The model is the terminal now, because it has the new depth. The list is in "Lessons to learn from".
+
+### Lessons go one level deeper
+
+- **What:** The owner said that the lessons begin well, but stay a bit too shallow. So every lesson has "One level deeper": how it really does that, with a proof. A lesson may take 15 minutes. Since 27 December 2026.
+- **Why:** The reader can program already. A rule that you only know works until something unusual happens. With the mechanism behind it, you can work out the answer yourself.
+- **What else:** A second, harder lesson for each topic. Then the first ones stay shallow, and the depth waits until nobody comes back.
+
+### Software explains software
+
+- **What:** No lesson explains an idea with a cafe, a kitchen or a machine. It shows the real file, request, log or number, and compares only with things from daily work, like a function call or a table. The owner asked for it. Since 27 December 2026.
+- **Why:** The reader must translate every comparison back, and it breaks at the place where the topic gets interesting. A real log also trains the eyes for the real work.
+- **What else:** One comparison in each lesson, and then the real thing. That is what we had. It was nice to read, and too far away.
+
+### Drawings are free inside a few fixed rules
+
+- **What:** A drawing can calculate, take a typed text, have a slider, and bring its own styles. `docs/DESIGN.md` says what always holds. Everything else is the choice of the one who draws. The owner asked for it. Since 27 December 2026.
+- **Why:** A kit with only boxes and buttons made every idea look like boxes and buttons. The build plays with every drawing and tries strange texts, so more freedom does not mean more mistakes.
+- **What else:** A package for charts and animations. It is heavy, it looks the same on every site, and somebody must update it.
 
 ### Every fifth lesson is about the engineering mindset
 

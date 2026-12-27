@@ -1,33 +1,63 @@
 # What a good lesson is
 
-For everyone who writes or checks a lesson. The model is `content/lessons/containers/docker/`. The owner likes it as it is, so repair only real mistakes there. When this page and the model do not agree, ask the owner.
+For everyone who writes or checks a lesson. When this page and a lesson do not agree, the page is right. Repair the lesson, or ask the owner.
 
-## Three lessons to learn from
+## Lessons to learn from
 
-Read the model once in a session. Then take the lesson that is closest to yours, and read only what helps you, for example its `viz.ts`.
+Read the first one once in a session. Then take the lesson that is closest to yours, and read only what helps you, for example its `viz.ts`.
 
 | Lesson | Its "See it" | What else it shows |
 |---|---|---|
-| `containers/docker` | Build it: every tap builds on the one before | The model for all 11 parts, for a big tool with one clear picture |
-| `tools/terminal` | Steps: the reader plays what happens after Enter | A start from zero. The choice in part 11 is about a command of an agent |
-| `tools/zshrc` | Switch: one question, four places, and a guess before the first tap | A small topic that goes deep, right after the lesson that it needs. The practice cannot break the computer of the reader |
+| `tools/terminal` | Type it: the reader types any line, and a very small shell works it out | The model for all 11 parts. One real problem goes through the whole lesson |
+| `containers/docker` | Build it: every tap builds on the one before | A big tool with one clear picture, and a second drawing to play with in the text |
 
-Take the pattern, not the words. All three have a small surprise in "See it". Their nuance is something that you can see for yourself, in a real message or with one command. And in "Decide", both ways sound good at first.
+Take the pattern, not the words. Both have a small surprise in "See it". Their nuance is something that you can see for yourself, with one command. And in "Decide", both ways sound good at first.
 
 ## The reader
 
-A junior who has read every lesson before this one on the path, and nothing more. The reader is not a native speaker, and learns with the eyes and by trying.
-Too simple is boring. Too hard, and the reader stops. So build on known words, and give one stretch per lesson. That stretch is the nuance in part 7.
+Somebody who can program. Functions, loops, tables, a notebook, Python and a little SQL are no problem. New is everything around the code: programs that run all day for other people, and the networks, browsers, servers and teams around them.
+
+- Never explain a variable or a loop. Always explain a word of software engineering, like a port, a process or a release.
+- The reader knows every lesson before this one on the path, and nothing more.
+- The reader is not a native speaker, and learns with the eyes and by trying.
+- Too simple is boring. Too hard, and the reader stops. So begin simple, and then go deeper in every part.
 
 ## The way in
 
 Every lesson goes from simple to deep, always in this order:
 
-1. **The clean idea.** One sentence and one everyday comparison. No details, no exceptions.
-2. **The problem.** What hurts in the coffee shop without it.
+1. **The exact idea.** What is it, what goes in, and what comes out? Then one thing that the reader can see or run.
+2. **The problem.** What hurts in the app of the coffee shop without it, with the real message, log or number.
 3. **The older ways.** What people did before, and what was wrong with each.
 4. **Why this was the solution.** What it does in another way, and what that costs.
-5. **Layer by layer.** Each new idea needs only the ones before it. Deep details go into closed blocks.
+5. **How it works,** step by step. Each new idea needs only the ones before it.
+6. **One level deeper.** How it really does that, with a proof. After this, the reader can predict something new.
+7. **The nuance.** What most people miss, also people with experience.
+
+## Show the real thing
+
+The owner asked for this: a lesson explains software with software. A cafe or a machine as a comparison is too far away, because the reader must translate it back.
+
+1. **Use the real name.** A file is `package-lock.json`, and never "the receipt". The first time, one half sentence says what it is.
+2. **Show it.** Some lines of the file, the request, the log or the error teach more than a sentence about them. Take numbers that you measured.
+3. **Compare only with something that this reader has used:** a function call, a table, `pip`, a notebook, SQL, or an earlier lesson. One sentence, and then say where the two are different.
+4. **The coffee shop is an app,** with requests, data, logs and guests who wait. The examples come from it. It never explains an idea.
+5. **Let the reader guess first.** `::: guess` asks a question, and a tap opens the real answer. A guess that was wrong teaches the most.
+
+| Not like this | Like this |
+|---|---|
+| The shell is like a barista who hears your order | `grep 500 requests.log` means `grep("500", "requests.log")` |
+| The lock file is the receipt of your shopping | `package-lock.json` holds the exact version of all 65 packages. Three of its lines look like this |
+| The kitchen forgets your order | The process ended, and the list was only in its memory |
+
+## One level deeper
+
+Every lesson has this sub title at the end of "How it works". It opens the box that the first picture left closed.
+
+1. Take the question that a curious reader asks now. What does "starts a program" mean? Why is the second build faster? How does the browser choose between two rules?
+2. Answer it with the mechanism, and then prove it: a command and its real output, or a drawing that calculates.
+3. End with a guess about something that the lesson did not say yet. Can the reader find the answer with the new picture? Then the depth is right.
+4. More details than this go into closed blocks. Do they need another lesson first? Then leave them out.
 
 ## The 11 parts
 
@@ -37,11 +67,11 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 
 | Part | What is in it |
 |---|---|
-| 1. In short | One paragraph: the answer in 1 to 3 sentences, and one everyday comparison |
+| 1. In short | One paragraph of 2 to 4 sentences: the exact answer, and one real thing that you can see or run |
 | 2. The problem | What hurts, what people did before, why this was the solution, and the picture to keep |
-| 3. See it | One idea to play with. The reader changes something and sees what happens, or plays a sequence step by step, forward and back |
-| 4. How it works | What really happens, step by step, with at least one clear drawing |
-| 5. Example | The coffee shop gets one new piece. Real code that works, then "Try it in 15 minutes" |
+| 3. See it | One idea to play with. The reader asks the drawing a question, and it answers |
+| 4. How it works | What really happens, step by step, with at least one drawing. Then "One level deeper", with a proof and a guess |
+| 5. Example | The app of the coffee shop gets one new piece, or a real question gets its answer. Then "Try it in 15 minutes" |
 | 6. Common mistakes | 3 to 5. For each: what you see, why it happens, how to repair it |
 | 7. Think like a senior | One nuance that most people miss, then the six questions |
 | 8. You and the agent | What the agent can do, what you decide, and what you check |
@@ -49,7 +79,7 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 | 10. Take it with you | 3 lines to remember, then the sources and the versions |
 | 11. Two questions | Understand: does the main idea stand? Decide: a real situation with a choice |
 
-The signs for terms, links, drawings and closed blocks are at the top of `scripts/lesson-text.ts`. The model lesson uses all of them. A long command has no room in a table on a phone, so put it into a list. And in a block, a long line is cut off until the reader moves it. So the important word stands at the start, or in the text.
+The signs for terms, links, drawings, guesses and closed blocks are at the top of `scripts/lesson-text.ts`. The model lesson uses all of them. A long command has no room in a table on a phone, so put it into a list. And in a block, a long line is cut off until the reader moves it. So the important word stands at the start, or in the text.
 
 ## The reader decides, the agent types
 
@@ -69,17 +99,19 @@ This is the reason for the whole site. Every lesson trains one choice, and the c
 
 ## The story
 
-One small coffee shop app runs through all lessons. All examples come from it. Keep these facts the same:
+One small coffee shop app runs through all lessons. All examples come from it. It is a real app with real data, so it can fail, get slow and lose an order. Keep these facts the same:
 
 - **Menu page:** runs in the browser and shows the drinks. Its files are `index.html` and `menu.css`, in the folder `menu-page`. Every order button has the class `order`.
-- **The drinks:** espresso, latte, cappuccino and tea.
-- **Kitchen screen:** shows the orders in the kitchen, on a tablet. Its files are `index.html` and `kitchen.css`, in the folder `kitchen-screen`. It uses Bootstrap, with brown buttons.
+- **The drinks:** espresso 2.20, cappuccino 3.20, latte 3.50 and tea 2.80. In code, a price is a whole number of cents, like `350`.
+- **Kitchen screen:** asks for the orders again and again, and shows them on a tablet. Its files are `index.html` and `kitchen.css`, in the folder `kitchen-screen`. It uses Bootstrap, with brown buttons.
 - **Order service:** Node.js with Express, in the folder `order-service`. It starts with `server.js`, uses `import`, and listens on port 3000. `npm start` starts it too.
-- **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one.
+- **Its requests:** `GET /orders` gives all orders. `POST /orders` with `{"drink":"latte"}` makes one, and the answer is `{"id":1,"drink":"latte"}`.
+- **Its log:** the file `requests.log` in the folder `coffee-shop`. Every request is one line with the time, the method, the path, the status and the duration: `09:40 POST /orders 500 31ms`.
+- **Its versions:** version 1 takes orders. Version 2 also looks up the price in `menu.json`. It goes online one morning at 09:40, and from then on every new order fails. `tools/terminal` finds out what fails and since when. `mindset/find-the-cause` finds out why: in `menu.json` the drink is `Latte`, and the page sends `latte`.
 - **Its saved requests** are the Postman collection `Coffee shop`, as files in `postman/collections`. The address is the variable `base_url`.
 - **Its image** is `order-service:1`, and then `:2`. Its container is `orders`.
-- **Before the database:** the file `orders.txt` in the folder `coffee-shop` holds the drinks of the day, one on each line. The script `evening.sh` counts them for the owner of the shop.
-- **Stamp card:** ten coffees, and the tenth is free. So 10 coffees, pay 9. The function `coffeesToPay` is in `stamps.js`.
+- **The daily report:** the script `report.sh` counts the requests and the errors in `requests.log`. A timer starts it every morning at 06:00.
+- **The monthly report:** the function `revenueOf(orders, month)` in `revenue.js` adds up the cents of one month. For this, an order also has `cents` and `at`: `{"id":7,"drink":"latte","cents":350,"at":"2026-12-31T16:05:00"}`.
 - **Database:** keeps the orders. The first lesson that needs it chooses which one, and writes it here.
 - **People:** guests, a colleague, the owner of the shop. They never have names.
 
@@ -88,7 +120,7 @@ Each lesson adds or improves one piece. Did a fact change? Change it here too.
 ## Rules
 
 1. **One big idea.** Two big ideas are two lessons.
-2. **Short.** 8 to 12 minutes of reading, without the closed blocks. The build stops when it is longer.
+2. **As long as the idea needs.** 10 to 15 minutes of reading, without the closed blocks. The build stops when it is longer. Then take out what repeats, and not the depth.
 3. **At most five new terms.** Each one is explained the first time, and is in `content/terms.yml` with this lesson as its `topic`. A word that belongs to another lesson gets a link.
 4. **Honest.** Is something simpler here than in real life? A `::: simplified` box says so.
 5. **Real.** Code and commands really work: on a new computer, in the order of the text, and when you paste a whole block at once. The output is real too. Try each block in a real terminal, because a shell reads a pasted block as one piece.

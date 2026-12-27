@@ -34,11 +34,12 @@ Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as fa
 1. Is this still the shortest way to think like a senior? Which topic helps least?
 2. Does each lesson use only ideas that came before it?
 3. Do the choices of the reader get bigger over time? Compare them with the three steps in `docs/LESSONS.md`.
-4. Is one topic too big for one lesson, or are two topics really one?
+4. Do the lessons stay deep and real? Compare "One level deeper" and the example of the newest lesson with the model lesson.
+5. Is one topic too big for one lesson, or are two topics really one?
 
 Write at most three lines in the report, for the teacher or the owner. Never take a topic away yourself.
 
-**A fresh look.** Read one lesson from top to bottom, as a reader who does not know the topic. Look for a term that comes before its explanation, a sentence that you read twice, a wrong mark, or a slow page. Improve one thing, or change nothing.
+**A fresh look.** Read one lesson from top to bottom, as a reader who does not know the topic. Look for a term that comes before its explanation, and for a sentence that you read twice. Look also for a comparison that is too far away, a wrong mark, or a slow page. Improve one thing, or change nothing.
 
 **A long log.** `docs/LOG.md` keeps the last 60 entries. Move the older ones to `docs/log/<year>.md`, word for word. `todo` reads them there too, so it knows when something happened last.
 

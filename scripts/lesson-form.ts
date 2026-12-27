@@ -94,14 +94,14 @@ const connections = Object.values(CONNECTIONS);
 
 const FORM: Record<PartId, Part> = {
   'in-short': {
-    empty: `<!-- The answer in one to three sentences, and one everyday comparison. A beginner understands it in 30 seconds. -->`,
+    empty: `<!-- What it is, what goes in and what comes out. Then one thing that the reader can see or run, with its real name. -->`,
     rules: [
-      ['be one paragraph of 2 to 4 sentences: the answer, and one everyday comparison', ({ text }) => isParagraph(text) && isBetween(2, 4, countSentences(text))],
+      ['be one paragraph of 2 to 4 sentences: the exact answer, and one real thing that you can see or run', ({ text }) => isParagraph(text) && isBetween(2, 4, countSentences(text))],
     ],
   },
 
   'the-problem': {
-    empty: `<!-- What hurts without it, in the coffee shop. A small drawing helps: ::drawing name -->
+    empty: `<!-- What hurts without it, in the app of the coffee shop. Show the real thing: a message, a log, a number. -->
 
 ### ${S['what-people-did-before']}
 
@@ -129,14 +129,25 @@ ${PICTURE}:
   },
 
   'how-it-works': {
-    empty: `<!-- What really happens, step by step, with one clear drawing: ::drawing name. Deep details go into "::: closed Title" blocks. -->`,
+    empty: `<!-- What really happens, step by step, with one clear drawing: ::drawing name. It can also be one to play with. -->
+
+### ${S['one-level-deeper']}
+
+<!-- How it really does that, under the first picture. Then the proof: a command and its real output, or a drawing. -->
+
+::: guess <!-- A question about something new that the reader can answer now, like "What does this line print?" -->
+<!-- The real answer, and why. -->
+:::`,
     rules: [
       ['have at least one drawing that is not in a closed block, like "::drawing layers"', ({ text }) => /^::drawing /m.test(withoutClosedBlocks(text))],
+      [`end with "### ${S['one-level-deeper']}"`, ({ sections }) => sections.at(-1)?.title === S['one-level-deeper']],
+      [`give a proof under "${S['one-level-deeper']}": a box with a command and its output, or a drawing`, ({ under }) => /^(?:```|::drawing )/m.test(withoutClosedBlocks(under(S['one-level-deeper'])))],
+      ['let the reader guess at least once, with a block "::: guess A question?"', ({ text }) => /^::: guess \S.*\?$/m.test(text)],
     ],
   },
 
   example: {
-    empty: `<!-- The coffee shop app gets one new piece: real code or commands that you ran yourself. -->
+    empty: `<!-- The app of the coffee shop gets one new piece, or a question gets its answer. Real code, data or logs that you ran yourself. -->
 
 ${TRY}
 <!-- Small steps that work on a new computer, and how to clean up at the end. -->
@@ -262,7 +273,11 @@ export const EMPTY_LESSON = `${PARTS.map(({ id, title }) => `## ${title}\n\n${FO
 export const EMPTY_VIZ = `// The drawings of this lesson. All parts are in site/viz/kit.ts.
 //
 // The idea of "See it": <one sentence>
-// <choose: "seeIt" when the reader changes something, or "sequence" when things happen one after the other, like in content/lessons/tools/terminal/viz.ts>
+// <the question that the reader can ask the drawing, like "what happens when I type another line?">
+//
+// Show the real thing: real text, a real small page, real numbers. Better than five answers that you wrote
+// is a small model of the thing, so the reader can try an own idea. See "Drawings" in docs/DESIGN.md.
+// <the controls: a tap, a choice, a slider, a field to type in, or boxes to tap. Do things happen one after the other? Then use "sequence">
 
 import { arrow, box, figure, flow, seeIt } from '../../../../site/viz/kit.ts';
 
@@ -280,7 +295,7 @@ export default seeIt<State>({
   ],
 });
 
-/** Still drawings for the text. "::drawing steps" in lesson.md shows this one. */
+/** Drawings for the text. "::drawing steps" in lesson.md shows this one. A seeIt or a sequence works here too. */
 export const drawings = {
   steps: () => figure(flow(box({ label: '<first>' }), arrow(), box({ label: '<then>' })), '<one or two sentences that say the same>'),
 };
@@ -307,8 +322,11 @@ export function sequenceProblems({ steps }: Sequence): string[] {
   return problems;
 }
 
+/** These lessons get "One level deeper" next. Until then, only their old rules count. Take a name out when its lesson is ready. */
+const NEXT: readonly string[] = ['docker', 'npm', 'html-and-css', 'http-and-apis', 'work-with-agents', 'postman', 'bootstrap', 'zshrc'];
+
 /** Compares lesson.md with the form. Returns everything that is different, in words. */
-export function lessonProblems(text: string): string[] {
+export function lessonProblems(text: string, lesson: string): string[] {
   const { before, sections } = cutAt('##', text);
   if (before !== '') return [`the first line must be "## ${PARTS[0].title}", but there is a text before it. The page writes the title by itself.`];
 
@@ -325,6 +343,7 @@ export function lessonProblems(text: string): string[] {
     if (body === '') return [`the part "${title}" is empty.`];
     const pieces = cutAt('###', body);
     const under = (name: string) => pieces.sections.find((section) => section.title === name)?.body ?? '';
-    return FORM[id].rules.filter(([, isTrue]) => !isTrue({ ...pieces, text: body, under })).map(([must]) => `"${title}" must ${must}.`);
+    const rules = id === 'how-it-works' && NEXT.includes(lesson) ? FORM[id].rules.slice(0, 1) : FORM[id].rules;
+    return rules.filter(([, isTrue]) => !isTrue({ ...pieces, text: body, under })).map(([must]) => `"${title}" must ${must}.`);
   });
 }

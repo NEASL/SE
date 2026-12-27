@@ -84,7 +84,7 @@ const readLesson = async (topic: Topic): Promise<Lesson | undefined> => {
   const folder = `content/lessons/${topic.area}/${topic.id}`;
   const [file, vizFile] = [`${folder}/lesson.md`, `${folder}/viz.ts`];
   const markdown = readFileSync(file, 'utf8');
-  const wrong = lessonProblems(markdown);
+  const wrong = lessonProblems(markdown, topic.id);
   const wrongInViz = vizProblems(readFileSync(vizFile, 'utf8'));
   for (const problem of wrong) problems.add(file, undefined, problem);
   for (const problem of wrongInViz) problems.add(vizFile, undefined, problem);

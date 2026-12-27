@@ -47,7 +47,44 @@ The shape says Now or Later, and the colour says the area. The word is always ne
 
 ## Drawings
 
-All drawings use the parts in `site/viz/kit.ts`, so they look like one family.
+A drawing is good when the reader understands more after one minute of playing than after one page of text. How you get there is your choice.
+
+### Show the real thing
+
+1. **Not a box with a sentence about it.** A box that says "the button is still blue" teaches less than a blue button. Show the real line, the real request, the real small page, the real number.
+2. **Let it calculate.** A small model of the thing is better than five answers that you wrote. Then the reader can ask an own question: another line, another version, another width. Compare your model with the real program, line by line.
+3. **Show the whole way at once** when it fits. The reader changes one thing at the top, and sees at the bottom what it does.
+4. **Leave out what does not help.** One idea per drawing, also when it calculates a lot.
+
+### What you can use
+
+The kit in `site/viz/kit.ts` has the parts that many drawings need, so they look like one family. It is a start and not a limit.
+
+- **Parts:** boxes, arrows, layers, real text line by line, small tables, bars, and the window of a browser.
+- **Controls:** a button, a switch, a choice, a slider, a field to type in, and boxes in the drawing that you can tap on.
+- **Something else?** Write it in the `viz.ts` of the lesson as HTML or SVG, with its look in a file `viz.css` next to it. When a second lesson needs it, it moves into the kit.
+- **More than one:** `::drawing name` in the text can also show a drawing to play with. One in "See it" and one more in the text is often enough.
+
+These ways to play worked well. Another way is fine, and its name is one or two words at the top of the box:
+
+| Name | Good for | Example |
+|---|---|---|
+| Type it | A rule that turns one text into another | What the shell makes of your line, in `tools/terminal` |
+| Find it | A way to search or to decide | The first wrong step in a chain, with few looks |
+| Switch | With and without, this or that | The same line in a new window and in a script |
+| Slider | Cause and effect, more and less | A wider screen, more copies, a later day |
+| Build it | Parts that fit together | From your code to a running container, in `containers/docker` |
+| Break it | What goes wrong, and how it heals | Lose the answer, and send the request again |
+| Steps | Things that happen in order | A request and its answer, forward and back |
+
+### What always holds
+
+1. It already says something before the first tap, also without JavaScript and on paper.
+2. "Start again" is there. Every control answers, in every order. The build tries them all.
+3. One to three short sentences under the drawing say what happened, and why.
+4. Everything works with a finger and with the keyboard, on a screen of 320 px. Text has at least 13 px, and nothing is cut off.
+5. Colours, sizes and fonts come from `design/tokens.yml`. Nothing comes from another server.
+6. Does the device ask for less motion? Then the drawing changes without movement.
 
 | Shape | Meaning |
 |---|---|
@@ -56,38 +93,19 @@ All drawings use the parts in `site/viz/kit.ts`, so they look like one family.
 | Solid arrow | Data or a request moves this way |
 | Dashed line | Optional, empty, or "instead of" |
 | Area colour | The topic of this lesson. Everything else is grey |
-| Accent colour | The one thing to look at right now |
-
-"See it" is always one of six kinds:
-
-| Kind | Good for | Example |
-|---|---|---|
-| Steps | Things that happen in order | What happens after you press Enter, in `tools/terminal` |
-| Switch | With and without, this or that | Who knows a new line in your settings, in `tools/zshrc` |
-| Layers | Things inside things | Open an image, layer by layer |
-| Slider | Cause and effect | More guests, more copies of the order service |
-| Build it | Parts that fit together | From your code to a running container, in `containers/docker` |
-| Break it | What goes wrong, and how it heals | Stop one copy, and see a new one start |
-
-1. One idea per drawing. It already says something before the first tap.
-2. "Start again" is always there. Every button always answers, also in a strange order.
-3. One or two sentences under the drawing say the same in words.
-4. Text in a drawing has at least 13 px. No line covers it, and nothing is cut off at 320 px.
-5. Does the device ask for less motion? Then the drawing changes without movement.
+| Accent colour | The one thing to look at right now, or something to tap on |
+| Warning colour | An error, always together with its words |
 
 ### Steps: a sequence that the reader can play
 
-Does the idea live in an order, like "first this, then that"? Then it is a sequence. Does it live in a choice or a change? Then it is one of the other five kinds.
+Does the idea live in an order, like "first this, then that"? Then it can be a sequence. The page adds the buttons Back, Play, Next and Start again. So the reader watches it once, goes back to the hard step, and can soon play it in the head.
 
-The page adds the buttons Back, Play, Next and Start again. So the reader watches it once, goes back to the hard step, and can soon play it in the head.
-
-1. It has 3 to 7 steps. One thing happens in each step, and the name of the step says it: "The shell looks for the program".
+1. It has 3 to 7 steps. One thing happens in each step, and the name of the step says it: "The service writes the order down".
 2. The scene stays. Every thing keeps its place from the first step to the last, and an empty place is a dashed box.
 3. Only what happens now has the accent colour. What moves has a `key`, so it travels from its old place to the new one.
 4. The drawing shows what happens. The words say why, in one or two sentences.
-5. It uses the names from "Keep this picture in your head", and the last step shows the result.
 
-Write it with `sequence`, and the other kinds with `seeIt`. Both are in `site/viz/kit.ts`, and the `viz.ts` of the lesson `tools/terminal` is a complete sequence. The build stops when a step shows nothing new.
+Can the reader change something in this order, like losing one message? Then a drawing that calculates teaches more than a sequence.
 
 ## The map
 
