@@ -41,8 +41,6 @@ Write at most three lines in the report, for the teacher or the owner. Never tak
 
 **A fresh look.** Read one lesson from top to bottom, as a reader who does not know the topic. Look for a term that comes before its explanation, and for a sentence that you read twice. Look also for a comparison that is too far away, a wrong mark, or a slow page. Improve one thing, or change nothing.
 
-**A long log.** `docs/LOG.md` keeps the last 60 entries. Move the older ones to `docs/log/<year>.md`, word for word. `todo` reads them there too, so it knows when something happened last.
-
 ## What you never do
 
 1. Never write a new lesson, and never delete one.

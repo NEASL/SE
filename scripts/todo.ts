@@ -7,7 +7,7 @@
 // The answer costs almost nothing: a few lines, the most important first. When there is no work, it says so,
 // and the run stops. So an automation never works only to look busy.
 //
-// It remembers nothing. It reads the content, the shared report (docs/NOTICED.md) and the log (docs/LOG.md and docs/log/).
+// It remembers nothing. It reads the content, the shared report (docs/NOTICED.md) and the log (docs/LOG.md, and its older lines in Git).
 
 import { execFile } from 'node:child_process';
 import { globSync, readFileSync } from 'node:fs';
@@ -18,7 +18,6 @@ import { checkLinks } from './check-links.ts';
 import { checkInbox, Problems, readAreas, readConfig, readInbox, readTopics, readWishes } from './content.ts';
 
 const MONTH = 30;
-const MOST_LOG_ENTRIES = 60;
 
 const TODAY = new Date(process.env.TODAY ?? Date.now()); // TODAY=2027-01-31 shows what comes later
 const daysSince = (day: string): number => Math.floor((TODAY.getTime() - new Date(day).getTime()) / 86_400_000);
@@ -44,10 +43,12 @@ const noticedFor = (role: string): string[] =>
 /** The owner answers a question behind the arrow at the end of its line. */
 const isAnswered = (line: string): boolean => /→\s*\S/.test(line);
 
-/** One line for each finished thing: "- 2026-12-24, lesson: what changed" */
-const readLog = (file: string) => [...readFileSync(file, 'utf8').matchAll(/^- (\d{4}-\d{2}-\d{2}), ([\w ]+): (.+)$/gm)].map(([, day, role, text]) => ({ day: day!, role: role!, text: text! }));
-const newLog = readLog('docs/LOG.md');
-const log = [...newLog, ...globSync('docs/log/*.md').flatMap(readLog)];
+/**
+ * One line for each finished thing: "- 2026-12-24, lesson: what changed".
+ * The file has only the newest lines. So we also ask Git for every line that somebody ever added, with a "+" in front.
+ */
+const everyLine = readFileSync('docs/LOG.md', 'utf8') + (await run('git', ['log', '--format=', '--patch', '--', 'docs/LOG.md']));
+const log = [...everyLine.matchAll(/^\+?- (\d{4}-\d{2}-\d{2}), ([\w ]+): (.+)$/gm)].map(([, day, role, text]) => ({ day: day!, role: role!, text: text! }));
 
 /** Some work comes back after some days. The log says when it happened last. */
 const isDue = (work: string, days: number, role?: string): boolean =>
@@ -162,7 +163,6 @@ async function maintenance(): Promise<string[]> {
     ...old.map((topic) => `Read the sources of "${topic.id}" again. The last time was ${topic.checked}.`),
     ...(updates.length > 0 ? [`Packages. There are newer versions: ${updates.join(', ')}. Write "Packages" in the log.`] : []),
     ...(isDue('Path check', MONTH) ? ['Path check. Is the path still the shortest way to think like a senior? See automations/maintenance.md. Write "Path check" in the log.'] : []),
-    ...(newLog.length > MOST_LOG_ENTRIES ? [`docs/LOG.md has ${newLog.length} entries. Move the oldest ${newLog.length - MOST_LOG_ENTRIES} to docs/log/<year>.md, word for word.`] : []),
   ];
   return work.length > 0 ? work : freshLook('maintenance');
 }

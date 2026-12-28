@@ -2,6 +2,7 @@
 //   - a sentence with more than 25 words
 //   - a long dash or an emoji
 //   - a word like `just` or `easy`, or a word of hype
+//   - a log with too many lines, because the next agent needs only the newest ones
 //
 // Words in `code marks` and in code blocks do not count.
 // A drawing can make its own sentences. So this check plays with every drawing, and reads what it says.
@@ -14,6 +15,7 @@ import { Problems } from './content.ts';
 import { wordsOf } from './play.ts';
 
 const MOST_WORDS = 25;
+const MOST_LOG_LINES = 30;
 const FORBIDDEN = /\b(?:just|simply|obviously|easy|easily|of course|seamless(?:ly)?|leverages?|effortless(?:ly)?|awesome|amazing|cutting-edge|game.changer)\b/i;
 const LONG_DASH = /[\u2013\u2014]/;
 const EMOJI = /\p{Extended_Pictographic}/u;
@@ -93,6 +95,9 @@ files.markdown.forEach(checkMarkdown);
 files.yaml.forEach(checkYaml);
 files.code.forEach(checkCode);
 for (const file of filesOf('content/lessons/**/viz.ts')) await checkDrawings(file);
+
+const logLines = readFileSync('docs/LOG.md', 'utf8').match(/^- /gm)?.length ?? 0;
+if (logLines > MOST_LOG_LINES) problems.add('docs/LOG.md', undefined, `the log has ${logLines} lines. Take out the older half. Git keeps them, and "npm run todo" finds them there.`);
 
 problems.stopIfAny();
 console.log(`Text check: ${count} sentences are short and plain.`);

@@ -92,6 +92,8 @@ You work here like an owner, not like a visitor. A typo, a dead link or an uncle
 - 2026-12-24, lesson: New lesson "Terminal and shell". Checked: all checks, the page on phone and computer. Next: zshrc.
 ```
 
+It stays short. When there are too many lines, the text check asks you to take out the older half. `todo` still finds them in Git. And `todo` says what comes next, not an old "Next" in the log.
+
 ## No work for its own sake
 
 1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the next lesson. Such a gap gets a **bridge** topic. At most two in seven days, each with its reason in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and never add it again.
