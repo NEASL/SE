@@ -211,6 +211,7 @@
   place: [950, 220]
   checked: 2026-12
   added: 2026-12-27
+  viewed: 2026-12-28
 
 - id: docker
   title: Docker

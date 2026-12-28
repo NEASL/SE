@@ -32,6 +32,9 @@ const placesFor = (draw: (copy: number) => Html, copies: number): Html =>
     return html`<span class="v-place${copy >= copies && raw(' v-free')}">${draw(copy)}</span>`;
   })}</div>`;
 
+/** The name of a side stands right under its lines, so it says what a line is. */
+const name = (label: string, note: string): Html => html`<div><span class="d-label">${label}</span><span class="d-note">${note}</span></div>`;
+
 export default seeIt<State>({
   kind: 'Break it',
   title: 'What stops together?',
@@ -42,13 +45,14 @@ export default seeIt<State>({
     const memory = [copies * (SYSTEM + SERVICE), copies * SERVICE].map(inWords);
     return parts(
       html`<div class="v-sides">
-        ${part('In VMs', html`<div class="v-side">${placesFor((copy) => html`${program(isHit(copy))}${kernel(stopped === 'kernel' && copy === 0)}`, copies)}</div>`)}
-        ${part('In containers', html`<div class="v-side">${placesFor((copy) => program(stopped === 'kernel' || isHit(copy)), copies)}${kernel(stopped === 'kernel')}</div>`)}
+        <div class="v-side">${placesFor((copy) => html`${program(isHit(copy))}${kernel(stopped === 'kernel' && copy === 0)}`, copies)}</div>
+        <div class="v-side">${placesFor((copy) => program(stopped === 'kernel' || isHit(copy)), copies)}${kernel(stopped === 'kernel')}</div>
+        ${name('In VMs', 'one kernel each')}
+        ${name('In containers', 'one kernel for all')}
       </div>`,
       table(
         ['', 'VMs', 'Containers'],
         ['Still running', `${left} of ${copies}`, stopped === 'kernel' ? { text: `0 of ${copies}`, look: 'warn' } : `${left} of ${copies}`],
-        ['New kernels', String(copies), '0'],
         ['Memory', memory[0]!, memory[1]!],
       ),
     );
