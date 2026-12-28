@@ -106,6 +106,7 @@
 - id: database
   name: Database
   meaning: A program that keeps data and finds it again fast. The orders of our coffee shop belong there.
+  topic: databases
 
 - id: dockerfile
   name: Dockerfile

@@ -134,7 +134,7 @@ const VALUES = { First: '$HOME/bin:$PATH', Last: '$PATH:$HOME/bin', Alone: '$HOM
 type Search = { value: string; typed: string };
 
 /** Goes through the folders of PATH. The first one that has the program wins. */
-export function search({ value, typed }: Search) {
+function search({ value, typed }: Search) {
   const folders = value.replace('$HOME', HOME).replace('$PATH', BEFORE).split(':');
   const has = (folder: string) => typed in FOLDERS[folder]!;
   const at = folders.findIndex(has);

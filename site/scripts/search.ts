@@ -30,7 +30,7 @@ function points(entry: SearchEntry, word: string): number {
   return plain(entry.text).split(/[^\p{L}\p{N}]+/u).some((part) => part.startsWith(word)) ? 2 : 0;
 }
 
-export function find(entries: SearchEntry[], query: string): SearchEntry[] {
+function find(entries: SearchEntry[], query: string): SearchEntry[] {
   const typed = plain(query).split(/\s+/).filter(Boolean);
   const clean = typed.map((word) => word.replace(/^[^\p{L}\p{N}]+/u, '')).filter(Boolean);
   const words = clean.length > 0 ? clean : typed; // Only signs? Then the reader looks for a sign, like "|".

@@ -7,8 +7,8 @@
 import { execFileSync } from 'node:child_process';
 import { globSync } from 'node:fs';
 
-/** The model lesson. It is always there, and the tests always look at it. */
-export const MODEL = 'lessons/docker/';
+/** The model lesson, see "Lessons to learn from" in docs/LESSONS.md. It is always there, and the tests always look at it. */
+export const MODEL = 'lessons/terminal/';
 const ONLY_CONTENT = /^(content|docs|automations)\/|\.md$/;
 
 /** Every page of the built site, as an address after the base: "", "path/", "lessons/docker/" and so on. */

@@ -194,7 +194,7 @@ export type SeeIt<State> = {
 
 export const seeIt = <State>(drawing: SeeIt<State>): SeeIt<State> => drawing;
 
-export type Step = {
+type Step = {
   /** What happens, in a few words: "The shell looks for the program". */
   name: string;
   /** The whole drawing at this moment. Things that stay keep their place, and what happens now has the accent colour. */

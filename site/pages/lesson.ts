@@ -23,7 +23,7 @@ type LessonPage = {
 };
 
 /** The month of the last check, in words: "2026-12" becomes "December 2026". */
-export const monthInWords = (month: string): string =>
+const monthInWords = (month: string): string =>
   new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** The meaning of a term. It is on the page already, so a tap shows it at once. */

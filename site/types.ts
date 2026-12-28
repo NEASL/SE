@@ -28,7 +28,7 @@ export type Area = {
   icon: string;
 };
 
-export type Related = { to: string; word: string; why: string };
+type Related = { to: string; word: string; why: string };
 
 export type Topic = {
   id: string;

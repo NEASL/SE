@@ -19,22 +19,22 @@ type Rule = { selector: string; from: number; columns: number };
 const ROW: Rule = { selector: '.row > *', from: 0, columns: COLUMNS };
 
 /** The rule behind a name: "col-md-4" begins at the step "md", and takes 4 columns. */
-export function ruleOf(name: string): Rule | undefined {
+function ruleOf(name: string): Rule | undefined {
   const [, step, columns] = /^col-(?:(sm|md|lg|xl|xxl)-)?([1-9]|1[0-2])$/.exec(name) ?? [];
   return columns ? { selector: `.${name}`, from: step ? STEPS[step]! : 0, columns: Number(columns) } : undefined;
 }
 
 /** All rules that find an order with these names, in the order of the file: first by step, then by number. */
-export const rulesFor = (names: string[]): Rule[] =>
+const rulesFor = (names: string[]): Rule[] =>
   [ROW, ...names.flatMap((name) => ruleOf(name) ?? []).sort((a, b) => a.from - b.from || a.columns - b.columns)];
 
 /** Each selector has one class. So the last one that counts at this width wins. */
-export const winnerAt = (width: number, rules: Rule[]): Rule => rules.filter(({ from }) => from <= width).at(-1)!;
+const winnerAt = (width: number, rules: Rule[]): Rule => rules.filter(({ from }) => from <= width).at(-1)!;
 
 const inOneRow = ({ columns }: Rule): number => Math.floor(COLUMNS / columns);
 
 /** The real width of the card, with the spaces of "container-fluid" and "g-3". Its own space inside is 34 px, so it is never smaller. */
-export const pixels = (width: number, { columns }: Rule): number => Math.max(34, Math.round(((width - 8) * columns) / COLUMNS - 16));
+const pixels = (width: number, { columns }: Rule): number => Math.max(34, Math.round(((width - 8) * columns) / COLUMNS - 16));
 
 // --- See it: type the names, and move the screen -------------------------------------------------
 
@@ -65,7 +65,7 @@ const drawPage = (width: number, columns: number): Html =>
   html`<div class="v-width"><div class="v-page" aria-hidden="true">${DRINKS.map((drink, index) => html`<div class="v-of-${columns}"><div class="v-order"><span class="v-number">${index + 1}</span> <span class="v-drink">${drink}</span></div></div>`)}</div><svg class="v-rest" width="${place(WIDEST - width)}" height="1" aria-hidden="true" focusable="false"></svg></div>`;
 
 /** Why a name does nothing here. */
-export function strange(name: string): string {
+function strange(name: string): string {
   const short = name.length > 24 ? `${name.slice(0, 24)}...` : name;
   if (/["'<>={}]/.test(name)) return 'Type only the names, with spaces between them.';
   if (ruleOf(name.replace(/^\./, ''))) return `In your HTML, write ${short.slice(1)} without the dot, because the dot belongs to CSS.`;
@@ -136,7 +136,7 @@ type Look = {
   style: string;
 };
 
-export const LOOKS: Look[] = [
+const LOOKS: Look[] = [
   { name: 'At rest', tells: 'this is a button', rule: '.btn', reads: '--bs-btn-bg', style: 'rest' },
   { name: 'Under the mouse', tells: 'you can press here', rule: '.btn:hover', reads: '--bs-btn-hover-bg', style: 'mouse' },
   { name: 'Pressed', tells: 'the press arrived', rule: '.btn:active', reads: '--bs-btn-active-bg', style: 'pressed' },
@@ -145,13 +145,13 @@ export const LOOKS: Look[] = [
 ];
 
 /** What the reader can write into kitchen.css. The first one stands in ":root", and the others in ".btn-primary". */
-export const LINES = ['--bs-primary', 'background', '--bs-btn-bg', '--bs-btn-hover-bg', '--bs-btn-active-bg', '--bs-btn-disabled-bg'];
+const LINES = ['--bs-primary', 'background', '--bs-btn-bg', '--bs-btn-hover-bg', '--bs-btn-active-bg', '--bs-btn-disabled-bg'];
 
 /** How exact a selector is. Here it is enough to count classes, and moments like ":hover". */
 const strength = (selector: string): number => selector.match(/[.:]/g)!.length;
 
 /** Your own background beats a rule that is not more exact. In every other look, the rule of Bootstrap asks for its value. */
-export const isBrown = ({ rule, reads }: Look, written: string[]): boolean =>
+const isBrown = ({ rule, reads }: Look, written: string[]): boolean =>
   written.includes(reads) || (written.includes('background') && strength('.btn-primary') >= strength(rule));
 
 const paint = (style: string, colour: 'blue' | 'brown', text: string): Html => html`<span class="v-btn v-${style} v-${colour}">${text}</span>`;

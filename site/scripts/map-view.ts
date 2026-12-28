@@ -6,7 +6,7 @@
 import { SHAPE_ROOM, type MapTopic } from '../pages/map.ts';
 import type { Box, Point } from './map-names.ts';
 
-export type View = Point & { zoom: number };
+type View = Point & { zoom: number };
 
 /** Below this zoom you see only the areas. */
 export const FAR = 0.42;

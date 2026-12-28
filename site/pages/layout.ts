@@ -7,7 +7,7 @@ import { TABS } from '../names.ts';
 import { KEYS } from '../scripts/storage.ts';
 import type { Config } from '../types.ts';
 
-export type Tab = keyof typeof TABS;
+type Tab = keyof typeof TABS;
 
 const addressOf = (tab: Tab): string => (tab === 'start' ? '' : `${tab}/`);
 

@@ -8,7 +8,7 @@ import { KEYS, read, write } from './storage.ts';
 const all = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document): T[] => [...root.querySelectorAll<T>(selector)];
 
 /** Shows the state of every topic on the page: the mark, and the word next to it. */
-export function showMarks(): void {
+function showMarks(): void {
   const marks = getMarks();
   for (const item of all('[data-topic]')) {
     const state = marks[item.dataset.topic!];

@@ -291,7 +291,7 @@ Fix: Remove the container and start it with `-p 127.0.0.1:3000:3000`. The first 
 
 You see: The app wrote a file yesterday. After today's update the file is not there.
 Why: New files go into the thin layer of the container. When you remove the container, that layer goes too.
-Fix: Treat every container as something that you can throw away. Keep the data outside: in a database, or in a [volume](term:volume), a folder that stays when the container goes.
+Fix: Treat every container as something that you can throw away. Keep the data outside: in a [database](term:database), or in a [volume](term:volume), a folder that stays when the container goes.
 
 ### There is a password in my image
 

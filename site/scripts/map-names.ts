@@ -20,7 +20,7 @@ export type Name = {
   lastSide: Side | undefined;
 };
 
-export type Placed = { side: Side; box: Box };
+type Placed = { side: Side; box: Box };
 
 /** From the middle of a mark to its name. */
 const GAP = 10;
@@ -34,7 +34,7 @@ const isSame = (a: Point, b: Point): boolean => a.x === b.x && a.y === b.y;
 const isFree = (box: Box, taken: Box[]): boolean => !taken.some((other) => overlap(grow(box, AIR), other));
 
 /** Does the line go through the box? */
-export function crosses({ from, to }: Line, box: Box): boolean {
+function crosses({ from, to }: Line, box: Box): boolean {
   let enter = 0;
   let leave = 1;
   const directions = [

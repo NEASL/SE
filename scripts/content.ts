@@ -267,7 +267,7 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
 export const INBOX = 'content/inbox.md';
 
 /** One line from the owner. An agent adds the arrow with the topics, and the tick. */
-export type Wish = { line: number; words: string; list: 'new' | Track; isFirst: boolean; ids: string[]; isDone: boolean };
+type Wish = { line: number; words: string; list: 'new' | Track; isFirst: boolean; ids: string[]; isDone: boolean };
 
 /** The titles in the inbox, and the list that begins there. Inside "Now" and "Later", a title with "###" is the name of an area. */
 const INBOX_TITLES: Record<string, Wish['list']> = { '# Inbox': 'new', '## New: write here': 'new', '## Now': 'now', '## Later': 'later' };

@@ -45,7 +45,7 @@ type Options = {
 export const countWords = (text: string): number => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
 /** The text that a reader copies into a chat. It always has the same form. */
-export function copyText(topic: Topic, question: string): string {
+function copyText(topic: Topic, question: string): string {
   return [
     `I am learning: ${topic.title} (level ${topic.level} of 3: ${LEVELS[topic.level].toLowerCase()}).`,
     'Story: a small coffee shop app with a menu page, an order service and a database.',
@@ -273,7 +273,7 @@ ${closedBlock('See a good answer', renderBlock(answer!))}
 }
 
 /** The mark of a topic before the browser knows the progress of the reader. */
-export const markOf = (topic: Topic): 'now' | 'later' | 'coming' => (topic.status === 'coming' ? 'coming' : topic.track);
+const markOf = (topic: Topic): 'now' | 'later' | 'coming' => (topic.status === 'coming' ? 'coming' : topic.track);
 
 /**
  * A box with code. Output of a command has no copy button: there is nothing to run.

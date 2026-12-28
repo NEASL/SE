@@ -69,7 +69,7 @@ const secondsFor = (text: string, wordsPerMinute: number): number =>
   Math.ceil((text.split(/\s+/).length / wordsPerMinute) * 60) + SECONDS_TO_LOOK;
 
 /** All steps are in the page, so they are also there on paper and without JavaScript. */
-export const sequenceBox = ({ title, steps }: Sequence, wordsPerMinute: number): Html => html`<div class="see-it" data-sequence>
+const sequenceBox = ({ title, steps }: Sequence, wordsPerMinute: number): Html => html`<div class="see-it" data-sequence>
 <p class="see-it-kind">Steps</p>
 <h3>${title}</h3>
 <ol class="steps">
