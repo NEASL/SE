@@ -44,20 +44,23 @@ function replace(word: string): string[] {
   return text === '' && !/["']/.test(word) ? [] : [text]; // a value that is empty leaves no word behind
 }
 
-type Answer = { prints: string[]; waits?: boolean; gone?: string[] };
+/** An error looks different from an answer, so the reader sees it at once. */
+type Problem = { text: string; look: 'warn' };
+type Answer = { prints: (string | Problem)[]; waits?: boolean; gone?: string[] };
 
-const missing = (program: string, name: string) => `${program}: ${name}: No such file or directory`;
+const problem = (text: string): Problem => ({ text, look: 'warn' });
+const missing = (program: string, name: string): Problem => problem(`${program}: ${name}: No such file or directory`);
 /** Splits the words into options, like -c, and the rest. */
 const sorted = (words: string[]) => ({ options: words.filter((word) => /^-./.test(word)).join(''), rest: words.filter((word) => !/^-./.test(word)) });
 
 const PROGRAMS: Record<string, (words: string[]) => Answer> = {
   echo: (words) => ({ prints: [words.join(' ')] }),
-  cat: (words) => (words.length === 0 ? { prints: [], waits: true } : { prints: words.flatMap((name) => FILES[name] ?? missing('cat', name)) }),
+  cat: (words) => (words.length === 0 ? { prints: [], waits: true } : { prints: words.flatMap<string | Problem>((name) => FILES[name] ?? missing('cat', name)) }),
   ls: (words) => ({ prints: words.length === 0 ? Object.keys(FILES) : [...words.filter((name) => !FILES[name]).map((name) => missing('ls', name)), ...words.filter((name) => FILES[name])] }),
   rm: (words) => ({ prints: words.filter((name) => !FILES[name]).map((name) => missing('rm', name)), gone: [...new Set(words)].filter((name) => FILES[name]) }),
   grep: (words) => {
     const { options, rest: [text, ...names] } = sorted(words);
-    if (text === undefined) return { prints: ['usage: grep [options] text [file ...]'] };
+    if (text === undefined) return { prints: [problem('usage: grep [options] text [file ...]')] };
     if (names.length === 0) return { prints: [], waits: true };
     return {
       prints: names.flatMap((name) => {
@@ -133,7 +136,7 @@ export default seeIt<{ line: string }>({
     const { words, finished, answer, shellSays } = run(line);
     const [program, ...given] = finished?.map(({ text }) => text) ?? [];
     const gone = answer?.gone ?? [];
-    const prints = [...(shellSays ? [{ text: shellSays, look: 'warn' as const }] : []), ...(answer?.prints ?? []), ...(answer?.waits ? ['...'] : [])];
+    const prints = [...(shellSays ? [problem(shellSays)] : []), ...(answer?.prints ?? []), ...(answer?.waits ? ['...'] : [])];
     return parts(
       part('1. The shell cuts your line into words', words.length > 0 ? group(...words.map((label) => box({ label }))) : nothing('no words')),
       part('2. It replaces the signs * ? ~ and $', finished?.length ? group(...finished.map(({ text, isNew }, index) => box({ label: text || '""', look: isNew ? 'now' : 'quiet', key: `word-${index}`, from: `file-${text}` }))) : nothing('it stops here')),
