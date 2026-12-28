@@ -295,7 +295,7 @@
   status: coming
   origin: inbox
   needs: [git-basics]
-  place: [300, 810]
+  place: [260, 810]
 
 - id: storybook
   title: Storybook
