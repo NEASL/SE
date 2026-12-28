@@ -25,6 +25,28 @@ Somebody who can program. Functions, loops, tables, a notebook, Python and a lit
 - The reader is not a native speaker, and learns with the eyes and by trying.
 - Too simple is boring. Too hard, and the reader stops. So begin simple, and then go deeper in every part.
 
+## What every lesson leans towards
+
+The goal is not to know each tool in detail. The goal is to design a system, to decide well, and to see how everything connects. Most of the weight is on architecture, backend and security.
+
+**Three views.** Every lesson takes them, also one about a small tool:
+
+| View | Ask | Where the reader meets it |
+|---|---|---|
+| Architecture | Where does it stand in the whole app? Who depends on it? What is hard to change later? | Parts 2, 7 and 9 |
+| Backend | What happens to a request and to the data? And when two come at once, when one gets lost, or after a restart? | Parts 4, 5 and 6 |
+| Security | Who may do what? What does one side believe about the other without a check? | Parts 6, 7 and 8 |
+
+**Deep into the idea, light on the details.** A detail belongs in the lesson when it changes a choice, explains a failure, or proves how the thing works. Everything else is in the docs, and the agent knows it.
+
+| Leave it out | Keep it |
+|---|---|
+| All options of `docker run` | `-p 3000:3000`, because now other computers can reach the program |
+| Every field in a file for Kubernetes | How many copies must run, and who starts a new one when one stops |
+| All annotations of Spring Boot | The one that decides who may call a function |
+
+**The frontend and small tools** have lessons too, because the reader will meet them. Their big idea is the one that helps to design the whole app. "State management" asks who owns the data, the page or the service. It does not compare ten libraries.
+
 ## The way in
 
 Every lesson goes from simple to deep, always in this order:
@@ -98,7 +120,8 @@ This is the reason for the whole site. Every lesson trains one choice, and the c
 2. Both ways in that question sound good at first. The model answer says what each one costs, and what most people forget.
 3. In part 8, the reader gives the agent limits before the work, and has a way to check the result after it.
 4. From level 2 on, take up one choice from an earlier lesson. Show a new situation where it is no longer right.
-5. On level 3, the answer to "Decide" is a short design note: the goal, the limits, two options, the choice, and how to go back.
+5. The choice is about the app, and not about a setting of the tool. Who may see this? What still works when this part is gone? Can we take it back in a year?
+6. On level 3, the answer to "Decide" is a short design note: the goal, the limits, two options, the choice, and how to go back.
 
 ## The story
 

@@ -8,8 +8,9 @@ These rules are the same for every role. What you do yourself is in your role fi
 
 1. The reader can program, is new in software engineering, and wants to think like a good engineer. We take the shortest way without gaps.
 2. **The reader decides, the agent types.** Agents take over the small tasks. So each lesson trains what stays with a person: which problem this solves, what to choose and why, what can go wrong, and how to check the result.
-3. Every lesson begins simple and then goes deep. The reader understands part 1 in 30 seconds, and a senior still finds something new at the end.
-4. The site stays calm, short and pleasant, also with 100 lessons.
+3. **Design comes first, and the details of a tool come last.** The reader wants to design systems, to decide well, and to see how everything connects. Most of the weight is on architecture, backend and security, and little on the frontend. A tool is never the goal. Its lesson shows where it stands in the whole app, what to choose, and what can go wrong. See "What every lesson leans towards" in `docs/LESSONS.md`.
+4. Every lesson begins simple and then goes deep into its idea. The reader understands part 1 in 30 seconds, and a senior still finds something new at the end.
+5. The site stays calm, short and pleasant, also with 100 lessons.
 
 ## Hard rules
 

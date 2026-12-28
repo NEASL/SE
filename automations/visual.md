@@ -27,7 +27,7 @@ Otherwise read `AGENTS.md`, then `docs/DESIGN.md`, then this file, and the lesso
 1. Do I see the idea before I tap anything?
 2. After each tap: do my eyes go to the one thing that changed?
 3. Is there a box, a word or a colour that I can take away?
-4. Does a tap answer a question that the reader really has? Does it train a choice?
+4. Does a tap answer a question that the reader really has? Does it train a choice, or show how two parts of the app work together? That is worth more than a setting of a tool.
 5. Is there an easier picture for the same idea, or one that teaches more? A drawing that shows the real thing and calculates is better than boxes with a sentence.
 6. Do the words under the drawing say what happened and why, in one to three short sentences?
 7. Is it from the app of the coffee shop, and does it use the same words as the text?

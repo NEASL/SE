@@ -198,6 +198,7 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** These lessons come also when their topic is marked Later.
 - **Why:** Agents write more and more of the code. Thinking like an engineer is the main goal, so it cannot wait until the end.
 - **What else:** One block of mindset lessons after all the tools.
+- **Changed on 28 December 2026:** Every second lesson comes from the areas in `focus`, and the mindset is one of them. See "Design comes first, and the details of a tool come last".
 
 ### The order service starts with Node.js
 
@@ -245,6 +246,12 @@ These topics were not in the inbox. Each one closes a gap:
 | Images and registries | Nexus and Kubernetes get images from a registry |
 | Infrastructure as code | Bicep is one tool for this idea |
 | CI/CD pipelines | They connect the code, the tests, the images and the servers |
+
+### Design comes first, and the details of a tool come last
+
+- **What:** The owner wants lessons that teach to design a system, to decide well, and to see how everything connects. So most of the weight is on architecture, backend and security. These topics come earlier on the path. Every second new lesson comes from the areas in `focus` in `site.config.yml`. Since 28 December 2026.
+- **Why:** An agent knows the details of each tool. What stays with a person is the view of the whole app. What are its parts, who may do what, and what happens when one part fails?
+- **What else:** Take the small tools and the frontend off the path. But the reader will meet them, and each one can teach something about the whole app.
 
 ### Eight topics about architecture, backend and security
 

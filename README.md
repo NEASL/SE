@@ -7,6 +7,7 @@ A calm website to learn software in small steps, from the first command to the v
 - **Every lesson has 11 parts.** It starts with one clean idea, then the problem, and then it goes deeper. In each one there is something to play with.
 - **One map** shows how all topics connect. You can zoom from the areas down to every single line.
 - **You decide, the agent types.** Agents write more and more code. So each lesson trains what stays with you: what to choose, what can go wrong, and how to check.
+- **Design comes first.** Most of the weight is on architecture, backend and security. Every lesson shows its place in one picture of the whole app.
 - **Your progress stays in your browser.** There is no login, no tracking, and nothing from other servers.
 
 ## Add something to learn
@@ -46,6 +47,7 @@ You do not need to read code for this. Each file explains itself in its first li
 | Give a lesson part another icon | `site/names.ts` | Change `icon: 'cup'` |
 | Rename the site or the repo | `site.config.yml` | Change `name:`, or `base:` when the repo has a new name |
 | Get more or fewer lessons | `site.config.yml` | `lessons_per_run: 1` |
+| Say what matters most | `site.config.yml` | `focus: [backend, mindset]`, and every second new lesson comes from there |
 | Change colours, sizes and spaces | `design/tokens.yml` | Change the value of `accent` |
 | Give work to an agent | `docs/NOTICED.md` | `- [visual] docker: the second arrow is hard to see` |
 | Change what an agent does | `automations/` | One file for each role |

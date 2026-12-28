@@ -159,7 +159,7 @@ ${TRY}
   },
 
   'common-mistakes': {
-    empty: `### <!-- The mistake in the words of the reader. Make 3 to 5 of these. -->
+    empty: `### <!-- The mistake in the words of the reader. Make 3 to 5 of these, and let one be about security or lost data. -->
 
 You see:
 Why:
@@ -198,7 +198,7 @@ ${SENIOR_QUESTIONS.map((question, index) => `${index + 1}. <!-- ${question} -->`
 
 ### ${S['what-you-decide']}
 
-- <!-- 2 to 5 choices with a price. This is the heart of the lesson: the reader decides, the agent types. -->
+- <!-- 2 to 5 choices about the app, each with a price. This is the heart of the lesson: the reader decides, the agent types. -->
 
 ### ${S['what-you-check-before-you-accept-it']}
 
@@ -251,7 +251,7 @@ ${NUANCE} <!-- What most people forget. -->
 
 ### ${S.decide}
 
-<!-- A small real situation in the coffee shop, with a choice that has a price. -->
+<!-- A small real situation in the coffee shop, with a choice about the app that has a price. -->
 
 ::: answer
 <!-- What you do first, what you do next, and why. -->

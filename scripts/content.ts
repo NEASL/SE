@@ -127,7 +127,7 @@ export function readConfig(problems: Problems): Config {
   const config = (yaml.data ?? {}) as Config;
   const wrong = (key: string, text: string) => problems.add(yaml.file, yaml.line([key]), text);
 
-  checkKeys(yaml, [], config, ['name', 'description', 'base', 'default_theme', 'lessons_per_run', 'fresh_look_days', 'reading_speed', 'moved'], problems);
+  checkKeys(yaml, [], config, ['name', 'description', 'base', 'default_theme', 'lessons_per_run', 'focus', 'fresh_look_days', 'reading_speed', 'moved'], problems);
   if (!isText(config.name)) wrong('name', 'the site needs a name.');
   if (!isText(config.description)) wrong('description', 'the site needs a description of one line.');
   if (!isText(config.base) || !/^\/([\w.-]+\/)*$/.test(config.base)) wrong('base', '"base" must start and end with a slash, like "/my-repo/".');
@@ -135,6 +135,10 @@ export function readConfig(problems: Problems): Config {
   for (const key of ['lessons_per_run', 'fresh_look_days'] as const) {
     if (!Number.isInteger(config[key]) || config[key] < 0) wrong(key, `"${key}" must be a whole number, like 2. With 0 it is switched off.`);
   }
+  config.focus ??= [];
+  const known = readAreas(new Problems()).map((area) => area.id);
+  if (!Array.isArray(config.focus)) wrong('focus', '"focus" must be a list of areas, like [backend, mindset].');
+  else for (const id of config.focus) if (!known.includes(id)) wrong('focus', `there is no area "${id}". Use one or more of these: ${known.join(', ')}.`);
   if (!(config.reading_speed > 0)) wrong('reading_speed', '"reading_speed" must be a number above 0, like 180.');
   config.moved ??= {};
   const isMoved = (address: unknown): boolean => typeof address === 'string' && /^([a-z0-9-]+\/)+$/.test(address);

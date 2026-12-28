@@ -14,6 +14,7 @@ export type Config = {
   base: string;
   default_theme: Theme;
   lessons_per_run: number;
+  focus: string[];
   fresh_look_days: number;
   reading_speed: number;
   moved: Record<string, string>;

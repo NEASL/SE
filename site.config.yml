@@ -19,6 +19,10 @@ default_theme: dark
 # How many new lessons the teacher writes in one run. 0 means: no new lessons for now.
 lessons_per_run: 2
 
+# What matters most to the reader. At least every second new lesson comes from these areas, also when its topic is Later.
+# The words are ids from content/areas.yml. With [] only the order of the path counts.
+focus: [foundations, backend, mindset]
+
 # When an automation has no work, it may look at one older lesson with fresh eyes.
 # This is the number of days between two of these looks. 0 means never, and that uses the fewest tokens.
 fresh_look_days: 14

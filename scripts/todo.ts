@@ -17,7 +17,6 @@ import type { Topic } from '../site/types.ts';
 import { checkLinks } from './check-links.ts';
 import { checkInbox, Problems, readAreas, readConfig, readInbox, readTopics, readWishes } from './content.ts';
 
-const EVERY_FIFTH = 5;
 const MONTH = 30;
 const MOST_LOG_ENTRIES = 60;
 
@@ -108,7 +107,8 @@ function wantedFirst(): Set<string> {
 }
 
 /**
- * The lessons for this run. What a lesson needs is ready, Now comes before Later, and a low level comes before a high one.
+ * The lessons for this run. What a lesson needs is ready, and the order of the path decides, with Now before Later.
+ * But every second lesson comes from the focus of the owner, also when it is Later. A wish with "first:" comes before all others.
  * The second lesson is chosen as if the first one were online already.
  */
 function nextLessons(): string[] {
@@ -117,10 +117,11 @@ function nextLessons(): string[] {
   const lines: string[] = [];
   while (lines.length < config.lessons_per_run) {
     const open = topics.filter((topic) => !done.has(topic.id) && topic.needs.every((id) => done.has(id)));
-    const mindset = (done.size + 1) % EVERY_FIFTH === 0 ? open.find((topic) => topic.area === 'mindset') : undefined;
-    const next = mindset ?? open.find((topic) => first.has(topic.id)) ?? open.find((topic) => topic.track === 'now') ?? open[0];
+    const wanted = open.find((topic) => first.has(topic.id));
+    const inFocus = done.size % 2 === 1 ? open.find((topic) => config.focus.includes(topic.area)) : undefined;
+    const next = wanted ?? inFocus ?? open.find((topic) => topic.track === 'now') ?? open[0];
     if (!next) break;
-    lines.push(`${lines.length === 0 ? 'Write the lesson' : 'Then write the lesson'} ${describe(next)}${mindset ? '\n     Every fifth lesson comes from Engineering mindset, and this is one.' : ''}`);
+    lines.push(`${lines.length === 0 ? 'Write the lesson' : 'Then write the lesson'} ${describe(next)}`);
     done.add(next.id);
   }
   return lines;

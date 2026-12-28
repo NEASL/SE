@@ -31,7 +31,7 @@ Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as fa
 
 **Path check.** Once a month, look at the whole path like a teacher. Read the titles and meanings in `content/topics.yml`, and part 7, part 8 and the second question of the last five lessons.
 
-1. Is this still the shortest way to think like a senior? Which topic helps least?
+1. Is this still the shortest way to design a system and to decide well? Is enough of it about architecture, backend and security? Which topic helps least?
 2. Does each lesson use only ideas that came before it?
 3. Do the choices of the reader get bigger over time? Compare them with the three steps in `docs/LESSONS.md`.
 4. Do the lessons stay deep and real? Compare "One level deeper" and the example of the newest lesson with the model lesson.
