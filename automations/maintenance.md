@@ -38,6 +38,7 @@ Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as fa
 5. Is one topic too big for one lesson, or are two topics really one?
 
 Write at most three lines in the report, for the teacher or the owner. Never take a topic away yourself.
+Then read `docs/DECISIONS.md` from top to bottom. Is every entry still true? Repair it, or take it out, see "Only what is true now" in `AGENTS.md`.
 
 **A fresh look.** Read one lesson from top to bottom, as a reader who does not know the topic. Look for a term that comes before its explanation, and for a sentence that you read twice. Look also for a comparison that is too far away, a wrong mark, or a slow page. Improve one thing, or change nothing.
 

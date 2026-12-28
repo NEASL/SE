@@ -43,7 +43,7 @@ They always win. A tool or your environment may ask for another branch, another 
 3. **Read** your role file, the lines for your role in `docs/NOTICED.md`, and the last 10 lines of `docs/LOG.md`.
 4. **Work.** Take one thing at a time, from the top of your list. Make one clear change, and make it well. Finish it with steps 6 and 7 before you begin the next one. So nothing stays half done, also when a run stops early.
 5. **One bonus:** is there an open line for your role in `docs/NOTICED.md`? Do one, in its own commit, and take the line out.
-6. **Write it down:** one line in `docs/LOG.md`. A real choice also gets three lines in `docs/DECISIONS.md`.
+6. **Write it down:** one line in `docs/LOG.md`. A real choice also gets three lines in `docs/DECISIONS.md`. And words that are old now go away, see "Only what is true now".
 7. **Check and push,** see below.
 8. **Tell the owner** in at most 5 short lines: what is new, where, and what to look at. Name every bridge topic, and every line that waits for the owner.
 
@@ -53,7 +53,7 @@ You cannot finish it well? Take your change back. Write one line in `docs/NOTICE
 
 1. `npm run check` is green. It checks the lessons, links, texts, design, pages, privacy and all browser tests. On a big site this takes some minutes, so give the check and the push enough time.
 2. `npm run links` names no dead link. It asks the other websites, so it is not a part of the check.
-3. Read your whole diff like a stranger. Is there anything private, half done, or hard to understand?
+3. Read your whole diff like a stranger. Is there anything private, half done, or hard to understand? Does another file still say the old thing?
 4. Every commit is small and has one subject. The message says what changed and why, in plain words.
 5. **A commit message never holds** a link, a name, an email address, a "Co-Authored-By" line, a session, or a word about AI.
 6. `git pull --rebase origin main`, and then `git push origin main`. Git runs all checks once more, and stops a bad push. Is there a newer version on GitHub now? Then do this step again. Did somebody else change the same place? Keep what each of you did. If you cannot, stop and tell the owner.
@@ -94,9 +94,20 @@ You work here like an owner, not like a visitor. A typo, a dead link or an uncle
 
 It stays short. When there are too many lines, the text check asks you to take out the older half. `todo` still finds them in Git. And `todo` says what comes next, not an old "Next" in the log.
 
+## Only what is true now
+
+The next agent believes every word in this repo. So an old sentence is worse than no sentence.
+
+1. Docs, decisions, hints and comments say what is true today. They never say what was before, or what changed. Only the log and the commit messages do that.
+2. Does your change make a sentence old, in any file? Rewrite it or delete it, in the same commit. Search the whole repo for the old name, number or path.
+3. Is a function, a style or a file no longer in use? Delete it, and leave no note about it.
+4. Nothing gets lost, because Git keeps every old version: `git log -p docs/DECISIONS.md` shows them.
+
+This is not for the lessons, and not for the words of the owner in the inbox. For them, the hard rules 9 and 11 count.
+
 ## No work for its own sake
 
-1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the next lesson. Such a gap gets a **bridge** topic. At most two in seven days, each with its reason in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and never add it again.
+1. Never invent a topic. A new topic has two possible reasons: a wish in the inbox, or a gap that stops the next lesson. Such a gap gets a **bridge** topic. At most two in seven days, each with its line in the table of bridges in `docs/DECISIONS.md`. The owner does not want it? Take it off the path, and write "not wanted" in that line. Never add it again.
 2. Change something only when you can say in one sentence what gets better for the reader.
 3. Nothing is written twice. Look for the place where a thing lives, and change it there. `README.md` has the list. A name that two files need stands in `site/names.ts`.
 4. Few files, few packages, clear names. A junior must be able to read this repo. A new package needs a reason in `docs/DECISIONS.md`.

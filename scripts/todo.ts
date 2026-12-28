@@ -162,7 +162,7 @@ async function maintenance(): Promise<string[]> {
     ...noticedFor('maintenance').map((line) => `From the report: ${line}`),
     ...old.map((topic) => `Read the sources of "${topic.id}" again. The last time was ${topic.checked}.`),
     ...(updates.length > 0 ? [`Packages. There are newer versions: ${updates.join(', ')}. Write "Packages" in the log.`] : []),
-    ...(isDue('Path check', MONTH) ? ['Path check. Is the path still the shortest way to think like a senior? See automations/maintenance.md. Write "Path check" in the log.'] : []),
+    ...(isDue('Path check', MONTH) ? ['Path check. Is the path still the shortest way to design a system and to decide well? See automations/maintenance.md. Write "Path check" in the log.'] : []),
   ];
   return work.length > 0 ? work : freshLook('maintenance');
 }
