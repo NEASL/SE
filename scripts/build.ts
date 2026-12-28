@@ -236,7 +236,6 @@ for (const { topic, parts, sources, terms: used, seeIt, script, styles } of less
     ...(styles && { styles: [assetOf(`styles-${topic.id}`)] }),
     body: lessonPage({
       topic,
-      topics,
       view: viewOf(topic),
       parts,
       sources,

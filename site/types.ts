@@ -1,8 +1,12 @@
 // The shapes of the content. The build fills them from the files in content/.
 
+import type { STOPS } from './names.ts';
+
 export type Theme = 'dark' | 'light';
 export type Track = 'now' | 'later';
 export type Level = 1 | 2 | 3;
+/** A part of the whole app. "all" is for a lesson about the whole app. */
+export type Stop = keyof typeof STOPS | 'all';
 
 export type Config = {
   name: string;
@@ -38,6 +42,7 @@ export type Topic = {
   origin: 'inbox' | 'bridge';
   needs: string[];
   related: Related[];
+  stands: Stop[];
   place: [number, number];
   checked?: string;
   added?: string;

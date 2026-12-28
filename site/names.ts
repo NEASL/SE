@@ -41,6 +41,22 @@ export const CONNECTIONS = {
   'comes-after': 'Comes after',
 };
 
+/**
+ * The whole app. An order goes from the page to the data, and a change goes from your computer to the server.
+ * Every lesson shows this picture, see site/viz/whole-app.ts. In content/topics.yml, "stands" says where a lesson stands in it.
+ */
+export const STOPS = {
+  page: { name: 'Page', does: 'shows the menu' },
+  request: { name: 'Request', does: 'carries the order' },
+  service: { name: 'Service', does: 'takes the order' },
+  data: { name: 'Data', does: 'keeps the order' },
+  computer: { name: 'Your computer', does: 'you change a line' },
+  git: { name: 'Git', does: 'keeps the history' },
+  tests: { name: 'Tests', does: 'say if it works' },
+  image: { name: 'Image', does: 'the packed app' },
+  server: { name: 'Server', does: 'runs all of this' },
+};
+
 /** The badge at the lesson to read next. */
 export const NEXT_BADGE = 'Start here';
 

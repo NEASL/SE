@@ -2,7 +2,7 @@
 
 import { globSync, readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
-import { PARTS } from '../site/names.ts';
+import { PARTS, STOPS } from '../site/names.ts';
 import { openAllBlocks, test, watchClipboard } from './helpers.ts';
 import { LESSONS } from './pages.ts';
 
@@ -32,6 +32,14 @@ for (const id of LESSONS) {
       await expect(title).toBeInViewport({ ratio: 1 });
       expect((await title.boundingBox())!.y, `"${part.title}" is not under the header`).toBeGreaterThanOrEqual(header.height);
     }
+  });
+
+  test(`${id}: the picture of the whole app shows the place of the lesson, in colour and in words`, async ({ page }) => {
+    await page.goto(address);
+    const picture = page.locator('#how-it-connects .drawing');
+    const names = await picture.locator('.d-topic > .d-label, .d-topic > .d-app-name > .d-label').allTextContents();
+    const words = (await picture.locator('figcaption strong').textContent())!;
+    expect(words.split(/, | and /).sort()).toEqual(names.length === Object.keys(STOPS).length ? ['the whole app'] : names.sort());
   });
 
   test(`${id}: every word opens its meaning on the screen`, async ({ page }) => {

@@ -78,7 +78,7 @@ The page draws the thin lines and the icons of the parts by itself, so write onl
 | 6. Common mistakes | 3 to 5. For each: what you see, why it happens, how to repair it |
 | 7. Think like a senior | One nuance that most people miss, then the six questions |
 | 8. You and the agent | What the agent can do, what you decide, and what you check |
-| 9. How it connects | Learn first, works together with, comes after. One sentence for each |
+| 9. How it connects | The page draws the whole app, with the place of this lesson. Then learn first, works together with, comes after. One sentence for each |
 | 10. Take it with you | 3 lines to remember, then the sources and the versions |
 | 11. Two questions | Understand: does the main idea stand? Decide: a real situation with a choice. A question may show code or an output |
 
@@ -139,8 +139,10 @@ A note is smaller than a lesson. The title is one question. The text is an answe
 
 ## Topics and the map
 
-The meaning of every word is at the top of `content/topics.yml`. Does a topic have a `hint`? Follow it, because it often holds a question or a choice of the owner. Only what stands behind "An idea:" is free. Take it, or take a better one. Three more rules:
+The meaning of every word is at the top of `content/topics.yml`. Does a topic have a `hint`? Follow it, because it often holds a question or a choice of the owner. Only what stands behind "An idea:" is free. Take it, or take a better one. More rules:
 
 1. `needs` holds only the step right before the topic, so the map stays clean.
 2. `related` says in one sentence why two topics work together. The word on the line is one to three words long.
-3. Old topics never move on the map without a reason. The reader remembers the places.
+3. `stands` says where the topic stands in the picture of the whole app. One or two parts are enough. `all` is only for a lesson about the whole app.
+4. Old topics never move on the map without a reason. The reader remembers the places.
+5. A new topic is a new neighbour for older lessons. The page adds it to their part 9 by itself, with the words from `content/topics.yml`. Is your own sentence better? Then write it there.

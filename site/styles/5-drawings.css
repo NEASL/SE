@@ -27,6 +27,7 @@
 .see-it-tries .button { font: var(--type-label); font-family: var(--code-font); }
 
 .drawing { margin: var(--space-32) 0; }
+.lesson section > .title + .drawing { margin-top: var(--space-24); }
 .drawing figcaption { margin-top: var(--space-16); color: var(--muted); font: var(--type-small); }
 
 @media (--wide) {
@@ -116,6 +117,18 @@
 .d-arrow.d-now .d-arrow-label { color: var(--accent); }
 .d-arrow.d-now .d-arrow-line { stroke: var(--accent); }
 .d-arrow.d-dashed .d-arrow-line path:first-child { stroke-dasharray: 4 4; }
+
+/* The whole app: two ways go down to the server. Inside it, everything stands right under the two ways. See site/viz/whole-app.ts. */
+.d-app-ways { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-32); padding: 0 calc(var(--space-12) + var(--line-mark)); }
+.d-app-ways .d-part { display: flex; flex-direction: column; }
+.d-app-ways .d-arrow { flex: 1; } /* so both ways end at the server, also when one has longer names */
+.d-app-server { display: grid; grid-template-columns: 1fr var(--space-32) 1fr; align-items: center; padding: var(--space-12); }
+.d-app-server > * { grid-column: 1; }
+.d-app-server > .d-back { grid-column: 2; }
+.d-app-server > .d-back + .d-box, .d-app-name { grid-column: 3; }
+.d-app .d-arrow { min-height: var(--space-32); padding: 0; }
+.d-app .d-arrow-line { width: var(--space-24); }
+.d-app .d-back .d-arrow-line { transform: rotate(180deg); }
 
 @media (--wide) {
   .d-flow { flex-direction: row; align-items: center; }

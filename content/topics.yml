@@ -17,6 +17,7 @@
 #   origin    inbox (a wish from the owner) or bridge (added to close a gap)
 #   needs     what to learn first. Only the step right before it, so the map stays clean
 #   related   topics that work together: a short word for the line on the map, and why in one sentence
+#   stands    where it stands in the whole app: page, request, service, data, computer, git, tests, image, server, or all
 #   place     where it is on the map: [from the left, from the top]
 #   checked   the month the sources were last checked
 #   added     the day the lesson went online
@@ -38,6 +39,7 @@
     - to: work-with-agents
       word: used by
       why: Many agents work with commands in a terminal, so you can follow what they do
+  stands: [computer]
   place: [130, 580]
   checked: 2026-12
   added: 2026-12-24
@@ -57,6 +59,7 @@
     - to: npm
       word: helps to find
       why: The shell finds a tool that npm installed only when its folder is in PATH
+  stands: [computer]
   place: [120, 480]
   checked: 2026-12
   added: 2026-12-24
@@ -72,6 +75,7 @@
   status: ready
   origin: inbox
   needs: [terminal]
+  stands: [computer, service]
   place: [270, 430]
   checked: 2026-12
   added: 2026-12-25
@@ -91,6 +95,7 @@
     - to: state-management
       word: feeds
       why: Much of the data on a page comes from a server, over HTTP
+  stands: [request, service]
   place: [810, 120]
   checked: 2026-12
   added: 2026-12-26
@@ -110,6 +115,7 @@
     - to: code-review
       word: ends with
       why: Work from an agent ends with a review, like any other change
+  stands: [computer]
   place: [190, 1000]
   checked: 2026-12
   added: 2026-12-25
@@ -132,6 +138,7 @@
     - to: ci-cd
       word: runs in
       why: A pipeline can run a saved collection before every new version
+  stands: [request, tests]
   place: [250, 20]
   checked: 2026-12
   added: 2026-12-26
@@ -151,6 +158,7 @@
     - to: http-and-apis
       word: travels over
       why: The browser gets both files with the same kind of request as the list of orders
+  stands: [page]
   place: [570, 280]
   checked: 2026-12
   added: 2026-12-27
@@ -171,6 +179,7 @@
     - to: storybook
       word: styles
       why: Bootstrap can style the parts that you show in Storybook
+  stands: [page]
   place: [370, 210]
   checked: 2026-12
   added: 2026-12-27
@@ -193,6 +202,7 @@
     - to: read-code
       word: leads to
       why: To find a cause, you often read code from someone else
+  stands: [page, request, service, data]
   place: [460, 1070]
   checked: 2026-12
   added: 2026-12-27
@@ -208,6 +218,7 @@
   status: ready
   origin: bridge
   needs: [terminal]
+  stands: [server]
   place: [950, 220]
   checked: 2026-12
   added: 2026-12-27
@@ -227,6 +238,7 @@
     - to: npm
       word: uses
       why: The Dockerfile of our order service installs its packages with npm
+  stands: [image, server]
   place: [770, 570]
   checked: 2026-12
   added: 2026-12-24
@@ -243,6 +255,7 @@
   status: coming
   origin: inbox
   needs: [vm-or-container]
+  stands: [server]
   place: [1060, 920]
 
 - id: kinds-of-tests
@@ -256,6 +269,7 @@
   status: coming
   origin: bridge
   needs: [http-and-apis]
+  stands: [tests]
   place: [50, 200]
 
 # --- Level 2 ------------------------------------------------------------------
@@ -271,6 +285,7 @@
   status: coming
   origin: bridge
   needs: [terminal]
+  stands: [git]
   place: [200, 710]
 
 - id: state-management
@@ -284,6 +299,7 @@
   status: coming
   origin: inbox
   needs: [npm]
+  stands: [page]
   place: [560, 190]
 
 - id: small-commits
@@ -297,6 +313,7 @@
   status: coming
   origin: inbox
   needs: [git-basics]
+  stands: [git]
   place: [260, 810]
 
 - id: storybook
@@ -314,6 +331,7 @@
     - to: playwright
       word: tested with
       why: Storybook can test its parts in a real browser, and uses Playwright for that
+  stands: [page]
   place: [430, 120]
 
 - id: spring-boot
@@ -327,6 +345,7 @@
   status: coming
   origin: inbox
   needs: [http-and-apis]
+  stands: [service]
   place: [1030, 0]
 
 - id: jwt
@@ -347,6 +366,7 @@
     - to: security-basics
       word: safe with
       why: Whoever holds the token can act as you, so it needs the same care as a password
+  stands: [request, service]
   place: [1110, 110]
 
 - id: playwright
@@ -364,6 +384,7 @@
     - to: ci-cd
       word: runs in
       why: A pipeline can run the browser tests after every change
+  stands: [page, tests]
   place: [90, 110]
 
 - id: docker-on-mac
@@ -381,6 +402,7 @@
     - to: lima
       word: or with
       why: Lima is another way to run that virtual machine
+  stands: [computer]
   place: [710, 480]
 
 - id: read-code
@@ -394,6 +416,7 @@
   status: coming
   origin: inbox
   needs: [git-basics]
+  stands: [git]
   place: [270, 900]
 
 - id: lima
@@ -407,6 +430,7 @@
   status: coming
   origin: inbox
   needs: [vm-or-container]
+  stands: [computer]
   place: [450, 510]
 
 - id: docker-in-lima
@@ -424,6 +448,7 @@
     - to: docker-on-mac
       word: instead of
       why: It runs your containers like Docker Desktop does, with only open source parts
+  stands: [computer]
   place: [750, 380]
 
 - id: alpine
@@ -437,6 +462,7 @@
   status: coming
   origin: inbox
   needs: [docker]
+  stands: [image]
   place: [910, 490]
 
 - id: images-and-registries
@@ -454,6 +480,7 @@
     - to: ci-cd
       word: filled by
       why: A pipeline often builds the image and sends it to the registry
+  stands: [image]
   place: [680, 700]
 
 - id: code-review
@@ -467,6 +494,7 @@
   status: coming
   origin: inbox
   needs: [small-commits, read-code]
+  stands: [git]
   place: [330, 1010]
 
 - id: nexus
@@ -484,6 +512,7 @@
     - to: npm
       word: stores
       why: Nexus can keep the npm packages that a whole team uses
+  stands: [image]
   place: [310, 530]
 
 - id: managed-stack
@@ -497,6 +526,7 @@
   status: coming
   origin: inbox
   needs: [on-prem]
+  stands: [server]
   place: [1000, 1190]
 
 - id: infrastructure-as-code
@@ -514,6 +544,7 @@
     - to: managed-stack
       word: describes
       why: The files can describe every layer, also the ones that a provider runs for you
+  stands: [server]
   place: [810, 1150]
 
 - id: bicep
@@ -527,6 +558,7 @@
   status: coming
   origin: inbox
   needs: [infrastructure-as-code]
+  stands: [server]
   place: [970, 1090]
 
 - id: what-to-test
@@ -544,6 +576,7 @@
     - to: trade-offs
       word: is a
       why: Choosing tests is a trade-off between safety and time
+  stands: [tests]
   place: [60, 1090]
 
 - id: kubernetes
@@ -561,6 +594,7 @@
     - to: on-prem
       word: can run on
       why: A cluster can run on your own servers or in a cloud
+  stands: [server]
   place: [850, 900]
 
 - id: helm
@@ -578,6 +612,7 @@
     - to: infrastructure-as-code
       word: same idea as
       why: A Helm chart also describes in files what must run
+  stands: [server]
   place: [770, 1050]
 
 - id: ci-cd
@@ -591,6 +626,7 @@
   status: coming
   origin: bridge
   needs: [git-basics, kinds-of-tests]
+  stands: [git, tests, image, server]
   place: [300, 620]
 
 # --- Level 3 ------------------------------------------------------------------
@@ -610,6 +646,7 @@
     - to: http-and-apis
       word: checks
       why: The contract describes the requests and the answers between two services
+  stands: [request, tests]
   place: [0, 20]
 
 - id: security-basics
@@ -627,6 +664,7 @@
     - to: ci-cd
       word: protects
       why: A pipeline holds secrets, so it needs the same care as a server
+  stands: [all]
   place: [460, 820]
 
 - id: docker-hardened-images
@@ -644,6 +682,7 @@
     - to: security-basics
       word: helps with
       why: Fewer packages in an image means fewer known problems to fix
+  stands: [image]
   place: [870, 670]
 
 - id: docker-in-docker
@@ -661,6 +700,7 @@
     - to: ci-cd
       word: used in
       why: Some pipelines build images from inside a container
+  stands: [image]
   place: [610, 610]
 
 - id: cloud-foundry
@@ -681,6 +721,7 @@
     - to: spring-boot
       word: runs
       why: You give it the finished app as one file, and it adds Java and runs it
+  stands: [server]
   place: [1110, 1020]
 
 - id: openshift
@@ -694,6 +735,7 @@
   status: coming
   origin: inbox
   needs: [kubernetes]
+  stands: [server]
   place: [920, 990]
 
 - id: trade-offs
@@ -711,6 +753,7 @@
     - to: managed-stack
       word: seen in
       why: Who runs which layer is a trade-off between control and work
+  stands: [all]
   place: [500, 1190]
 
 - id: kata-containers
@@ -728,6 +771,7 @@
     - to: vm-or-container
       word: mixes
       why: It puts containers in small virtual machines, so it mixes both ideas
+  stands: [server]
   place: [960, 580]
 
 - id: logs-and-metrics
@@ -745,6 +789,7 @@
     - to: kubernetes
       word: watches
       why: In a cluster the copies come and go, so you need logs that stay
+  stands: [service, server]
   place: [630, 920]
 
 - id: design-note
@@ -762,4 +807,5 @@
     - to: work-with-agents
       word: helps with
       why: A clear note is also a good task for an agent
+  stands: [all]
   place: [250, 1190]

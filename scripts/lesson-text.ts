@@ -191,30 +191,36 @@ ${renderBlock(nuance.body)}
   /**
    * Part 9. Every line starts with a topic, so it can show the mark of that topic.
    * The lines must say the same as topics.yml, because the map shows those.
+   * A newer topic may be missing in the text. Then its line comes from topics.yml, so no lesson ever forgets a neighbour.
    */
   function connections(body: string): Html {
     const { before, sections } = cutAt('###', body);
-    const isTogether = (other: Topic) => topic.related.some((link) => link.to === other.id) || other.related.some((link) => link.to === topic.id);
+    const linkFrom = (other: Topic) => other.related.find((link) => link.to === topic.id);
     const belongs: Record<string, (other: Topic) => boolean> = {
       [CONNECTIONS['learn-first']]: (other) => topic.needs.includes(other.id),
-      [CONNECTIONS['works-together-with']]: isTogether,
+      [CONNECTIONS['works-together-with']]: (other) => topic.related.some((link) => link.to === other.id) || linkFrom(other) !== undefined,
       [CONNECTIONS['comes-after']]: (other) => other.needs.includes(topic.id),
     };
     const named = new Set<string>();
-    const groups = sections.map(({ title, body: text }) => {
-      const rows = text.split('\n').filter((line) => line.trim() !== '').map((line) => {
-        const match = /^- \[([^\]]+)\]\(topic:([\w-]+)\): (.+)$/.exec(line);
-        if (!match) return fail(`in "How it connects", this line must look like "- [Name](topic:id): one sentence": ${line}`);
-        const other = findTopic(match[2]!);
-        if (!belongs[title]!(other)) fail(`"How it connects" has "${other.id}" under "${title}", but content/topics.yml does not say so.`);
-        named.add(other.id);
-        return html`<li class="connection area-${other.area}" data-topic="${other.id}">${mark(markOf(other))}<p><a href="${topicAddress(other)}">${match[1]}</a><br>${renderLine(match[3]!)}</p></li>`;
-      });
-      return html`<h3>${title}</h3><ul class="connections">${rows}</ul>`;
-    });
+    const row = (other: Topic, name: string, words: Html) => {
+      named.add(other.id);
+      return html`<li class="connection area-${other.area}" data-topic="${other.id}">${mark(markOf(other))}<p><a href="${topicAddress(other)}">${name}</a><br>${words}</p></li>`;
+    };
+    const written = new Map(sections.map(({ title, body: text }) => [title, text.split('\n').filter((line) => line.trim() !== '').map((line) => {
+      const match = /^- \[([^\]]+)\]\(topic:([\w-]+)\): (.+)$/.exec(line);
+      if (!match) return fail(`in "How it connects", this line must look like "- [Name](topic:id): one sentence": ${line}`);
+      const other = findTopic(match[2]!);
+      if (!belongs[title]!(other)) fail(`"How it connects" has "${other.id}" under "${title}", but content/topics.yml does not say so.`);
+      return row(other, match[1]!, renderLine(match[3]!));
+    })]));
     for (const id of [...topic.needs, ...topic.related.map((link) => link.to)]) {
       if (!named.has(id)) fail(`"How it connects" does not name "${id}", but content/topics.yml says that they are connected.`);
     }
+    const groups = Object.entries(belongs).map(([title, isNeighbour]) => {
+      const newer = site.topics.filter((other) => isNeighbour(other) && !named.has(other.id)).map((other) => row(other, other.title, html`${linkFrom(other)?.why ?? other.short}.`));
+      const rows = [...(written.get(title) ?? []), ...newer];
+      return rows.length > 0 && html`<h3>${title}</h3><ul class="connections">${rows}</ul>`;
+    });
     return html`${renderBlock(before)}${groups}`;
   }
 

@@ -244,6 +244,12 @@ These topics were not in the inbox. Each one closes a gap:
 | Infrastructure as code | Bicep is one tool for this idea |
 | CI/CD pipelines | They connect the code, the tests, the images and the servers |
 
+### Every lesson shows the whole app
+
+- **What:** "How it connects" shows one picture of the whole app, with the way of an order and the way of a change. Only the place of the lesson has a colour. Since 28 December 2026.
+- **Why:** The small drawing before it showed the lessons before and after, and the list below said the same. Nothing showed where a tool stands in a real app. A picture that is always the same stays in the head.
+- **What else:** A new picture of the app in each lesson. It can show more, but then the reader begins again every time.
+
 ## What a wish means
 
 Some wishes can mean more than one thing. Each line here says what an agent understood. Is it wrong? Tell an agent, or change the `hint` in `content/topics.yml`.

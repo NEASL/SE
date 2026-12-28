@@ -67,12 +67,13 @@ if (!topic) {
   origin: inbox
   needs: []
   related: []
+  stands: []
   place: [${freePlace().join(', ')}]
 `;
   const text = readFileSync(TOPICS, 'utf8');
   const next = text.indexOf(`# --- Level ${Number(level) + 1}`);
   writeFileSync(TOPICS, next < 0 ? `${text.trimEnd()}\n\n${entry}` : `${text.slice(0, next)}${entry}\n${text.slice(next)}`);
-  console.log(`${TOPICS}: "${id}" stands at the end of level ${level}. Move it to its best place on the path, and fill in the title, the meaning and the connections.`);
+  console.log(`${TOPICS}: "${id}" stands at the end of level ${level}. Move it to its best place on the path, and fill in the title, the meaning, the connections and its place in the whole app.`);
 }
 if (only === 'topic') process.exit(0);
 

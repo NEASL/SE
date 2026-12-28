@@ -107,6 +107,14 @@ Does the idea live in an order, like "first this, then that"? Then it can be a s
 
 Can the reader change something in this order, like losing one message? Then a drawing that calculates teaches more than a sequence.
 
+### The whole app
+
+"How it connects" shows the same picture in every lesson: `site/viz/whole-app.ts`. An order goes down on the left, and a change goes down on the right. Both end on the server. Only the place of the lesson has a colour.
+
+1. The picture itself never changes from lesson to lesson. So after a few lessons, the reader has the whole app in the head. A new part in it needs a yes from the owner.
+2. The names are in `STOPS` in `site/names.ts`. The place of a lesson is `stands` in `content/topics.yml`.
+3. Does your own drawing show several parts of the app? Then use the same names and the same directions.
+
 ## The map
 
 1. **Far away:** only the areas. **Nearer:** every topic with its name. **Close:** also the meaning, and words on the lines.

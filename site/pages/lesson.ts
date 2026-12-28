@@ -2,14 +2,13 @@
 
 import { html, type Html } from '../html.ts';
 import { icon, mark } from '../icons/icons.ts';
-import { CONNECTIONS, END_BUTTONS, KINDS, PARTS, STATES, SUB_TITLES, TABS, type Part, type PartId } from '../names.ts';
+import { END_BUTTONS, KINDS, PARTS, STATES, SUB_TITLES, TABS, type Part, type PartId } from '../names.ts';
 import type { Term, Topic } from '../types.ts';
-import { arrow, box, figure, flow, part, stack } from '../viz/kit.ts';
+import { wholeApp } from '../viz/whole-app.ts';
 import { closedBlock, eyebrow, markName, stateWord, type TopicView } from './parts.ts';
 
 type LessonPage = {
   topic: Topic;
-  topics: Topic[];
   view: TopicView;
   /** The text of each part. */
   parts: Record<PartId, Html>;
@@ -27,31 +26,6 @@ type LessonPage = {
 export const monthInWords = (month: string): string =>
   new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-/** The small map in "How it connects". It comes from topics.yml, like the big map. */
-function neighbours(topic: Topic, topics: Topic[]): Html {
-  const before = topics.filter((other) => topic.needs.includes(other.id));
-  const after = topics.filter((other) => other.needs.includes(topic.id));
-  const together = topics.filter((other) => topic.related.some((link) => link.to === other.id) || other.related.some((link) => link.to === topic.id));
-
-  const names = (list: Topic[]) => list.map((other) => other.title).join(', ');
-  const column = (title: string, list: Topic[]) => part(title, stack(...list.map((other) => box({ label: other.title }))));
-  const { 'learn-first': nameBefore, 'works-together-with': nameTogether, 'comes-after': nameAfter } = CONNECTIONS;
-  const words = [
-    before.length > 0 && `${nameBefore}: ${names(before)}.`,
-    after.length > 0 && `${nameAfter}: ${names(after)}.`,
-    together.length > 0 && `${nameTogether}: ${names(together)}.`,
-  ];
-  return figure(
-    flow(
-      ...(before.length > 0 ? [column(nameBefore, before), arrow()] : []),
-      stack(box({ label: topic.title, look: 'topic' }), ...(together.length > 0 ? [column(nameTogether, together)] : [])),
-      ...(after.length > 0 ? [arrow(), column(nameAfter, after)] : []),
-    ),
-    words.filter(Boolean).join(' '),
-    { textSaysIt: true },
-  );
-}
-
 /** The meaning of a term. It is on the page already, so a tap shows it at once. */
 export const termCards = (terms: Term[], base: string): Html[] =>
   terms.map((term) => html`<div class="term-card" id="term-${term.id}" popover><p><strong>${term.name}.</strong> ${term.meaning}</p><p><a href="${base}terms/#${term.id}">See it in ${TABS.terms}</a></p></div>`);
@@ -62,11 +36,11 @@ function partSection({ id, title, icon: name }: Part, page: LessonPage): Html {
   return html`<section class="lesson-part" id="${id}"><h2 class="title part-title">${icon(name)}${title}</h2>${partBody(id, page)}</section>`;
 }
 
-/** Three parts get something from the page around their text: the box to play with, the small map, and the sources. */
+/** Three parts get something from the page around their text: the box to play with, the picture of the whole app, and the sources. */
 function partBody(id: PartId, page: LessonPage): Html {
   const text = page.parts[id];
   if (id === 'see-it') return html`${text}${page.seeIt}`;
-  if (id === 'how-it-connects') return html`${neighbours(page.topic, page.topics)}${text}<p><a href="${page.base}map/#${page.topic.id}">See it on the map</a></p>`;
+  if (id === 'how-it-connects') return html`${wholeApp(page.topic.stands)}${text}<p><a href="${page.base}map/#${page.topic.id}">See it on the map</a></p>`;
   if (id === 'take-it-with-you') {
     return html`<div class="remember">${text}</div>
 <div class="sources"><h3>${SUB_TITLES.sources}</h3>${page.sources}<p>Last checked: ${monthInWords(page.topic.checked!)}</p></div>`;

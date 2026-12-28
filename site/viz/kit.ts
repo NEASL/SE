@@ -123,7 +123,7 @@ export const part = (title: string, ...items: Html[]): Html =>
  * A still drawing in the text. The words under it say the same as the drawing.
  * When the text right below says it already, the words are only there for a screen reader.
  */
-export const figure = (drawing: Html, words: string, { textSaysIt = false } = {}): Html =>
+export const figure = (drawing: Html, words: string | Html, { textSaysIt = false } = {}): Html =>
   html`<figure class="drawing"><div class="d-stage">${drawing}</div><figcaption${textSaysIt && raw(' class="visually-hidden"')}>${words}</figcaption></figure>`;
 
 // --- Drawings that you can play with -----------------------------------------

@@ -74,7 +74,7 @@ content/       what the site says: wishes, topics, lessons, notes, terms, areas
 design/        every colour, size and space
 site/          how the site looks and works: pages, styles, scripts, map
   names.ts     every name that stands in more than one place
-  viz/         the kit of parts for all drawings
+  viz/         the kit of parts for all drawings, and the picture of the whole app
 scripts/       the build, the checks and the small helpers
 tests/         what a real browser checks, and how the inbox is read
 automations/   the three roles that keep the site growing and clean

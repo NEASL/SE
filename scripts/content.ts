@@ -4,6 +4,7 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { isNode, LineCounter, parseDocument } from 'yaml';
 import { isIcon } from '../site/icons/icons.ts';
+import { STOPS } from '../site/names.ts';
 import type { Area, Config, Term, Topic, Track } from '../site/types.ts';
 
 type Path = (string | number)[];
@@ -76,6 +77,7 @@ const LISTS: Record<string, { fits: (value: unknown) => boolean; like: string }>
   also: { fits: isText, like: '[one name, "443"]. Numbers need quotes' },
   needs: { fits: isText, like: '[terminal, npm]' },
   related: { fits: isItem, like: 'the one under "docker" in content/topics.yml' },
+  stands: { fits: isText, like: '[image, server]' },
   place: { fits: Number.isFinite, like: '[420, 180]' },
 };
 
@@ -164,7 +166,8 @@ export function readAreas(problems: Problems): Area[] {
 const LEAST_ROOM = 80;
 /** And a line stays this far from every topic that it does not connect. Nearer than that, it looks like a line to this topic. */
 const LEAST_ROOM_FOR_A_LINE = 12;
-const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'place', 'checked', 'added', 'viewed'];
+const TOPIC_WORDS = ['id', 'title', 'short', 'hint', 'also', 'area', 'level', 'track', 'status', 'origin', 'needs', 'related', 'stands', 'place', 'checked', 'added', 'viewed'];
+const PLACES_IN_THE_APP = [...Object.keys(STOPS), 'all'];
 
 const NOWHERE: Topic['place'] = [NaN, NaN]; // a topic without a place gets its own message
 
@@ -191,6 +194,7 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
     topic.also ??= [];
     topic.needs ??= [];
     topic.related ??= [];
+    topic.stands ??= [];
 
     checkKeys(yaml, [index], topic, TOPIC_WORDS, problems);
     checkTexts(yaml, [index], topic, ['title', 'short', ...('hint' in topic ? ['hint'] : [])], problems);
@@ -213,6 +217,9 @@ export function readTopics(areas: Area[], problems: Problems): Topic[] {
       if (!position.has(link.to)) wrong(['related', at], `"${topic.id}" is related to "${link.to}", but there is no topic with that id.`);
       if (!isText(link.word) || !isText(link.why)) wrong(['related', at], `the link from "${topic.id}" to "${link.to}" needs a "word" for the map and a "why" of one sentence.`);
     });
+
+    const unknown = topic.stands.find((stop) => !PLACES_IN_THE_APP.includes(stop));
+    if (topic.stands.length === 0 || unknown) wrong(['stands'], `"stands" of "${topic.id}" says where it stands in the whole app, like [image, server]. ${unknown ? `I do not know "${unknown}". ` : ''}Use one or more of these: ${PLACES_IN_THE_APP.join(', ')}.`);
 
     if (topic.needs.length + topic.related.length === 0 && !usedByOthers.has(topic.id)) wrong(['id'], `"${topic.id}" has no connection. Every topic needs at least one.`);
 
