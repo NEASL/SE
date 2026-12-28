@@ -42,7 +42,7 @@ All this is one commit. Push it, and run `npm run todo -- lesson` once more, bec
 5. **Write** as `docs/LESSONS.md` says: the idea, the problem, the old ways, why this won, and then deeper step by step. Show the real file, request, log or error. Do not explain software with a kitchen.
 6. **Run every command yourself,** in the order of the lesson, in an empty folder. Copy the real output. Can this computer not run it? Say so in the lesson, and name the source.
 7. **Build "See it"** in `viz.ts`: one idea, and something that surprises the reader a little. First write down the question that a good reader asks at this place. Then build the smallest thing that answers it, and that also answers the next question. "Drawings" in `docs/DESIGN.md` shows ways that worked, and you may find a better one. Does another part of the lesson need something to play with too? Build a second one.
-8. **Connect it:** the terms, the lines in `content/topics.yml`, and part 9. Then set `status: ready`, `checked` and `added`. Read the wish once more: does the lesson answer it? Then tick it.
+8. **Connect it:** the terms, the lines in `content/topics.yml`, and part 9. Then set `status: ready`, `checked` and `added`. Read the wish and the `hint` once more: does the lesson answer both? Then tick the wish, and take the `hint` out.
 
 ## 3. Is it good enough?
 

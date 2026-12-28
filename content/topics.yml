@@ -8,7 +8,7 @@
 #
 # What the words mean:
 #   short     the meaning in one line
-#   hint      what this lesson should show, or an idea for it. Only for the writer, never on the site
+#   hint      what this lesson should show, or an idea for it. Only for the writer, who takes it out in the end
 #   also      other names, so the search finds them
 #   area      an id from content/areas.yml
 #   level     1, 2 or 3. Their names are in site/names.ts
@@ -254,7 +254,6 @@
 - id: bootstrap
   title: Bootstrap
   short: Ready-made styles for buttons, forms and layouts on a web page
-  hint: The CSS framework, not the start of an app.
   also: [CSS framework, grid, utility classes]
   area: frontend
   level: 1

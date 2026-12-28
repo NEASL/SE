@@ -86,6 +86,7 @@ function lesson(): string[] {
     ...repairs.list.map((repair) => `Repair the inbox. ${repair}`),
     ...wishes.filter((wish) => wish.ids.length === 0).map((wish) => `New wish in the inbox, line ${wish.line}: ${wish.words}`),
     ...goneWishes(),
+    ...ready.filter((topic) => topic.hint).map((topic) => `The lesson "${topic.id}" is online, but it still has a "hint" in content/topics.yml. Does the lesson show this already? If not, add it. Then take the hint out: ${topic.hint}`),
     ...nextLessons(),
     ...noticedFor('lesson').map((line) => `From the report: ${line}`),
   ];
