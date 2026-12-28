@@ -222,12 +222,14 @@ Did a choice change later? Do not rewrite it. Add a line "Changed" below it.
 - **What:** JWT is in "Backend", on level 2, right after Spring Boot.
 - **Why:** The token travels in a request, so the reader needs HTTP first. And a backend is the place that checks it.
 - **What else:** Make it a part of "Security basics". But it has enough inside for its own lesson.
+- **Changed on 28 December 2026:** JWT comes after the new topic "Login and access". The reader first needs the two questions: who are you, and what may you do? A signed token is one way to carry the answer.
 
 ### HTML and CSS come before Bootstrap
 
 - **What:** A new bridge topic, "HTML and CSS", stands right before Bootstrap on the path. Since 27 December 2026.
 - **Why:** Bootstrap is a big CSS file with classes for your HTML. Whoever does not know an element, a class and the cascade can copy it, but cannot decide with it. State management and Playwright work with a page too.
 - **What else:** Explain both languages in three sentences inside the Bootstrap lesson. That is too little to see why your own colour does not win.
+- **Changed on 28 December 2026:** Both stand at the end of level 1 now, because the frontend has less weight. No lesson before them needs them.
 
 ### Eight bridges at the start
 
@@ -243,6 +245,12 @@ These topics were not in the inbox. Each one closes a gap:
 | Images and registries | Nexus and Kubernetes get images from a registry |
 | Infrastructure as code | Bicep is one tool for this idea |
 | CI/CD pipelines | They connect the code, the tests, the images and the servers |
+
+### Eight topics about architecture, backend and security
+
+- **What:** The inbox has eight new lines, as ideas from an agent. They are architecture, databases, login, API design, services, queues, failures and threat models. The owner deletes what is not wanted. Since 28 December 2026.
+- **Why:** Two of 45 topics were about the backend, and none about architecture. So the path could not lead to its goal. Each of the eight is a choice that comes with every bigger app.
+- **What else:** Add them one by one, as bridges. Two bridges in a week are right for small gaps, and this was a big one. Caching and HTTPS have no own topic yet, because other lessons can carry them.
 
 ### Every lesson shows the whole app
 

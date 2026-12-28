@@ -10,7 +10,7 @@
 
 - id: foundations
   name: Foundations
-  about: How computers, networks and the web work
+  about: How computers, networks and the web work, and how an app is made of parts
   colour: { dark: "#8EA2F5", light: "#3F4FB8" }
   icon: layers
 
@@ -28,7 +28,7 @@
 
 - id: backend
   name: Backend
-  about: Services, APIs on the server, and data
+  about: Services, APIs on the server, and data. Also who may use them, and how they work together
   colour: { dark: "#C29BF0", light: "#7442B8" }
   icon: server
 

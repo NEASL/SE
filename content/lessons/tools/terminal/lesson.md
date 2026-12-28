@@ -335,6 +335,7 @@ The agent shows you a line and waits for your yes. These questions take ten seco
 ### Works together with
 
 - [Work with agents](topic:work-with-agents): Many agents work with commands in a terminal, so you can follow what they do.
+- [Find the cause of a bug](topic:find-the-cause): The search begins with three commands on the log.
 
 ### Comes after
 

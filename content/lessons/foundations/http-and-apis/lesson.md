@@ -453,9 +453,11 @@ Then send one good and three bad requests with curl -i, and show me the output a
 ### Comes after
 
 - [Postman](topic:postman): It sends requests like curl does, but in a window, and you can save them.
+- [Find the cause of a bug](topic:find-the-cause): It follows one order through the whole app, to the step that breaks it.
 - [Kinds of tests](topic:kinds-of-tests): Some call a function, and others send real requests.
+- [Architecture in one picture](topic:architecture): It draws all parts of an app, and many arrows between them are requests.
+- [Databases](topic:databases): They keep the orders when the service starts again.
 - [Spring Boot](topic:spring-boot): It builds the same order service in Java, with the same API.
-- [JWT](topic:jwt): Every request stands alone, so it brings a signed text that says who is asking.
 
 ## Take it with you
 

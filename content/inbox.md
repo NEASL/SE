@@ -53,6 +53,16 @@
 - [ ] Helm → helm
 - [ ] Kata Containers → kata-containers
 
+### Architecture, backend and security (ideas from an agent, delete what you do not want)
+- [ ] Architecture: how to see and draw a whole app in one picture → architecture
+- [ ] Databases: where an app keeps its data → databases
+- [ ] Login and access: who are you, and what may you do → login-and-access
+- [ ] API design: change one part without breaking the others → api-design
+- [ ] One app or many services: when to cut an app into parts → one-app-or-services
+- [ ] Queues and events: work that can wait → queues
+- [ ] When one part fails: time limits, second tries and a plan B → when-a-part-fails
+- [ ] Threat model: find the weak places of a design first → threat-model
+
 ## Later
 
 ### Engineering mindset (ideas from an agent, delete what you do not want)

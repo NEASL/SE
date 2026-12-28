@@ -144,47 +144,6 @@
   added: 2026-12-26
   viewed: 2026-12-27
 
-- id: html-and-css
-  title: HTML and CSS
-  short: HTML says what is on a web page, and CSS says how it looks
-  also: [web page, stylesheet, semantic HTML]
-  area: frontend
-  level: 1
-  track: now
-  status: ready
-  origin: bridge
-  needs: []
-  related:
-    - to: http-and-apis
-      word: travels over
-      why: The browser gets both files with the same kind of request as the list of orders
-  stands: [page]
-  place: [570, 280]
-  checked: 2026-12
-  added: 2026-12-27
-  viewed: 2026-12-27
-
-- id: bootstrap
-  title: Bootstrap
-  short: Ready-made styles for buttons, forms and layouts on a web page
-  hint: The CSS framework, not the start of an app.
-  also: [CSS framework, grid, utility classes]
-  area: frontend
-  level: 1
-  track: now
-  status: ready
-  origin: inbox
-  needs: [html-and-css, npm]
-  related:
-    - to: storybook
-      word: styles
-      why: Bootstrap can style the parts that you show in Storybook
-  stands: [page]
-  place: [370, 210]
-  checked: 2026-12
-  added: 2026-12-27
-  viewed: 2026-12-27
-
 - id: find-the-cause
   title: Find the cause of a bug
   short: How to look behind the symptom, step by step, until you find the real cause
@@ -272,7 +231,80 @@
   stands: [tests]
   place: [50, 200]
 
+- id: html-and-css
+  title: HTML and CSS
+  short: HTML says what is on a web page, and CSS says how it looks
+  also: [web page, stylesheet, semantic HTML]
+  area: frontend
+  level: 1
+  track: now
+  status: ready
+  origin: bridge
+  needs: []
+  related:
+    - to: http-and-apis
+      word: travels over
+      why: The browser gets both files with the same kind of request as the list of orders
+  stands: [page]
+  place: [570, 280]
+  checked: 2026-12
+  added: 2026-12-27
+  viewed: 2026-12-27
+
+- id: bootstrap
+  title: Bootstrap
+  short: Ready-made styles for buttons, forms and layouts on a web page
+  hint: The CSS framework, not the start of an app.
+  also: [CSS framework, grid, utility classes]
+  area: frontend
+  level: 1
+  track: now
+  status: ready
+  origin: inbox
+  needs: [html-and-css, npm]
+  related:
+    - to: storybook
+      word: styles
+      why: Bootstrap can style the parts that you show in Storybook
+  stands: [page]
+  place: [370, 210]
+  checked: 2026-12
+  added: 2026-12-27
+  viewed: 2026-12-27
+
 # --- Level 2 ------------------------------------------------------------------
+
+- id: architecture
+  title: Architecture in one picture
+  short: How to draw the parts of an app, what goes between them, and who depends on whom
+  hint: "Every lesson shows this picture of the coffee shop in \"How it connects\". Explain it here once. Then the reader draws one for another app, with the first two levels of the C4 model and no more. An idea: the reader takes one part away, and sees what stops and what still works."
+  also: [architecture, system design, C4 model, diagram]
+  area: foundations
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [http-and-apis]
+  stands: [all]
+  place: [730, 20]
+
+- id: databases
+  title: Databases
+  short: Keep the data of an app safe, also after a restart and with many guests at once
+  hint: "The reader knows tables and a little SQL, so begin there. New is what an app needs: orders that survive a restart, and two guests in the same moment. Choose the database of the shop, and write it into docs/LESSONS.md. An idea: two guests order the last tea at the same time, once without a transaction and once with one."
+  also: [database, SQL, PostgreSQL, transaction, index]
+  area: backend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [http-and-apis]
+  related:
+    - to: spring-boot
+      word: used by
+      why: A backend service keeps its data there
+  stands: [data]
+  place: [1150, 60]
 
 - id: git-basics
   title: Git basics
@@ -288,52 +320,6 @@
   stands: [git]
   place: [200, 710]
 
-- id: state-management
-  title: State management
-  short: Where the data of a page lives, who may change it, and what updates after a change
-  hint: "React first, then a short table with the same ideas in Angular and Vue. Does the reader know what a component is by then? If not, a bridge comes first. An idea: two parts of a page keep their own copy of the same order, and after one click they do not agree any more."
-  also: [React, Angular, Vue]
-  area: frontend
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [npm]
-  stands: [page]
-  place: [560, 190]
-
-- id: small-commits
-  title: Small changes and clean commits
-  short: Why one small and clear change at a time is safer to check and to undo
-  hint: "An idea: version 2 has a bug, and the reader must take it back. With one big commit, two good changes go away too. With small ones, only the bug goes away."
-  also: [Git, commit]
-  area: mindset
-  level: 2
-  track: later
-  status: coming
-  origin: inbox
-  needs: [git-basics]
-  stands: [git]
-  place: [260, 810]
-
-- id: storybook
-  title: Storybook
-  short: A place to build and look at each part of a page on its own
-  hint: "An idea: one order button with a very long name, while it loads, and after an error. The reader tries to see each case on the real page first."
-  also: [components, UI]
-  area: frontend
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [state-management]
-  related:
-    - to: playwright
-      word: tested with
-      why: Storybook can test its parts in a real browser, and uses Playwright for that
-  stands: [page]
-  place: [430, 120]
-
 - id: spring-boot
   title: Spring Boot
   short: A Java framework to build a backend service with little setup
@@ -348,6 +334,20 @@
   stands: [service]
   place: [1030, 0]
 
+- id: login-and-access
+  title: Login and access
+  short: How a service finds out who you are, and decides what you may do
+  hint: "Keep the two questions apart, and use their real names: authentication and authorization. Sessions and roles belong here, and the signed token has its own lesson. One closed block says what OAuth and OpenID Connect add. An idea: the reader changes the number in the address of an order, and can read the order of somebody else."
+  also: [authentication, authorization, session, roles, OAuth, OpenID Connect]
+  area: backend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [databases]
+  stands: [request, service]
+  place: [1120, 230]
+
 - id: jwt
   title: JWT
   short: A signed text that tells a service who you are, with every request
@@ -358,7 +358,7 @@
   track: now
   status: coming
   origin: inbox
-  needs: [http-and-apis]
+  needs: [login-and-access]
   related:
     - to: spring-boot
       word: checked by
@@ -367,49 +367,67 @@
       word: safe with
       why: Whoever holds the token can act as you, so it needs the same care as a password
   stands: [request, service]
-  place: [1110, 110]
+  place: [1070, 140]
 
-- id: playwright
-  title: Playwright
-  short: Tests your site in a real browser, the way a visitor uses it
-  hint: "Use TypeScript, and no other language. This website uses Playwright too, so its own tests can be an example. An idea: the page needs two seconds for its orders. The reader compares a fixed pause with a test that waits for the text."
-  also: [end-to-end test, TypeScript, browser test]
-  area: testing
+- id: security-basics
+  title: Security basics
+  short: "Secrets, access and updates: the habits that keep a system safe"
+  hint: "Say also what HTTPS protects, and what it does not. An idea: the log of the order service, and one request in it is an attack. The reader finds it, and then chooses which repair would have stopped it."
+  also: [secrets, passwords, least privilege]
+  area: mindset
   level: 2
-  track: now
+  track: later
   status: coming
   origin: inbox
-  needs: [kinds-of-tests]
+  needs: [git-basics]
   related:
     - to: ci-cd
-      word: runs in
-      why: A pipeline can run the browser tests after every change
-  stands: [page, tests]
-  place: [90, 110]
+      word: protects
+      why: A pipeline holds secrets, so it needs the same care as a server
+  stands: [all]
+  place: [460, 820]
 
-- id: docker-on-mac
-  title: Docker on Mac
-  short: Why a Mac needs a small virtual machine with Linux to run containers
-  hint: "An idea: one request goes from the browser on the Mac through the virtual machine into the container, and back. The reader stops one part, and reads the real error."
-  also: [Docker Desktop, macOS]
-  area: containers
+- id: trade-offs
+  title: "Trade-offs: every choice has a price"
+  short: How to see the price of a choice before you make it
+  hint: "An idea: one real decision of the shop, with real numbers. The reader moves one slider, like the answer time or the cost, and sees what gets worse."
+  also: [decision]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: []
+  related:
+    - to: managed-stack
+      word: seen in
+      why: Who runs which layer is a trade-off between control and work
+  stands: [all]
+  place: [500, 1190]
+
+- id: api-design
+  title: API design
+  short: How two programs agree on their requests, so each one can change without breaking the other
+  hint: "Names, errors, long lists and versions, and always with the question who breaks. An idea: one field gets a better name. The reader renames it, adds a second one, or makes a version 2. Then the old kitchen screen asks, and shows what is left of it."
+  also: [REST, OpenAPI, versioning, backward compatible]
+  area: backend
   level: 2
   track: now
   status: coming
   origin: inbox
-  needs: [docker]
+  needs: [architecture]
   related:
-    - to: lima
-      word: or with
-      why: Lima is another way to run that virtual machine
-  stands: [computer]
-  place: [710, 480]
+    - to: pact
+      word: checked by
+      why: A contract test finds a change that breaks the other side
+  stands: [request]
+  place: [910, -80]
 
-- id: read-code
-  title: Read code you did not write
-  short: How to find your way in code that is new to you, without reading every line
-  hint: "An idea: a real small project, and one question about it. The reader may open only five files, and finds the line."
-  also: [codebase]
+- id: small-commits
+  title: Small changes and clean commits
+  short: Why one small and clear change at a time is safer to check and to undo
+  hint: "An idea: version 2 has a bug, and the reader must take it back. With one big commit, two good changes go away too. With small ones, only the bug goes away."
+  also: [Git, commit]
   area: mindset
   level: 2
   track: later
@@ -417,53 +435,7 @@
   origin: inbox
   needs: [git-basics]
   stands: [git]
-  place: [270, 900]
-
-- id: lima
-  title: Lima
-  short: Starts small virtual machines with Linux on a Mac, from the terminal
-  hint: "An idea: the reader changes one line in the real settings file, like the memory or a shared folder. Then the inside of the virtual machine is different."
-  also: [limactl, Colima, virtual machine]
-  area: tools
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [vm-or-container]
-  stands: [computer]
-  place: [450, 510]
-
-- id: docker-in-lima
-  title: Docker in Lima
-  short: Runs the Docker engine inside a virtual machine of Lima, without Docker Desktop
-  hint: "An idea: the reader follows one docker ps from the Mac through a socket into the virtual machine. What does the reader look after now that Docker Desktop did before?"
-  also: [limactl]
-  area: containers
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [lima]
-  related:
-    - to: docker-on-mac
-      word: instead of
-      why: It runs your containers like Docker Desktop does, with only open source parts
-  stands: [computer]
-  place: [750, 380]
-
-- id: alpine
-  title: Alpine
-  short: A very small Linux, often used as the base of an image
-  hint: "An idea: the same app on Debian and on Alpine, with real sizes. Then a package that was built for Debian does not start on Alpine. Show the real error, and why."
-  also: [Alpine Linux, base image, musl]
-  area: containers
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [docker]
-  stands: [image]
-  place: [910, 490]
+  place: [260, 810]
 
 - id: images-and-registries
   title: Images and registries
@@ -483,37 +455,37 @@
   stands: [image]
   place: [680, 700]
 
-- id: code-review
-  title: Code review
-  short: How to give feedback that helps, and how to take it
-  hint: "An idea: a real change of 20 lines, with one real problem in it. The reader writes a comment first, and then compares it with a good one."
-  also: [pull request, feedback]
-  area: mindset
-  level: 2
-  track: later
-  status: coming
-  origin: inbox
-  needs: [small-commits, read-code]
-  stands: [git]
-  place: [330, 1010]
-
-- id: nexus
-  title: Nexus Repository
-  short: One place where a company stores and shares its packages and images
-  hint: "The products of Sonatype, Nexus Repository and Nexus Repository Cloud. Not the network switches with the same name. An idea: npm asks Nexus and not the internet. The reader switches the internet off, and sees which installs still work."
-  also: [Nexus Cloud, Nexus Repository Cloud, Sonatype]
+- id: ci-cd
+  title: CI/CD pipelines
+  short: Automatic steps that build, test and deliver every change in the same way
+  hint: One change goes through the whole pipeline. The reader breaks something in one step, and sees what stops and who notices it.
+  also: [GitHub Actions, build server, deployment]
   area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: bridge
+  needs: [git-basics, kinds-of-tests]
+  stands: [git, tests, image, server]
+  place: [300, 620]
+
+- id: kubernetes
+  title: Kubernetes
+  short: Runs containers on a group of servers, and starts a new copy when one stops
+  hint: "An idea: the reader says that three copies must run, and then stops a copy or a whole server. The cluster compares the wish with what is there, again and again."
+  also: [K8s, cluster, pod]
+  area: infrastructure
   level: 2
   track: now
   status: coming
   origin: inbox
   needs: [images-and-registries]
   related:
-    - to: npm
-      word: stores
-      why: Nexus can keep the npm packages that a whole team uses
-  stands: [image]
-  place: [310, 530]
+    - to: on-prem
+      word: can run on
+      why: A cluster can run on your own servers or in a cloud
+  stands: [server]
+  place: [850, 900]
 
 - id: managed-stack
   title: Managed stack applications
@@ -561,42 +533,6 @@
   stands: [server]
   place: [970, 1090]
 
-- id: what-to-test
-  title: What to test, and what not
-  short: How to choose the tests that find real problems, and leave out the rest
-  hint: "An idea: there is time for five tests. The reader chooses them for the order service. Then ten real bugs arrive, and some of them get through."
-  also: [test strategy]
-  area: mindset
-  level: 2
-  track: later
-  status: coming
-  origin: inbox
-  needs: [kinds-of-tests]
-  related:
-    - to: trade-offs
-      word: is a
-      why: Choosing tests is a trade-off between safety and time
-  stands: [tests]
-  place: [60, 1090]
-
-- id: kubernetes
-  title: Kubernetes
-  short: Runs containers on a group of servers, and starts a new copy when one stops
-  hint: "An idea: the reader says that three copies must run, and then stops a copy or a whole server. The cluster compares the wish with what is there, again and again."
-  also: [K8s, cluster, pod]
-  area: infrastructure
-  level: 2
-  track: now
-  status: coming
-  origin: inbox
-  needs: [images-and-registries]
-  related:
-    - to: on-prem
-      word: can run on
-      why: A cluster can run on your own servers or in a cloud
-  stands: [server]
-  place: [850, 900]
-
 - id: helm
   title: Helm
   short: Installs an app on Kubernetes as one package, with one set of settings
@@ -615,21 +551,289 @@
   stands: [server]
   place: [770, 1050]
 
-- id: ci-cd
-  title: CI/CD pipelines
-  short: Automatic steps that build, test and deliver every change in the same way
-  hint: One change goes through the whole pipeline. The reader breaks something in one step, and sees what stops and who notices it.
-  also: [GitHub Actions, build server, deployment]
+- id: read-code
+  title: Read code you did not write
+  short: How to find your way in code that is new to you, without reading every line
+  hint: "An idea: a real small project, and one question about it. The reader may open only five files, and finds the line."
+  also: [codebase]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [git-basics]
+  stands: [git]
+  place: [270, 900]
+
+- id: code-review
+  title: Code review
+  short: How to give feedback that helps, and how to take it
+  hint: "An idea: a real change of 20 lines, with one real problem in it. The reader writes a comment first, and then compares it with a good one."
+  also: [pull request, feedback]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [small-commits, read-code]
+  stands: [git]
+  place: [330, 1010]
+
+- id: what-to-test
+  title: What to test, and what not
+  short: How to choose the tests that find real problems, and leave out the rest
+  hint: "An idea: there is time for five tests. The reader chooses them for the order service. Then ten real bugs arrive, and some of them get through."
+  also: [test strategy]
+  area: mindset
+  level: 2
+  track: later
+  status: coming
+  origin: inbox
+  needs: [kinds-of-tests]
+  related:
+    - to: trade-offs
+      word: is a
+      why: Choosing tests is a trade-off between safety and time
+  stands: [tests]
+  place: [60, 1090]
+
+- id: playwright
+  title: Playwright
+  short: Tests your site in a real browser, the way a visitor uses it
+  hint: "Use TypeScript, and no other language. This website uses Playwright too, so its own tests can be an example. The big idea is what a test through the whole app can prove, and what it costs. An idea: the page needs two seconds for its orders. The reader compares a fixed pause with a test that waits for the text."
+  also: [end-to-end test, TypeScript, browser test]
+  area: testing
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [kinds-of-tests]
+  related:
+    - to: ci-cd
+      word: runs in
+      why: A pipeline can run the browser tests after every change
+  stands: [page, tests]
+  place: [90, 110]
+
+- id: docker-on-mac
+  title: Docker on Mac
+  short: Why a Mac needs a small virtual machine with Linux to run containers
+  hint: "An idea: one request goes from the browser on the Mac through the virtual machine into the container, and back. The reader stops one part, and reads the real error."
+  also: [Docker Desktop, macOS]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [docker]
+  related:
+    - to: lima
+      word: or with
+      why: Lima is another way to run that virtual machine
+  stands: [computer]
+  place: [710, 480]
+
+- id: lima
+  title: Lima
+  short: Starts small virtual machines with Linux on a Mac, from the terminal
+  hint: "An idea: the reader changes one line in the real settings file, like the memory or a shared folder. Then the inside of the virtual machine is different."
+  also: [limactl, Colima, virtual machine]
   area: tools
   level: 2
   track: now
   status: coming
-  origin: bridge
-  needs: [git-basics, kinds-of-tests]
-  stands: [git, tests, image, server]
-  place: [300, 620]
+  origin: inbox
+  needs: [vm-or-container]
+  stands: [computer]
+  place: [450, 510]
+
+- id: docker-in-lima
+  title: Docker in Lima
+  short: Runs the Docker engine inside a virtual machine of Lima, without Docker Desktop
+  hint: "An idea: the reader follows one docker ps from the Mac through a socket into the virtual machine. What does the reader look after now that Docker Desktop did before?"
+  also: [limactl]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [lima]
+  related:
+    - to: docker-on-mac
+      word: instead of
+      why: It runs your containers like Docker Desktop does, with only open source parts
+  stands: [computer]
+  place: [750, 380]
+
+- id: alpine
+  title: Alpine
+  short: A very small Linux, often used as the base of an image
+  hint: "An idea: the same app on Debian and on Alpine, with real sizes. Then a package that was built for Debian does not start on Alpine. Show the real error, and why."
+  also: [Alpine Linux, base image, musl]
+  area: containers
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [docker]
+  stands: [image]
+  place: [910, 490]
+
+- id: nexus
+  title: Nexus Repository
+  short: One place where a company stores and shares its packages and images
+  hint: "The products of Sonatype, Nexus Repository and Nexus Repository Cloud. Not the network switches with the same name. Say also how one store keeps a bad package away from all teams. An idea: npm asks Nexus and not the internet. The reader switches the internet off, and sees which installs still work."
+  also: [Nexus Cloud, Nexus Repository Cloud, Sonatype]
+  area: tools
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [images-and-registries]
+  related:
+    - to: npm
+      word: stores
+      why: Nexus can keep the npm packages that a whole team uses
+  stands: [image]
+  place: [310, 530]
+
+- id: state-management
+  title: State management
+  short: Where the data of a page lives, who may change it, and what updates after a change
+  hint: "React first, then a short table with the same ideas in Angular and Vue. The big idea is the question who owns the data, the page or the service. Does the reader know what a component is by then? If not, a bridge comes first. An idea: two parts of a page keep their own copy of the same order, and after one click they do not agree any more."
+  also: [React, Angular, Vue]
+  area: frontend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [npm]
+  stands: [page]
+  place: [560, 190]
+
+- id: storybook
+  title: Storybook
+  short: A place to build and look at each part of a page on its own
+  hint: "The big idea is a part with a clear border: what goes in, and what comes out. An idea: one order button with a very long name, while it loads, and after an error. The reader tries to see each case on the real page first."
+  also: [components, UI]
+  area: frontend
+  level: 2
+  track: now
+  status: coming
+  origin: inbox
+  needs: [state-management]
+  related:
+    - to: playwright
+      word: tested with
+      why: Storybook can test its parts in a real browser, and uses Playwright for that
+  stands: [page]
+  place: [430, 120]
 
 # --- Level 3 ------------------------------------------------------------------
+
+- id: design-note
+  title: Good questions and a short design note
+  short: How to ask so that you get an answer, and how to put a plan on one page
+  hint: "An idea: the same question, once as most people write it, and once with the facts. The reader improves it line by line, and sees which answer comes back."
+  also: [design doc, asking questions]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: [trade-offs]
+  related:
+    - to: work-with-agents
+      word: helps with
+      why: A clear note is also a good task for an agent
+  stands: [all]
+  place: [250, 1190]
+
+- id: one-app-or-services
+  title: One app or many services
+  short: When it pays to cut an app into parts that go online on their own, and what that costs
+  hint: "Begin with the case where one app is the better choice, because it often is. An idea: the reader cuts the shop into two, three or five services. The drawing counts the requests for one order, the places where it can fail, and the teams that can work alone."
+  also: [monolith, microservices, architecture]
+  area: backend
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [api-design]
+  related:
+    - to: kubernetes
+      word: runs on
+      why: Many services need something that starts, moves and watches them
+  stands: [service]
+  place: [1190, 410]
+
+- id: queues
+  title: Queues and events
+  short: Keep work that can wait, so a slow part does not stop a fast one
+  hint: "A message can arrive twice, so take up that idea from \"HTTP and APIs\" again. An idea: 100 orders come in one minute, and each receipt takes two seconds to send. The reader switches the queue on and off, and then stops the program behind it."
+  also: [message queue, events, Kafka, RabbitMQ]
+  area: backend
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [databases]
+  related:
+    - to: when-a-part-fails
+      word: helps with
+      why: The work waits in the queue until the broken part is back
+  stands: [service]
+  place: [1220, 160]
+
+- id: when-a-part-fails
+  title: When one part fails
+  short: Time limits, second tries and a plan B, so one broken part does not stop the whole app
+  hint: "An idea: the program for the taxes needs 30 seconds for each answer, and after one minute no guest can order any more. The reader sets the time limit, the number of tries and the plan B, and sees how many guests get an answer. Show too how many tries at once keep a weak service down."
+  also: [timeout, retry, circuit breaker, resilience, high availability]
+  area: backend
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [one-app-or-services]
+  stands: [request, service, data]
+  place: [1200, 320]
+
+- id: logs-and-metrics
+  title: Logs and metrics
+  short: How to see what a running system does, and when it is in trouble
+  hint: "An idea: one slow morning, once as log lines and once as a chart. The average looks fine, but one guest in a hundred waits for ten seconds."
+  also: [monitoring, observability]
+  area: mindset
+  level: 3
+  track: later
+  status: coming
+  origin: inbox
+  needs: [find-the-cause]
+  related:
+    - to: kubernetes
+      word: watches
+      why: In a cluster the copies come and go, so you need logs that stay
+  stands: [service, server]
+  place: [630, 920]
+
+- id: threat-model
+  title: Threat model
+  short: Finds the weak places of a design before an attacker does
+  hint: "Four questions lead the way: what do we build, what can go wrong, what do we do about it, and was it enough? An idea: the picture of the whole app. The reader draws the line where trust ends, looks at each arrow that crosses it, and then has money for only two repairs."
+  also: [threat modeling, STRIDE, trust boundary, security design]
+  area: mindset
+  level: 3
+  track: now
+  status: coming
+  origin: inbox
+  needs: [security-basics]
+  related:
+    - to: design-note
+      word: part of
+      why: A plan is ready when it also says what somebody could attack
+  stands: [all]
+  place: [610, 1040]
 
 - id: pact
   title: Pact
@@ -649,23 +853,23 @@
   stands: [request, tests]
   place: [0, 20]
 
-- id: security-basics
-  title: Security basics
-  short: "Secrets, access and updates: the habits that keep a system safe"
-  hint: "An idea: the log of the order service, and one request in it is an attack. The reader finds it, and then chooses which repair would have stopped it."
-  also: [secrets, passwords, least privilege]
-  area: mindset
+- id: kata-containers
+  title: Kata Containers
+  short: Runs containers inside small virtual machines, to keep them further apart
+  hint: 'An idea: ask uname -r in a normal container and in a Kata container, like in the lesson "VM or container". Then measure what the second kernel costs.'
+  also: [isolation, micro VM]
+  area: containers
   level: 3
-  track: later
+  track: now
   status: coming
   origin: inbox
-  needs: [git-basics]
+  needs: [kubernetes]
   related:
-    - to: ci-cd
-      word: protects
-      why: A pipeline holds secrets, so it needs the same care as a server
-  stands: [all]
-  place: [460, 820]
+    - to: vm-or-container
+      word: mixes
+      why: It puts containers in small virtual machines, so it mixes both ideas
+  stands: [server]
+  place: [960, 580]
 
 - id: docker-hardened-images
   title: Docker Hardened Images
@@ -737,75 +941,3 @@
   needs: [kubernetes]
   stands: [server]
   place: [920, 990]
-
-- id: trade-offs
-  title: "Trade-offs: every choice has a price"
-  short: How to see the price of a choice before you make it
-  hint: "An idea: one real decision of the shop, with real numbers. The reader moves one slider, like the answer time or the cost, and sees what gets worse."
-  also: [decision]
-  area: mindset
-  level: 3
-  track: later
-  status: coming
-  origin: inbox
-  needs: []
-  related:
-    - to: managed-stack
-      word: seen in
-      why: Who runs which layer is a trade-off between control and work
-  stands: [all]
-  place: [500, 1190]
-
-- id: kata-containers
-  title: Kata Containers
-  short: Runs containers inside small virtual machines, to keep them further apart
-  hint: 'An idea: ask uname -r in a normal container and in a Kata container, like in the lesson "VM or container". Then measure what the second kernel costs.'
-  also: [isolation, micro VM]
-  area: containers
-  level: 3
-  track: now
-  status: coming
-  origin: inbox
-  needs: [kubernetes]
-  related:
-    - to: vm-or-container
-      word: mixes
-      why: It puts containers in small virtual machines, so it mixes both ideas
-  stands: [server]
-  place: [960, 580]
-
-- id: logs-and-metrics
-  title: Logs and metrics
-  short: How to see what a running system does, and when it is in trouble
-  hint: "An idea: one slow morning, once as log lines and once as a chart. The average looks fine, but one guest in a hundred waits for ten seconds."
-  also: [monitoring, observability]
-  area: mindset
-  level: 3
-  track: later
-  status: coming
-  origin: inbox
-  needs: [find-the-cause]
-  related:
-    - to: kubernetes
-      word: watches
-      why: In a cluster the copies come and go, so you need logs that stay
-  stands: [service, server]
-  place: [630, 920]
-
-- id: design-note
-  title: Good questions and a short design note
-  short: How to ask so that you get an answer, and how to put a plan on one page
-  hint: "An idea: the same question, once as most people write it, and once with the facts. The reader improves it line by line, and sees which answer comes back."
-  also: [design doc, asking questions]
-  area: mindset
-  level: 3
-  track: later
-  status: coming
-  origin: inbox
-  needs: [trade-offs]
-  related:
-    - to: work-with-agents
-      word: helps with
-      why: A clear note is also a good task for an agent
-  stands: [all]
-  place: [250, 1190]
