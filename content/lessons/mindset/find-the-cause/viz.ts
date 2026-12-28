@@ -118,7 +118,8 @@ const search = seeIt<Search>({
           const isRight = values[step] === RIGHT[step];
           const isPossible = step >= from && step <= to;
           const says = isLooked ? (isRight ? 'right' : 'wrong') : !isPossible ? '' : from === to ? 'here' : 'look';
-          return html`<button class="v-step${isPossible && raw(' v-possible')}${isLooked && !isRight && raw(' v-wrong')}" type="button" data-tap="look" data-value="${step}"><span class="v-does">${step + 1}. ${does}</span><span class="v-says">${says}</span>${isLooked && html`<span class="v-value">${values[step]}</span>`}</button>`;
+          // Only the last wrong step says what it should be, so there is one pair of values to compare.
+          return html`<button class="v-step${isPossible && raw(' v-possible')}${isLooked && !isRight && raw(' v-wrong')}" type="button" data-tap="look" data-value="${step}"><span class="v-does">${step + 1}. ${does}</span><span class="v-says">${says}</span>${isLooked && html`<span class="v-value">${values[step]}</span>`}${isLooked && !isRight && isPossible && html`<span class="v-expected">should be <span class="v-value">${RIGHT[step]}</span></span>`}</button>`;
         })}</div>`,
       ),
     );

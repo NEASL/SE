@@ -8,3 +8,5 @@
 .v-possible .v-says { color: var(--accent); }
 .v-wrong .v-says { color: var(--warn); }
 .v-value { grid-column: 1 / -1; font-family: var(--code-font); overflow-wrap: anywhere; }
+.v-expected { grid-column: 1 / -1; color: var(--muted); }
+.v-expected .v-value { display: block; }
