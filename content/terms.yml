@@ -39,6 +39,12 @@
   meaning: A line in a test that says what must be true, and throws an error when it is not. Postman counts each pm.test as one.
   topic: postman
 
+- id: backup
+  name: Backup
+  also: [copy of the data]
+  meaning: A copy of your data on another computer, best in another house. It counts only when somebody tried to bring it back.
+  topic: on-prem
+
 - id: base-image
   name: Base image
   also: [parent image]
@@ -67,6 +73,12 @@
   also: [root cause]
   meaning: The place where a right value becomes a wrong one for the first time. A repair there stops the bug, and not only what you see of it.
   topic: find-the-cause
+
+- id: cloud
+  name: Cloud
+  also: [cloud provider, public cloud]
+  meaning: Computers of a provider that you rent over the internet, for an hour or for years. The provider looks after the room and the machine, and you look after what runs in it.
+  topic: on-prem
 
 - id: collection
   name: Collection
@@ -114,6 +126,12 @@
   also: [custom property]
   meaning: A name with a value inside CSS, like --bs-btn-bg for a background colour. A rule reads it with var(), so one change reaches every rule that reads it.
   topic: bootstrap
+
+- id: data-centre
+  name: Data centre
+  also: [data center, colocation]
+  meaning: A house made for servers, with power, cooling and guards. You can rent a place there for your own computer.
+  topic: on-prem
 
 - id: database
   name: Database
@@ -216,6 +234,12 @@
   also: [Node]
   meaning: A program that runs JavaScript outside of a browser, for example on a server. npm comes together with it.
   topic: npm
+
+- id: on-prem
+  name: On-prem
+  also: [on-premises]
+  meaning: An app runs on computers in the rooms of the company itself. So the company looks after every layer, from the power to the app.
+  topic: on-prem
 
 - id: operating-system
   name: Operating system

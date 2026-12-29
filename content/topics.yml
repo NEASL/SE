@@ -206,16 +206,17 @@
 - id: on-prem
   title: On-prem
   short: Apps run on servers of the company itself, not in the cloud of a provider
-  hint: "An idea: the disk of the server is full at night, and no order arrives. The reader chooses where the app runs, and sees who notices it, who repairs it, and what one year costs. Take real prices."
   also: [on-premises, data centre]
   area: infrastructure
   level: 1
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [vm-or-container]
   stands: [server]
   place: [1060, 920]
+  checked: 2026-12
+  added: 2026-12-29
 
 - id: kinds-of-tests
   title: Kinds of tests

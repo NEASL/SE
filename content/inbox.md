@@ -44,7 +44,7 @@
 - [ ] Docker in Docker → docker-in-docker
 
 ### Infrastructure and deployment
-- [ ] What "on-prem" means → on-prem
+- [x] What "on-prem" means → on-prem
 - [ ] What "managed stack applications" means in a company → managed-stack
 - [ ] Bicep → bicep
 - [ ] Kubernetes cluster → kubernetes
