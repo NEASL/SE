@@ -113,7 +113,7 @@ Can the reader change something in this order, like losing one message? Then a d
 
 1. The picture itself never changes from lesson to lesson. So after a few lessons, the reader has the whole app in the head. A new part in it needs a yes from the owner.
 2. The names are in `STOPS` in `site/names.ts`. The place of a lesson is `stands` in `content/topics.yml`.
-3. Does your own drawing show several parts of the app? Then use the same names and the same directions.
+3. Does your own drawing show several parts of the app? Then use the same names and the same directions. `drawApp` makes the same picture out of your own boxes, for example to tap on.
 
 ## The map
 
