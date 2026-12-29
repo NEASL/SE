@@ -213,7 +213,9 @@ const levels = seeIt<{ level: 1 | 2 }>({
   start: { level: 1 },
   draw: ({ level }) => {
     const { parts: all, arrows, says } = LEVELS[level];
-    return parts(drawParts(Object.keys(all), arrows, (id) => box(all[id]!)), table(['Who needs whom', 'For what'], ...says));
+    // On the way to level 2, our programs come out of the box of the app. So the reader sees that it opens. Everything else stays still.
+    const drawPart = (id: string): Html => box({ ...all[id]!, ...(all[id]!.look === 'topic' && { key: id, from: 'app' }) });
+    return parts(drawParts(Object.keys(all), arrows, drawPart), table(['Who needs whom', 'For what'], ...says));
   },
   words: ({ level }) => LEVELS[level].words,
   controls: [{ ask: 'How near?', choose: [levelButton(1, 'Level 1: context'), levelButton(2, 'Level 2: containers')] }],
