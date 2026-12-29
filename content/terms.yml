@@ -27,6 +27,12 @@
   meaning: "The agreed way for one program to use another: which requests it takes, and what it answers. The menu page of our shop uses the API of the order service."
   topic: http-and-apis
 
+- id: architecture
+  name: Architecture
+  also: [software architecture]
+  meaning: The parts of an app, and who needs whom. It is what is hard to change later, so people draw it before they build.
+  topic: architecture
+
 - id: assertion
   name: Assertion
   also: [check]
@@ -43,6 +49,12 @@
   name: Breakpoint
   meaning: A screen width where the layout of a page changes. For example, three cards stand next to each other from 768 pixels on, and below each other on a phone.
   topic: bootstrap
+
+- id: c4-model
+  name: C4 model
+  also: [context diagram, container diagram]
+  meaning: "An agreement about pictures of software, with four levels: context, containers, components and code. A container is a program or a place for data here, and not a Docker container."
+  topic: architecture
 
 - id: cascade
   name: Cascade
@@ -194,6 +206,11 @@
   meaning: A file that fixes the exact version of every package. With it, everyone in the team gets the same packages.
   topic: npm
 
+- id: mermaid
+  name: Mermaid
+  meaning: "A small language for pictures. You write boxes and arrows as text, like page --> service, and a program draws them."
+  topic: architecture
+
 - id: node-js
   name: Node.js
   also: [Node]
@@ -303,6 +320,12 @@
   name: Signal
   also: [SIGTERM, SIGKILL]
   meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
+
+- id: single-point-of-failure
+  name: Single point of failure
+  also: [SPOF]
+  meaning: A part that stops everything when it stops. A small app often has one, like its database or its only server.
+  topic: architecture
 
 - id: stack-trace
   name: Stack trace

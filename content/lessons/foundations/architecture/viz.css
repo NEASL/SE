@@ -1,0 +1,11 @@
+/* A picture out of a list of arrows: the parts stand in rows, and thin lines go from one row to the next.
+   Every place in a row has the same width, so the lines know where the middle of a part is. */
+
+.v-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.v-slot { display: grid; padding: 0 var(--space-4); }
+.v-slot .d-box { padding: var(--space-8) var(--space-4); text-align: center; overflow-wrap: anywhere; }
+.v-passes { justify-self: center; border-left: var(--line-mark) solid var(--control); }
+
+.v-wires { display: block; overflow: visible; fill: none; stroke: var(--control); stroke-width: var(--line-mark); stroke-linecap: round; stroke-linejoin: round; }
+.v-wires svg { overflow: visible; }
+.v-lit { stroke: var(--accent); }

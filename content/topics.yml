@@ -276,16 +276,17 @@
 - id: architecture
   title: Architecture in one picture
   short: How to draw the parts of an app, what goes between them, and who depends on whom
-  hint: "Every lesson shows this picture of the coffee shop in \"How it connects\". Explain it here once. Then the reader draws one for another app, with the first two levels of the C4 model and no more. An idea: the reader takes one part away, and sees what stops and what still works."
   also: [architecture, system design, C4 model, diagram]
   area: foundations
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [http-and-apis]
   stands: [all]
   place: [730, 20]
+  checked: 2026-12
+  added: 2026-12-29
 
 - id: databases
   title: Databases
