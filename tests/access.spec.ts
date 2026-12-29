@@ -14,7 +14,17 @@ async function problemsOn(page: Page): Promise<string[]> {
   await page.evaluate(axe);
   return page.evaluate(async () => {
     const { violations } = await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] });
-    return violations.flatMap((rule: any) => rule.nodes.slice(0, 3).map((node: any) => `${rule.help}: ${node.target.join(' ')}`));
+    // axe does not know "overflow: clip". So it also measures the buttons of the map that are outside of the screen, where nobody can see them or tap on them.
+    const isCutOff = (element: Element): boolean => {
+      const own = element.getBoundingClientRect();
+      for (let around = element.parentElement; around; around = around.parentElement) {
+        const { left, top, right, bottom } = around.getBoundingClientRect();
+        if (getComputedStyle(around).overflow === 'clip' && (own.right <= left || own.left >= right || own.bottom <= top || own.top >= bottom)) return true;
+      }
+      return false;
+    };
+    const isReal = (rule: any, node: any): boolean => rule.id !== 'target-size' || !isCutOff(document.querySelector(node.target.at(-1))!);
+    return violations.flatMap((rule: any) => rule.nodes.filter((node: any) => isReal(rule, node)).slice(0, 3).map((node: any) => `${rule.help}: ${node.target.join(' ')}`));
   });
 }
 
@@ -54,3 +64,14 @@ for (const [width, height] of [[390, 844], [1180, 820]] as const) {
     });
   }
 }
+
+test('the test finds buttons without enough room, but only those that somebody can see', async ({ page }) => {
+  const problemsAt = async (top: number): Promise<string> => {
+    const button = (name: string, left: number) => `<button style="position: absolute; top: ${top}px; left: ${left}px; width: 12px; height: 12px; padding: 0">${name}</button>`;
+    await page.setContent(`<!doctype html><html lang="en"><title>Demo</title><main><h1>Demo</h1><div style="position: relative; height: 100px; overflow: clip">${button('a', 0)}${button('b', 13)}</div></main></html>`);
+    return (await problemsOn(page)).join();
+  };
+  expect(await problemsAt(40), 'in the middle').toContain('touch targets');
+  expect(await problemsAt(-6), 'half cut off').toContain('touch targets');
+  expect(await problemsAt(-20), 'completely cut off').toBe('');
+});
