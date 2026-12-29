@@ -17,7 +17,7 @@ Otherwise read `AGENTS.md`, then this file. Work from the top of the list, as fa
 
 ## What to do with each kind of work
 
-**A red check on GitHub.** Run `npm run check` here. Repair the cause, not the check. Can only the owner repair it, for example a missing secret? Write a line for the owner, and go on.
+**A red check on GitHub.** Run `npm run check` here. Repair the cause, not the check. Did the time run out? Then look which step was slow, and compare it with the check before. A step that was slow only once needs no repair, because your next push starts a new check. Can only the owner repair it, for example a missing secret? Write a line for the owner, and go on.
 
 **A dead link.** Find another official page that says the same, and read it. Does the lesson still agree with it?
 

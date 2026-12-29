@@ -65,13 +65,20 @@ function freshLook(role: string): string[] {
 
 // --- GitHub ------------------------------------------------------------------
 
-/** When the check on GitHub is red, the new version is not online. Without an answer from GitHub, the list goes on. */
+/**
+ * Only a green check brings the new version online. So every other end is a reason to look, also "cancelled": GitHub says this when the time ran out.
+ * It says the same about a waiting check when a newer push takes its place. So "cancelled" counts only for the newest push.
+ * Without an answer from GitHub, the list goes on.
+ */
 async function redOnGitHub(): Promise<string[]> {
   const [, repo] = /([\w.-]+\/[\w.-]+?)(?:\.git)?\s*$/.exec(await run('git', ['remote', 'get-url', 'origin'])) ?? [];
-  const answer = await run('gh', ['api', `repos/${repo}/actions/runs?branch=main&status=completed&per_page=1`]);
+  const answer = await run('gh', ['api', `repos/${repo}/actions/runs?branch=main&per_page=20`]);
   try {
-    const [last] = JSON.parse(answer).workflow_runs;
-    return last?.conclusion === 'failure' ? [`FIRST OF ALL: the last check on GitHub is red, so the site is not up to date. Run "npm run check" here. To see the reason there: gh api repos/${repo}/actions/runs/${last.id}/jobs`] : [];
+    const checks: { id: number; status: string; conclusion: string | null }[] = JSON.parse(answer).workflow_runs; // the newest first
+    const last = checks.find(({ status, conclusion }, index) => status === 'completed' && (conclusion !== 'cancelled' || index === 0));
+    if (!last || last.conclusion === 'success') return [];
+    const end = last.conclusion === 'cancelled' ? 'stopped before its end, often because the time ran out' : 'is red';
+    return [`FIRST OF ALL: the last check on GitHub ${end}. So the site is not up to date. To see the reason there: gh api repos/${repo}/actions/runs/${last.id}/jobs. Then run "npm run check" here. Is nothing wrong? Then your next push starts a new check.`];
   } catch {
     return [];
   }
