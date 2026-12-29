@@ -1,12 +1,14 @@
 // The drawings of the lesson about on-prem.
 //
-// The idea of "See it": one night, and one thing breaks. Whoever looks after the broken layer must repair it.
+// The idea of "See it": the app stands on layers, and a border says where your work ends. Another place moves this border.
+// Then one thing breaks, and whoever looks after this layer must repair it.
 // So a move to the cloud helps with a broken disk, but not with a full one.
 // The question of the reader: "who notices it, who repairs it, and would another place be better?"
 //
 // All prices are real, from December 2026 and without taxes. The times are invented, but they come from the rules below.
 
-import { bars, lines, parts, seeIt, table } from '../../../../site/viz/kit.ts';
+import { html, raw, type Html } from '../../../../site/html.ts';
+import { arrow, bars, lines, part, parts, seeIt, table } from '../../../../site/viz/kit.ts';
 
 // --- What one year costs, in euros ----------------------------------------------------
 
@@ -41,13 +43,31 @@ type State = { trouble: Trouble; place: Place; hasCheck: boolean };
 
 const WHERE: Record<Place, string> = { shop: 'In the shop', rack: 'In a data centre', cloud: 'In the cloud' };
 
-/** From the bottom to the top. "is" says who looks after this layer in each place. */
-const LAYERS: { name: string; is: Record<Place, string>; breaks: Trouble | undefined; says: string }[] = [
-  { name: 'App and its data', is: { shop: 'you', rack: 'you', cloud: 'you' }, breaks: undefined, says: '' },
-  { name: 'Linux and free space', is: { shop: 'you', rack: 'you', cloud: 'you' }, breaks: 'full', says: 'full' },
-  { name: 'Computer and disk', is: { shop: 'you', rack: 'you', cloud: 'the provider' }, breaks: 'broken', says: 'broken' },
-  { name: 'Room and power', is: { shop: 'you', rack: 'the data centre', cloud: 'the provider' }, breaks: undefined, says: '' },
+/** From the top to the bottom. "yours" says in which places you look after this layer, and "broken" is its name on a bad day. */
+const LAYERS: { name: string; yours: Place[]; breaks?: Trouble; broken?: string }[] = [
+  { name: 'App and its data', yours: ['shop', 'rack', 'cloud'] },
+  { name: 'Linux and free space', yours: ['shop', 'rack', 'cloud'], breaks: 'full', broken: 'Linux: full disk' },
+  { name: 'Computer and disk', yours: ['shop', 'rack'], breaks: 'broken', broken: 'Computer: broken disk' },
+  { name: 'Room and power', yours: ['shop'] },
 ];
+
+const OTHERS: Record<Place, string> = { shop: '', rack: 'the data centre', cloud: 'the provider' };
+
+/** The way of an order comes in at the top. Below it are the layers, and the border stands right under the last one of yours. */
+function drawLayers({ trouble, place }: State): Html {
+  const isCut = trouble === 'line' && place !== 'shop';
+  const way = isCut ? 'the line is cut' : `orders over the ${place === 'shop' ? 'Wi-Fi' : 'internet'}`;
+  const layers = (isYours: boolean): Html[] =>
+    LAYERS.filter(({ yours }) => yours.includes(place) === isYours).map(({ name, breaks, broken }) => {
+      const isHit = breaks === trouble;
+      return html`<div class="d-box d-${isYours ? 'topic' : 'quiet'} v-layer${isHit && raw(' v-hit')}"><span class="d-label">${isHit ? broken : name}</span><span>${isYours ? 'you' : OTHERS[place]}</span></div>`;
+    });
+  return part(
+    `${WHERE[place]}: who looks after what`,
+    html`<div class="v-way${isCut && raw(' v-cut')}">${arrow(way, isCut ? 'dashed' : 'quiet')}</div>
+<div class="d-stack">${layers(true)}<div class="v-border" data-key="border">the border: your work ends here</div>${layers(false)}</div>`,
+  );
+}
 
 /** Short enough for one row on a phone. */
 type Moment = { time: string; what: string; look?: 'warn' | 'now' };
@@ -68,7 +88,7 @@ function follow({ trouble, place, hasCheck }: State): Night {
       repairs: 'you',
       without: hasCheck ? 'none' : '28 minutes',
       words:
-        place !== 'shop' ? `It is the same night as in the shop. ${place === 'cloud' ? 'The provider lends you the disk, but what is on it is your work.' : 'The data centre looks after the room, and never after your files.'}`
+        place !== 'shop' ? `It is the same night as in the shop, because the full disk is still above the border. ${place === 'cloud' ? 'The provider lends you the disk, but what is on it is your work.' : 'The data centre looks after the room, and never after your files.'}`
         : hasCheck ? 'You lost some sleep, and no order. Now take the app into the cloud: who repairs a full disk there?'
         : 'Nobody was there to see it, so the first guest told you. Would this night be better in the cloud? Guess, and then change the place.',
     };
@@ -80,7 +100,7 @@ function follow({ trouble, place, hasCheck }: State): Night {
         notices: 'only the provider',
         repairs: 'the provider',
         without: 'none',
-        words: 'Here you bought something with your money. The provider keeps more than one copy of every disk, and has new ones on the shelf.',
+        words: 'The broken disk is below the border, so it is not your work. The provider keeps more than one copy of every disk, and has new ones on the shelf.',
       };
     }
     const back = (place === 'shop' ? 15 : 14) - (hasCheck ? 2 : 0);
@@ -125,14 +145,10 @@ export default seeIt<State>({
   start: { trouble: 'full', place: 'shop', hasCheck: false },
   draw: (state) => {
     const { moments, notices, repairs, without } = follow(state);
-    const layer = ({ name, is, breaks, says }: (typeof LAYERS)[number]) => {
-      const isIt = breaks === state.trouble && !(state.trouble === 'broken' && state.place === 'cloud');
-      return [name, isIt ? { text: `${is[state.place]}: it is ${says}`, look: 'warn' as const } : is[state.place]];
-    };
     return parts(
-      table([WHERE[state.place], 'Looks after it'], ...LAYERS.map(layer)),
+      drawLayers(state),
       lines(...moments.map(({ time, what, look }) => ({ text: `${time} ${what}`, ...(look && { look }) }))),
-      table(['The result', ''], ['Who notices it', notices], ['Who repairs it', repairs], ['Time without orders', without], ['One year costs', `${euros(PRICE[state.place])} + work`]),
+      table(['The result', ''], ['Who notices it', notices], ['Who repairs it', repairs], ['Time without orders', without]),
     );
   },
   words: (state) => follow(state).words,

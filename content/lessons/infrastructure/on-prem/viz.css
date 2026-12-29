@@ -1,0 +1,15 @@
+/* "See it" of the lesson about on-prem: the layers under the app, and the border where your work ends.
+   Your layers have the colour of the area, and the layers of others are grey. */
+
+.v-layer { display: flex; justify-content: space-between; gap: var(--space-8); }
+.v-layer.v-hit { border-color: var(--warn); background: var(--warn-soft); }
+.v-hit .d-label { color: var(--warn); }
+
+.v-border { display: flex; align-items: center; gap: var(--space-8); color: var(--area); line-height: 1.4; }
+.v-border::before, .v-border::after { flex: 1; border-top: var(--line-accent) solid; content: ''; }
+
+/* An order comes in at the top. Its way is a part of the picture, because it can break too. */
+.v-way .d-arrow { min-height: var(--space-32); padding: 0 0 var(--space-4); }
+.v-way .d-arrow-line { width: var(--space-24); }
+.v-cut .d-arrow-label { color: var(--warn); }
+.v-cut .d-arrow-line { stroke: var(--warn); }
