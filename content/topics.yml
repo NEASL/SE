@@ -286,7 +286,7 @@
   origin: inbox
   needs: [http-and-apis]
   stands: [all]
-  place: [730, 20]
+  place: [710, 50]
   checked: 2026-12
   added: 2026-12-29
 
