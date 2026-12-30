@@ -5,10 +5,13 @@
 // The question of the reader: "does it help when I put BEGIN and COMMIT around it?" It helps against the power cut,
 // but not against the second guest. We compared every order of taps with PostgreSQL 19, and both agree.
 //
+// Each guest has a lane, and time goes down. So the eye sees who sent a line before whom, and that is the whole bug.
+// The lane of a guest who waits is dashed. The accent colour is on everything that the last tap changed.
+//
 // "How it works" plays one order on its way to the disk. Each step also says what a power cut would leave.
 
-import type { Html } from '../../../../site/html.ts';
-import { arrow, box, column, lines, part, parts, row, seeIt, sequence, stack, table, tapBox } from '../../../../site/viz/kit.ts';
+import { html, raw, type Html } from '../../../../site/html.ts';
+import { arrow, box, column, lines, part, parts, row, seeIt, sequence, table, tapBox } from '../../../../site/viz/kit.ts';
 
 // --- A very small database ----------------------------------------------------------
 
@@ -28,7 +31,7 @@ type Guest = {
   end?: 'yes' | 'sold out' | 'no answer';
 };
 
-type Event = { who: Who; sends: string; gets: string; look?: 'warn' | 'now' };
+type Event = { who: Who; sends: string; gets: string; waits?: boolean };
 
 type State = {
   way: Way;
@@ -37,6 +40,8 @@ type State = {
   guests: [Guest, Guest];
   events: Event[];
   power: 'on' | 'off' | 'on again';
+  /** What there was before the last tap on a guest. So the drawing knows what is new. */
+  before?: { cups: number; orders: number; events: number };
 };
 
 /** The number never goes to a new line alone. */
@@ -59,7 +64,7 @@ function linesOf(way: Way, { seen = 1 }: Guest): string[] {
 const short = (sql: string): string => /SELECT|UPDATE|INSERT|COMMIT/.exec(sql)![0];
 
 const withGuest = (state: State, who: Who, guest: Guest): State => ({ ...state, guests: who === 0 ? [guest, state.guests[1]] : [state.guests[0], guest] });
-const says = (state: State, who: Who, sends: string, gets: string, look?: Event['look']): State => ({ ...state, events: [...state.events, { who, sends, gets, ...(look && { look }) }] });
+const says = (state: State, who: Who, sends: string, gets: string, waits = false): State => ({ ...state, events: [...state.events, { who, sends, gets, waits }] });
 const soldOut = (state: State, who: Who, sends: string, gets: string): State => says(withGuest(state, who, { ...state.guests[who], waits: false, end: 'sold out' }), who, sends, gets);
 
 /** The guest gets the row, and changes it. When the other one had it before, the database reads it once more. */
@@ -86,7 +91,7 @@ function send(state: State, who: Who): State {
       return says(withGuest(next, who, { ...now, seen: tables.cups }), who, 'SELECT', 'sees 1 cup');
     case 'UPDATE':
       if (way === 'look') return says({ ...next, tables: { ...tables, cups: now.seen! - 1 } }, who, 'UPDATE', `${now.seen! - 1} cups, for everybody`);
-      if (state.guests[other(who)].open) return says(withGuest(next, who, { ...now, waits: true }), who, 'UPDATE', `waits for ${NAMES[other(who)].toLowerCase()}`, 'now');
+      if (state.guests[other(who)].open) return says(withGuest(next, who, { ...now, waits: true }), who, 'UPDATE', `waits for ${NAMES[other(who)].toLowerCase()}`, true);
       return change(next, who);
     case 'INSERT':
       if (way === 'look') return says({ ...withGuest(next, who, { ...now, end: 'yes' }), tables: { ...tables, orders: [...tables.orders, who] } }, who, 'INSERT', '1 order, for everybody');
@@ -105,8 +110,14 @@ function begin(way: Way): State {
   return way === 'one' ? empty : send(send(empty, 0), 1);
 }
 
+/** A tap on a guest. It can also bring an answer for the other one, who waited. */
+function tapOn(state: State, who: Who): State {
+  const { tables: { cups, orders }, events } = state;
+  return { ...send(state, who), before: { cups, orders: orders.length, events: events.length } };
+}
+
 /** Without power, every open transaction is gone. Only what counts already is on the disk. */
-function plug(state: State): State {
+function plug({ before, ...state }: State): State {
   if (state.power === 'off') return { ...state, power: 'on again', guests: [{ sent: 0 }, { sent: 0 }], events: [] };
   const cut = ({ sent, end }: Guest): Guest => ({ sent, end: end ?? 'no answer' });
   return { ...state, power: 'off', guests: [cut(state.guests[0]), cut(state.guests[1])] };
@@ -158,6 +169,27 @@ function drawGuest(state: State, who: Who): Html {
   return tapBox({ label: NAMES[who], note: linesOf(state.way, guest)[guest.sent]!, tap: ['send', who] });
 }
 
+/** The lines of both guests, each one in its own lane. Time goes down. */
+function drawLanes({ events, before }: State): Html {
+  const lane = (who: Who, index: number): Html => {
+    const event = events[index]!;
+    const waits = events.slice(0, index + 1).findLast((one) => one.who === who)?.waits;
+    if (event.who !== who) return html`<span class="v-lane${waits && raw(' v-waits')}"></span>`;
+    const isNew = before && index >= before.events;
+    return html`<span class="v-lane${waits && raw(' v-waits')}${isNew && raw(' v-new')}"><span class="visually-hidden">${NAMES[who]}: </span><span class="d-label">${event.sends}</span> ${event.gets}</span>`;
+  };
+  return html`<ol class="v-lanes">${events.map((_, index) => html`<li class="v-moment">${lane(0, index)}${lane(1, index)}</li>`)}</ol>`;
+}
+
+/** The two tables. What the last tap changed has the accent colour, and what is wrong has the colour of a warning. */
+function drawTables({ tables: { cups, orders }, power, before }: State): Html {
+  const isLost = power !== 'on' && cups === 0 && orders.length === 0;
+  const drinks = { text: `drinks   tea, ${cups} ${cups === 1 ? 'cup' : 'cups'}`, ...(isLost ? { look: 'warn' as const } : before && before.cups !== cups && { look: 'now' as const }) };
+  if (orders.length === 0) return lines(drinks, { text: 'orders   empty', look: 'quiet' });
+  const lookOf = (index: number) => (index > 0 ? 'warn' : before?.orders === 0 ? 'now' : 'topic');
+  return lines(drinks, ...orders.map((who, index) => ({ text: `orders   tea for ${NAMES[who].toLowerCase()}`, look: lookOf(index) }) as const));
+}
+
 const way = (label: string, name: Way) => ({ label, on: (state: State) => state.way === name, tap: () => begin(name) });
 
 export default seeIt<State>({
@@ -165,26 +197,18 @@ export default seeIt<State>({
   title: 'Two guests, one cup of tea',
   start: begin('look'),
   draw: (state) => {
-    const { tables: { cups, orders }, guests, events, power } = state;
+    const { guests, events, power } = state;
     return parts(
+      part(power === 'off' ? 'What is on the disk' : 'What everybody sees', drawTables(state)),
       part(
-        power === 'off' ? 'What is on the disk' : 'What everybody sees',
-        lines(
-          { text: `drinks   tea, ${cups} ${cups === 1 ? 'cup' : 'cups'}`, ...(power !== 'on' && cups === 0 && orders.length === 0 && { look: 'warn' as const }) },
-          ...(orders.length === 0 ? [{ text: 'orders   empty', look: 'quiet' as const }] : orders.map((who, index) => ({ text: `orders   tea for ${NAMES[who].toLowerCase()}`, look: index === 0 ? ('topic' as const) : ('warn' as const) }))),
-        ),
+        power === 'off' ? 'The power is off' : guests.every(({ end }) => end) ? 'Both guests have their answer' : 'Tap on a guest to send the next line',
+        row(drawGuest(state, 0), drawGuest(state, 1)),
       ),
-      part(power === 'off' ? 'The power is off' : guests.every(({ end }) => end) ? 'Both guests have their answer' : 'Tap on a guest to send the next line', stack(drawGuest(state, 0), drawGuest(state, 1))),
-      part(
-        'What the database did',
-        events.length > 0
-          ? table(['Who', 'Line', 'What happens'], ...events.map(({ who, sends, gets, look }) => [NAMES[who], sends, look ? { text: gets, look } : gets]))
-          : box({ label: 'nothing yet', look: 'dashed' }),
-      ),
+      ...(events.length > 0 ? [part('What the database did', drawLanes(state))] : []),
     );
   },
   words: explain,
-  taps: { send: (state, who) => send(state, who === '0' ? 0 : 1) },
+  taps: { send: (state, who) => tapOn(state, who === '0' ? 0 : 1) },
   controls: [
     { ask: 'How does the service take a cup?', choose: [way('Look, then write', 'look'), way('In a transaction', 'transaction'), way('In one line', 'one')] },
     { label: 'Pull the plug', on: ({ power }) => power === 'off', tap: plug },

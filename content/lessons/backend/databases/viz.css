@@ -1,0 +1,9 @@
+/* "See it" of the lesson about databases: a lane for each guest, right under the box of this guest. Time goes down. */
+
+.v-lanes { margin: 0; padding: 0; list-style: none; }
+.v-moment { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.v-lanes > .v-moment + .v-moment { margin: 0; } /* so the pieces of a lane touch each other */
+.v-lane { padding: var(--space-4) 0 var(--space-4) var(--space-8); border-left: var(--line-accent) solid var(--control); line-height: 1.4; }
+.v-lane .d-label { display: inline; }
+.v-lane.v-waits { border-left-style: dashed; color: var(--muted); }
+.v-lane.v-new { border-left-color: var(--accent); color: var(--accent); }
