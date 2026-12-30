@@ -3,6 +3,7 @@
 // The idea of "See it": a test finds a bug only in the parts that it runs, and only when it asks for it.
 // The reader puts one of six real bugs into the order service, guesses which of three tests turns red, and runs them.
 // Each bug gives another answer: one test, two of them, or none at all.
+// A green test also says which kind of green it is: it never got to the broken line, or it did and asked for something else.
 //
 // Nothing here is written by hand. A very small shop in this file really runs, with its functions, its service and its page,
 // and the three tests ask it. We made the same six changes in the real files, and the same tests turned red.
@@ -100,13 +101,20 @@ const TESTS: Record<Kind, { name: string; asks: string; takes: string; run: (sho
   },
 };
 
-/** What a test says about a shop: nothing when it is green, or the message of its error. */
-function messageOf(kind: Kind, shop: Shop): string | undefined {
+/** Runs a test on a shop. A red one has a message. And "used" says which parts of the shop the test got to, red or green. */
+function run(kind: Kind, shop: Shop): { message?: string; used: Set<string> } {
+  const used = new Set<string>();
+  const watched = new Proxy(shop, {
+    get: (parts, name: keyof Shop) => {
+      used.add(name);
+      return parts[name];
+    },
+  });
   try {
-    TESTS[kind].run(shop);
-    return undefined;
+    TESTS[kind].run(watched);
+    return { used };
   } catch (error) {
-    return (error as Error).message;
+    return { message: (error as Error).message, used };
   }
 }
 
@@ -168,15 +176,18 @@ const BUGS: Record<BugId, { label: string; file: string; was: string; is: string
 type State = { bug: BugId; guess: Kind[]; hasRun: boolean };
 
 const shopOf = ({ bug }: State): Shop => ({ ...GOOD, ...BUGS[bug].change });
-const redOf = (state: State): Kind[] => KINDS.filter((kind) => messageOf(kind, shopOf(state)) !== undefined);
+const isRed = (kind: Kind, state: State): boolean => run(kind, shopOf(state)).message !== undefined;
 
 function drawTest(kind: Kind, state: State): Html {
   const { name, asks, takes } = TESTS[kind];
   if (!state.hasRun) return tapBox({ label: name, note: asks, tap: ['guess', kind], isOn: state.guess.includes(kind) });
-  const message = messageOf(kind, shopOf(state));
+  const { message, used } = run(kind, shopOf(state));
   // A red end-to-end test waits to the end of its time limit.
   const time = message && kind === 'end-to-end' ? '2,240 ms' : takes;
-  return html`<div class="d-box v-test${message && raw(' v-red')}"><span class="d-label">${name}: ${message ? 'red' : 'green'}</span><span>${time}</span>${message && html`<code>${message}</code>`}</div>`;
+  const getsThere = Object.keys(BUGS[state.bug].change).some((name) => used.has(name));
+  const look = message ? 'v-red' : getsThere ? 'd-quiet' : 'd-dashed';
+  const says = message ? html`<code>${message}</code>` : html`<span class="d-note">${getsThere ? 'gets to this line, but asks for something else' : 'never gets to this line'}</span>`;
+  return html`<div class="d-box v-test ${look}"><span class="d-label">${name}: ${message ? 'red' : 'green'}</span><span>${time}</span>${says}</div>`;
 }
 
 /** What really happens in the shop, for the comparison with the tests. */
@@ -187,7 +198,7 @@ function drawTruth(shop: Shop): Html {
   const cell = (text: string, isRight: boolean) => (isRight ? text : { text, look: 'warn' as const });
   const tea = tapOn('tea', shop);
   return table(
-    ['And in the shop', ''],
+    ['In the shop', ''],
     ['Tap on Latte', cell(latte || 'nothing happens', latte === LATTE)],
     ['The kitchen gets', cell(kitchen === 1 ? '1 latte' : 'nothing', kitchen === 1)],
     ['Tap on Tea', cell(tea, tea === 'Your tea is coming: 2.80')],
@@ -197,9 +208,9 @@ function drawTruth(shop: Shop): Html {
 function explain(state: State): string {
   const { bug, guess, hasRun } = state;
   if (!hasRun) return guess.length === 0 ? 'Which tests turn red? Tap on each one that finds this bug, and then run them. Maybe it is none of them.' : 'Is this your guess? Then run the tests.';
-  const red = redOf(state);
-  const right = KINDS.filter((kind) => guess.includes(kind) === red.includes(kind)).length;
-  return `${right === KINDS.length ? 'Your guess was right.' : `You were right about ${right} of the 3 tests.`} ${BUGS[bug].why}`;
+  const wrong = KINDS.filter((kind) => guess.includes(kind) !== isRed(kind, state)).map((kind) => `the ${kind} test`);
+  const others = wrong.length === KINDS.length ? 'all three tests' : wrong.join(' and ');
+  return `${others ? `Your guess was different for ${others}.` : 'Your guess was right.'} ${BUGS[bug].why}`;
 }
 
 const put = (bug: BugId) => ({ label: BUGS[bug].label, on: (state: State) => state.bug === bug, tap: (): State => ({ bug, guess: [], hasRun: false }) });
@@ -228,21 +239,28 @@ export default seeIt<State>({
 
 // --- How it works: what runs in each test ------------------------------------------------------
 
-const runs = 'yes';
-const out = { text: 'no', look: 'quiet' as const };
+/** The way of an order through the app, and which tests go through each part of it. */
+const WAY: [part: string, runs: Kind[]][] = [
+  ['Page, in a browser', ['end-to-end']],
+  ['euros, for the page', ['unit', 'end-to-end']],
+  ['Request', ['integration', 'end-to-end']],
+  ['Service, menu.json', ['integration', 'end-to-end']],
+  ['priceOf', ['unit', 'integration', 'end-to-end']],
+];
+
+/** One cell. The parts that run one after the other grow together to one bar, so the eye sees how far a test goes. */
+function drawCell(kind: Kind, index: number): Html {
+  const runs = (at: number): boolean => WAY[at]?.[1].includes(kind) ?? false;
+  if (!runs(index)) return html`<td class="v-out">no</td>`;
+  return html`<td class="v-runs${!runs(index - 1) && raw(' v-first')}${!runs(index + 1) && raw(' v-last')}">yes</td>`;
+}
 
 export const drawings = {
   inside: () =>
     figure(
-      table(
-        ['Does it run?', 'Unit', 'Integration', 'End-to-end'],
-        ['Page, in a browser', out, out, runs],
-        ['euros, for the page', runs, out, runs],
-        ['Request', out, runs, runs],
-        ['Service, menu.json', out, runs, runs],
-        ['priceOf', runs, runs, runs],
-        ['One green test', '1\u00a0ms', '60\u00a0ms', '250\u00a0ms'],
-      ),
-      'From left to right, more and more of the real app runs. A part that does not run cannot turn the test red.',
+      html`<table class="d-table v-way"><thead><tr>${['Does it run?', 'Unit', 'Integration', 'End-to-end'].map((name) => html`<th scope="col">${name}</th>`)}</tr></thead><tbody>${WAY.map(
+        ([name], index) => html`<tr><th scope="row">${name}</th>${KINDS.map((kind) => drawCell(kind, index))}</tr>`,
+      )}<tr><th scope="row">One green test</th>${KINDS.map((kind) => html`<td>${TESTS[kind].takes}</td>`)}</tr></tbody></table>`,
+      'The unit test runs two functions, each one alone. The other two run everything from their start down to the price. A part that does not run cannot turn a test red.',
     ),
 };

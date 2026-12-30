@@ -1,6 +1,18 @@
-/* "See it" of the lesson about kinds of tests: a test with its result, its time, and the message when it is red. */
+/* The drawings of the lesson about kinds of tests. */
+
+/* "See it": a test with its result, its time, and the message when it is red. */
 
 .v-test { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-8); }
+.v-test .d-note { flex: 1 0 100%; }
 .v-test code { flex: 1 0 100%; margin-top: var(--space-4); padding: 0; color: inherit; background: none; font-size: inherit; overflow-wrap: anywhere; }
 .v-red { border-color: var(--warn); background: var(--warn-soft); }
 .v-red .d-label { color: var(--warn); }
+
+/* "How it works": the parts that a test runs. They have no space between them, so parts below each other make one bar. */
+.v-way { border-collapse: separate; border-spacing: 0; }
+.v-way tr > :not(:first-child) { padding-left: var(--space-8); border-right: var(--space-4) solid transparent; border-left: var(--space-4) solid transparent; background-clip: padding-box; }
+.v-way td { white-space: nowrap; }
+.v-way .v-out { color: var(--muted); }
+.v-way .v-runs { border-bottom: 0; background-color: color-mix(in srgb, var(--area) var(--mix-area-shape), var(--bg)); }
+.v-way .v-first { border-top-left-radius: var(--space-12); border-top-right-radius: var(--space-12); }
+.v-way .v-last { border-bottom-right-radius: var(--space-12); border-bottom-left-radius: var(--space-12); }
