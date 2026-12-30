@@ -1,0 +1,6 @@
+/* "See it" of the lesson about kinds of tests: a test with its result, its time, and the message when it is red. */
+
+.v-test { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-8); }
+.v-test code { flex: 1 0 100%; margin-top: var(--space-4); padding: 0; color: inherit; background: none; font-size: inherit; overflow-wrap: anywhere; }
+.v-red { border-color: var(--warn); background: var(--warn-soft); }
+.v-red .d-label { color: var(--warn); }

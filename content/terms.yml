@@ -155,6 +155,12 @@
   meaning: "One thing on a web page, like a title, a list or a button. In HTML, most elements have a start and an end: <li>Latte</li>."
   topic: html-and-css
 
+- id: end-to-end-test
+  name: End-to-end test
+  also: [E2E test, browser test]
+  meaning: A test that uses the whole app like a guest does, often in a real browser. It proves that all parts work together, and it is the slowest kind.
+  topic: kinds-of-tests
+
 - id: environment
   name: Environment
   also: [Postman environment]
@@ -166,6 +172,12 @@
   also: [env variable, export]
   meaning: A value with a name, like EDITOR=nano. Every program gets a copy of these values from the shell that starts it.
   topic: zshrc
+
+- id: fake
+  name: Fake
+  also: [mock, stub, test double]
+  meaning: Something in a test that stands in the place of a real part, and gives an answer that you wrote. It never notices when the real part changes.
+  topic: kinds-of-tests
 
 - id: host
   name: Host
@@ -195,6 +207,12 @@
   also: [container image, Docker image]
   meaning: A closed package with an app and everything it needs. It never changes, so a new version of the app is a new image.
   topic: docker
+
+- id: integration-test
+  name: Integration test
+  also: [API test]
+  meaning: A test that runs some real parts together, like a service with its files, and sends it a real request.
+  topic: kinds-of-tests
 
 - id: json
   name: JSON
@@ -397,6 +415,12 @@
   also: [commit, rollback]
   meaning: Some lines of SQL that count together or not at all. They count from the word COMMIT on, and ROLLBACK takes them back.
   topic: databases
+
+- id: unit-test
+  name: Unit test
+  also: [small test]
+  meaning: A test that calls one function with its own data. It takes less than a millisecond, and it points at the place that is wrong.
+  topic: kinds-of-tests
 
 - id: utility-class
   name: Utility class

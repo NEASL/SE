@@ -220,6 +220,12 @@ This page says only what is true now. Does a choice change? Then rewrite its lin
 - **Why:** npm comes before Docker on the path, so the reader knows these files. And two versions of one service show what a framework changes.
 - **What else:** Java from the first day. That needs more tools before the first result.
 
+### The tests of the shop use what Node.js brings
+
+- **What:** All tests of the coffee shop run with `node --test`. Only the end-to-end test needs a package, Playwright.
+- **Why:** The first lesson about tests compares three sizes of tests. With one tool for all of them, the size is the only difference.
+- **What else:** Vitest or Jest. Many teams use them, and they can do more. But then the reader learns a tool first, and not the idea.
+
 ### The shop keeps its orders in PostgreSQL
 
 - **What:** The database of the coffee shop is PostgreSQL 19, with the package `pg` and plain SQL.
