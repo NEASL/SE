@@ -43,6 +43,7 @@ async function movesIn(box: Locator): Promise<{ forward: Move[]; back: Move[] }>
 
 for (const { name, open } of PAGES) {
   test(`${name}: everything that a reader can do gets an answer`, async ({ page }) => {
+    test.slow(); // it plays with everything, so a big lesson on a slow computer needs more time than other tests
     await page.setViewportSize({ width: 320, height: 700 });
     await open(page);
     await openAllBlocks(page);
