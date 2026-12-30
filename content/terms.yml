@@ -86,6 +86,12 @@
   meaning: Saved requests that belong together, with their tests. You can send them one by one, or all in one run.
   topic: postman
 
+- id: constraint
+  name: Constraint
+  also: [database rule]
+  meaning: A rule that stands in the table itself, like "a price is more than 0". The database refuses every line that breaks it, whoever sends it.
+  topic: databases
+
 - id: container
   name: Container
   meaning: A running app with its own files and its own network, closed off from the other programs on the computer. It starts from an image and uses the kernel of its host.
@@ -217,6 +223,12 @@
   also: [127.0.0.1]
   meaning: The name that a computer uses for itself. Inside a container, it means the container and not your computer.
   topic: npm
+
+- id: lock
+  name: Lock
+  also: [row lock]
+  meaning: While one transaction changes a row, nobody else can change it. The others wait until the first one is done.
+  topic: databases
 
 - id: lock-file
   name: Lock file
@@ -380,6 +392,12 @@
   meaning: A small program that runs your code and compares the answer with the right one. Green means that they are the same.
   topic: kinds-of-tests
 
+- id: transaction
+  name: Transaction
+  also: [commit, rollback]
+  meaning: Some lines of SQL that count together or not at all. They count from the word COMMIT on, and ROLLBACK takes them back.
+  topic: databases
+
 - id: utility-class
   name: Utility class
   meaning: A class that does one small thing, like w-100 for the full width. In Bootstrap, it wins against almost every other rule.
@@ -395,3 +413,9 @@
   name: Volume
   also: [Docker volume]
   meaning: A folder that Docker keeps outside of the containers. Its files stay when a container is removed.
+
+- id: write-ahead-log
+  name: Write-ahead log
+  also: [WAL]
+  meaning: The file where a database writes each change before it says yes. After a crash, it reads this file and repeats what the tables do not have yet.
+  topic: databases

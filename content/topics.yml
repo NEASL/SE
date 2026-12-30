@@ -294,12 +294,11 @@
 - id: databases
   title: Databases
   short: Keep the data of an app safe, also after a restart and with many guests at once
-  hint: "The reader knows tables and a little SQL, so begin there. New is what an app needs: orders that survive a restart, and two guests in the same moment. Choose the database of the shop, and write it into docs/LESSONS.md. An idea: two guests order the last tea at the same time, once without a transaction and once with one."
   also: [database, SQL, PostgreSQL, transaction, index]
   area: backend
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [http-and-apis]
   related:
@@ -308,6 +307,8 @@
       why: A backend service keeps its data there
   stands: [data]
   place: [1150, 60]
+  checked: 2026-12
+  added: 2026-12-30
 
 - id: git-basics
   title: Git basics

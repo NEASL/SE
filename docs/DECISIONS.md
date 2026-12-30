@@ -220,6 +220,12 @@ This page says only what is true now. Does a choice change? Then rewrite its lin
 - **Why:** npm comes before Docker on the path, so the reader knows these files. And two versions of one service show what a framework changes.
 - **What else:** Java from the first day. That needs more tools before the first result.
 
+### The shop keeps its orders in PostgreSQL
+
+- **What:** The database of the coffee shop is PostgreSQL 19, with the package `pg` and plain SQL.
+- **Why:** The reader knows some SQL. The shop will run its service on two servers one day, and with PostgreSQL the later lessons can do that. Without a library that writes the SQL, the reader sees every line of a transaction.
+- **What else:** SQLite. It is enough for one server, and the lesson says so. But then the lessons about many services would begin with a move.
+
 ### Lessons use the npm that comes with Node.js
 
 - **What:** The lesson about npm shows npm 11, because Node.js 26 brings it. npm 12 is out too, and the lesson names the one difference that matters here.
