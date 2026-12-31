@@ -2,6 +2,7 @@
 //
 // The idea of "See it": a note like @PostMapping calls nothing by itself. Spring Boot reads it at the start, and that decides
 // what the service can do. The reader takes a note away, and sees what is left: the objects, the paths and two answers.
+// Everything that differs from the complete service is marked, and the old value is struck through next to it.
 // A very small Spring Boot in this file works it out. It says the same as the real one for 80 combinations of notes.
 //
 // The idea of "door" in "Think like a senior": @Transactional works in the object that stands in front of yours.
@@ -41,6 +42,7 @@ function explain(program: Program): string {
   const running = start(program);
   const isOff = (note: Note): boolean => off.includes(note);
   if (!running) return 'This is the only note that stops the start. The controller needs an OrderBook, and nobody told Spring Boot to make one. This mistake is loud, so it never reaches a guest.';
+  if (isSecure && off.length > 0) return 'Every request needs a login first, so none of them reaches your code. What is missing there stays hidden, until the day when you open the paths.';
   if (isSecure) return 'No line of the code is different. One more package is there, so Spring Boot closes every path, until you say who may come in. The shop is closed for all guests.';
   if (isOff('controller')) return 'The service starts, and nothing complains. But no note says that this class takes requests. So Spring Boot never looks at the paths in it, and every guest gets a 404.';
   if (isOff('get') && isOff('post')) return 'Both functions are still there, and they still compile. But no path leads to them, so nobody ever calls them.';
@@ -73,10 +75,28 @@ const drawCode = (program: Program): Html => html`<div class="v-code">${[
   code('class OrderBook { ... }'),
 ]}</div>`;
 
-const drawAnswer = ({ status, body }: Answer): Html => {
+/** What the complete service has. Everything else is compared with it. */
+const FULL = start({ off: [], isSecure: false })!;
+
+const gone = (text: string): Html => html`<span class="d-line-gone">${text}</span>`;
+
+function drawAnswer({ status, body }: Answer, full: Answer): Html {
   const isGood = status < 300;
-  return lines({ text: `${status}`, look: isGood ? 'now' : 'warn' }, ...(body ? [body.includes('null') ? { text: body, look: 'warn' as const } : body] : []));
-};
+  const isBodyNew = isGood && body !== full.body;
+  return lines(
+    ...(status === full.status ? [] : [{ text: `${full.status}`, look: 'gone' as const }]),
+    { text: `${status}`, look: status === full.status ? 'topic' : isGood ? 'now' : 'warn' },
+    ...(body ? [isBodyNew ? { text: body, look: body.includes('null') ? ('warn' as const) : ('now' as const) } : body] : []),
+  );
+}
+
+function drawObjects(objects: string[]): Html {
+  const names = FULL.objects.map((name) => (objects.includes(name) ? html`${name}` : gone(name)));
+  return html`${names.map((name, index) => html`${index > 0 && ', '}${name}`)}`;
+}
+
+/** Who gets a request for this path. Without the right note, nobody does. */
+const drawPath = (isThere: boolean, name: string): string | Html => (isThere ? `calls ${name}` : html`${gone(`calls ${name}`)} <span class="d-line-now">nobody</span>`);
 
 export default seeIt<Program>({
   kind: 'Break it',
@@ -84,7 +104,6 @@ export default seeIt<Program>({
   start: { off: [], isSecure: false },
   draw: (program) => {
     const running = start(program);
-    const path = (isThere: boolean, name: string) => (isThere ? `calls ${name}` : { text: 'nobody', look: 'quiet' as const });
     return parts(
       part('1. The code. Tap on a note to take it away', drawCode(program)),
       part(
@@ -92,14 +111,15 @@ export default seeIt<Program>({
         running
           ? table(
               ['It has', ''],
-              ['Objects', running.objects.join(', ') || { text: 'none', look: 'quiet' }],
-              ['GET /orders', path(running.paths.get, 'all()')],
-              ['POST /orders', path(running.paths.post, 'take()')],
+              ['Objects', drawObjects(running.objects)],
+              ...(program.isSecure ? [['Every path', { text: 'needs a login first', look: 'now' as const }]] : []),
+              ['GET /orders', drawPath(running.paths.get, 'all()')],
+              ['POST /orders', drawPath(running.paths.post, 'take()')],
             )
           : lines({ text: 'APPLICATION FAILED TO START', look: 'warn' }, "OrderController required a bean of type 'OrderBook' that could not be found."),
       ),
-      part('3. A guest sends POST /orders {"drink":"latte"}', running ? drawAnswer(running.post) : box({ label: 'no answer', look: 'dashed' })),
-      part('4. The kitchen sends GET /orders', running ? drawAnswer(running.get) : box({ label: 'no answer', look: 'dashed' })),
+      part('3. A guest sends POST /orders {"drink":"latte"}', running ? drawAnswer(running.post, FULL.post) : box({ label: 'no answer', look: 'dashed' })),
+      part('4. The kitchen sends GET /orders', running ? drawAnswer(running.get, FULL.get) : box({ label: 'no answer', look: 'dashed' })),
     );
   },
   words: explain,
