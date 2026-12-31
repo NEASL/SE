@@ -85,7 +85,7 @@ export const PLAYGROUND = seeIt<State>({
     ),
   words: ({ name, copies, open }) => `The name has ${name.length} letters, and there are ${copies} copies. The box "${open}" is open.`,
   controls: [
-    { ask: 'A name', text: ({ name }) => name, type: (state, name) => ({ ...state, name }), tries: ['orders', '*.log "a b"'] },
+    { ask: 'A name', text: ({ name }) => name, type: (state, name) => ({ ...state, name }), enter: (state) => ({ ...state, taps: state.taps + 1 }), tries: ['orders', '*.log "a b"'] },
     { ask: 'How fast?', choose: [false, true].map((isFast) => ({ label: isFast ? 'Fast' : 'Slow', tap: (state) => ({ ...state, isFast }), on: (state) => state.isFast === isFast })) },
     { ask: 'Copies', from: 1, to: 10, at: ({ copies }) => copies, says: ({ copies }) => `${copies} of 10`, move: (state, copies) => ({ ...state, copies }) },
     { label: 'Tap', tap: (state) => ({ ...state, taps: state.taps + 1 }) },

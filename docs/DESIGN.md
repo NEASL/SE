@@ -61,7 +61,7 @@ A drawing is good when the reader understands more after one minute of playing t
 The kit in `site/viz/kit.ts` has the parts that many drawings need, so they look like one family. It is a start and not a limit.
 
 - **Parts:** boxes, arrows, layers, real text line by line, small tables, bars, and the window of a browser.
-- **Controls:** a button, a switch, a choice, a slider, a field to type in, and boxes in the drawing that you can tap on.
+- **Controls:** a button, a switch, a choice, a slider, a field to type in, and boxes in the drawing that you can tap on. With `enter`, the Enter key runs the typed line.
 - **Something else?** Write it in the `viz.ts` of the lesson as HTML or SVG, with its look in a file `viz.css` next to it. When a second lesson needs it, it moves into the kit.
 - **More than one:** `::drawing name` in the text can also show a drawing to play with. One in "See it" and one more in the text is often enough.
 

@@ -167,6 +167,7 @@ export default seeIt<State>({
       ask: 'Your request',
       text: ({ line }) => line,
       type: (state, line) => ({ ...state, line, sent: undefined }),
+      enter: send,
       tries: ['GET /orders', 'GET /order', 'DELETE /orders', 'POST /orders {"drnk":"tea"}', "POST /orders {'drink':'tea'}"],
     },
   ],

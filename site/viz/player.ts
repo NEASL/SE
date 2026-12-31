@@ -94,8 +94,12 @@ export function playSeeIt<State>(root: HTMLElement, { start, draw, words, contro
   fields.forEach((field, index) => {
     const input = inputs[index]!;
     input.addEventListener('input', () => show(field.type(state, input.value)));
-    // On a phone, Enter closes the keyboard, so the reader sees the whole drawing.
-    input.addEventListener('keydown', ({ key }) => { if (key === 'Enter' && matchMedia('(pointer: coarse)').matches) input.blur(); });
+    input.addEventListener('keydown', ({ key }) => {
+      if (key !== 'Enter') return;
+      if (field.enter) show(field.enter(state));
+      // On a phone, Enter also closes the keyboard, so the reader sees the whole drawing.
+      if (matchMedia('(pointer: coarse)').matches) input.blur();
+    });
   });
   stage.addEventListener('click', (event) => {
     const { tap = '', value = '' } = (event.target as Element).closest<HTMLElement>('[data-tap]')?.dataset ?? {};

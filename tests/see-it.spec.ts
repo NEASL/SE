@@ -128,6 +128,17 @@ test('typing keeps the place of the cursor, and a good example fills the field',
   await expect(field).toHaveValue('*.log "a b"');
 });
 
+test('Enter runs the line that I typed, and the field keeps the focus', async ({ page }) => {
+  await openDemo(page, PLAYGROUND);
+  const field = page.locator('[data-field] input');
+  await field.fill('menu');
+  await expect(page.locator('.see-it .d-stage')).toContainText('0 taps');
+  await field.press('Enter');
+  await expect(page.locator('.see-it .d-stage')).toContainText('1 taps');
+  await expect(field).toHaveValue('menu');
+  await expect(field).toBeFocused();
+});
+
 test.describe('a sequence', () => {
   const words = (page: Page): Locator => page.locator('.step-words:visible');
   const drawing = (page: Page): Locator => page.locator('.see-it .d-stage:visible');

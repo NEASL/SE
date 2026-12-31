@@ -159,6 +159,8 @@ export type Field<State> = {
   ask: string;
   text: (state: State) => string;
   type: (state: State, text: string) => State;
+  /** What the Enter key does, for a line that must be sent or run first. A box to tap on does the same. */
+  enter?: (state: State) => State;
   tries: string[];
 };
 
