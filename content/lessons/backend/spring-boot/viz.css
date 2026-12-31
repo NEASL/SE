@@ -1,0 +1,10 @@
+/* "See it" of the lesson about Spring Boot: real code, and each note in it is a button. */
+
+.v-code { padding: var(--space-8) 0; border-radius: var(--corner-small); background: var(--surface-2); font-family: var(--code-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.v-code-line { display: block; padding: 0 var(--space-12) 0 calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid transparent; }
+.v-note { display: block; width: 100%; min-height: var(--size-tap); padding: 0 var(--space-12) 0 calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid var(--accent); color: var(--accent); font: inherit; font-family: var(--code-font); text-align: left; white-space: pre-wrap; }
+.v-note[aria-pressed='false'] { border-left-style: dashed; border-left-color: var(--control); color: var(--muted); }
+.v-note[aria-pressed='false'] span { text-decoration: line-through; }
+
+/* A small space between your code and Spring Boot. */
+.v-gap { height: var(--space-12); }

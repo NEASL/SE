@@ -27,7 +27,7 @@
 - [ ] Storybook → storybook
 
 ### Backend
-- [ ] Spring Boot as a backend → spring-boot
+- [x] Spring Boot as a backend → spring-boot
 - [ ] JWT token → jwt
 
 ### Testing

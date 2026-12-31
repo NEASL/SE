@@ -21,6 +21,11 @@
   meaning: A short name for a longer command. It lives only in the shell that knows it, so most people write it into a settings file.
   topic: zshrc
 
+- id: annotation
+  name: Annotation
+  meaning: "A note in Java code that begins with @, like @GetMapping. It does nothing by itself: another program must read it, and then do something because of it."
+  topic: spring-boot
+
 - id: api
   name: API
   also: [interface]
@@ -50,6 +55,12 @@
   also: [parent image]
   meaning: The image that your own image starts from. It often brings a small Linux and a language like Node.js.
   topic: docker
+
+- id: bean
+  name: Bean
+  also: [Spring bean]
+  meaning: "An object that Spring makes out of your class, and gives to the others that need it. Normally there is one for the whole program, so all guests share it."
+  topic: spring-boot
 
 - id: breakpoint
   name: Breakpoint
@@ -178,6 +189,11 @@
   also: [mock, stub, test double]
   meaning: Something in a test that stands in the place of a real part, and gives an answer that you wrote. It never notices when the real part changes.
   topic: kinds-of-tests
+
+- id: framework
+  name: Framework
+  meaning: "Code from others that calls your code, and not the other way round. It decides when your functions run, and you fill in what they do."
+  topic: spring-boot
 
 - id: host
   name: Host
@@ -320,6 +336,12 @@
   meaning: The short text that the shell shows when it is ready for your next line. It often ends with % or $.
   topic: terminal
 
+- id: proxy
+  name: Proxy
+  also: [proxy object]
+  meaning: "Something that stands in front of the real thing, takes the call, and hands it on. On the way it can do more, like begin a transaction or check who is asking."
+  topic: spring-boot
+
 - id: registry
   name: Registry
   also: [container registry, npm registry]
@@ -409,6 +431,11 @@
   also: [automated test]
   meaning: A small program that runs your code and compares the answer with the right one. Green means that they are the same.
   topic: kinds-of-tests
+
+- id: thread
+  name: Thread
+  meaning: "One line of work inside a process. A process can have many of them at the same time, and all of them use the same memory."
+  topic: spring-boot
 
 - id: transaction
   name: Transaction

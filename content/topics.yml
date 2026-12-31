@@ -330,16 +330,17 @@
 - id: spring-boot
   title: Spring Boot
   short: A Java framework to build a backend service with little setup
-  hint: "Build the order service again, in Java. So the reader can compare it with the one in Node.js. An idea: the reader writes one annotation, and sees what Spring Boot does because of it."
-  also: [Java, backend]
+  also: [Java, backend, framework, annotation, dependency injection]
   area: backend
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [http-and-apis]
   stands: [service]
   place: [1030, 0]
+  checked: 2026-12
+  added: 2026-12-31
 
 - id: login-and-access
   title: Login and access
