@@ -316,16 +316,24 @@
 - id: git-basics
   title: Git basics
   short: Keeps the history of your files, so you can go back and work together
-  hint: "An idea: the reader types real commands into a very small Git, and sees the folder, the next commit and the history."
-  also: [commit, branch, version control]
+  also: [commit, branch, version control, repository, merge, push]
   area: tools
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: bridge
   needs: [terminal]
+  related:
+    - to: npm
+      word: keeps
+      why: The lock file goes into Git, so everybody gets the same packages
+    - to: work-with-agents
+      word: way back for
+      why: A commit before the work is the way back when the result of an agent is wrong
   stands: [git]
   place: [200, 710]
+  checked: 2026-12
+  added: 2026-12-31
 
 - id: spring-boot
   title: Spring Boot

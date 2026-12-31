@@ -62,6 +62,11 @@
   meaning: "An object that Spring makes out of your class, and gives to the others that need it. Normally there is one for the whole program, so all guests share it."
   topic: spring-boot
 
+- id: branch
+  name: Branch
+  meaning: "A name for one commit, like main. With each new commit, the name moves on, so two people can work in two directions."
+  topic: git-basics
+
 - id: breakpoint
   name: Breakpoint
   meaning: A screen width where the layout of a page changes. For example, three cards stand next to each other from 768 pixels on, and below each other on a phone.
@@ -96,6 +101,12 @@
   also: [Postman collection]
   meaning: Saved requests that belong together, with their tests. You can send them one by one, or all in one run.
   topic: postman
+
+- id: commit
+  name: Commit
+  also: [git commit]
+  meaning: "A saved state of the whole folder, with a sentence that says why, a name, a time, and the id of the commit before it. A database uses the same word for the end of a transaction."
+  topic: git-basics
 
 - id: constraint
   name: Constraint
@@ -348,6 +359,18 @@
   meaning: A store for images or packages on the network. One computer sends something there, and other computers get it from there.
   topic: images-and-registries
 
+- id: remote
+  name: Remote
+  also: [remote repository]
+  meaning: "A repository on another computer that yours knows by a name. Most people have one with the name origin, and use it to share their commits."
+  topic: git-basics
+
+- id: repository
+  name: Repository
+  also: [repo]
+  meaning: "A folder with its history. The history is in the hidden folder .git, and every copy has all of it."
+  topic: git-basics
+
 - id: reproduce
   name: Reproduce
   meaning: To make a bug happen again on purpose, every time, with one small command. Then you can test an idea in seconds.
@@ -409,6 +432,12 @@
   meaning: The part of an error that lists the lines of code on the way to it. It shows where the program noticed the problem, and that is often not the cause.
   topic: find-the-cause
 
+- id: staging-area
+  name: Staging area
+  also: [index]
+  meaning: "The next commit, while you put it together. The command git add copies a file there, as it is at this moment."
+  topic: git-basics
+
 - id: status-code
   name: Status code
   also: [HTTP status, "404"]
@@ -439,7 +468,7 @@
 
 - id: transaction
   name: Transaction
-  also: [commit, rollback]
+  also: [rollback]
   meaning: Some lines of SQL that count together or not at all. They count from the word COMMIT on, and ROLLBACK takes them back.
   topic: databases
 
