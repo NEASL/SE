@@ -334,6 +334,7 @@
   place: [200, 710]
   checked: 2026-12
   added: 2026-12-31
+  viewed: 2026-12-31
 
 - id: spring-boot
   title: Spring Boot

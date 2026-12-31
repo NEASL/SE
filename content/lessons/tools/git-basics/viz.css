@@ -1,9 +1,10 @@
 /* The files of one place: the name on the left, and what is inside on the right. */
 
 .v-files { margin: 0; padding: var(--space-8) 0; border-radius: var(--corner-small); background: var(--surface-2); font-family: var(--code-font); }
-.v-files > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-8); padding: var(--space-4) var(--space-12) var(--space-4) calc(var(--space-12) - var(--line-accent)); border-left: var(--line-accent) solid transparent; line-height: 1.4; }
+.v-files > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-8); padding: var(--space-4) var(--space-12); line-height: 1.4; }
 .v-files dt, .v-files dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.v-files .v-is-new { border-left-color: var(--accent); }
-.v-word { display: block; color: var(--accent); }
+.v-files .d-line { padding-left: var(--space-8); border-left: var(--line-accent) solid transparent; }
+.v-files .d-line-now, .v-files .d-line-gone { border-color: var(--accent); }
+.v-word { display: block; color: var(--muted); }
 .v-files.v-saved { background: none; padding: 0; }
-.v-files.v-saved > div { padding-left: 0; border: 0; }
+.v-files.v-saved > div { padding-left: 0; padding-right: 0; }
