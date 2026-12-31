@@ -350,6 +350,7 @@
   place: [1030, 0]
   checked: 2026-12
   added: 2026-12-31
+  viewed: 2026-12-31
 
 - id: login-and-access
   title: Login and access

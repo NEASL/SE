@@ -5,10 +5,11 @@
 // A very small Spring Boot in this file works it out. It says the same as the real one for 80 combinations of notes.
 //
 // The idea of "door" in "Think like a senior": @Transactional works in the object that stands in front of yours.
-// A call from the same class goes past it. As long as all goes well, nobody can see the difference.
+// The reader sees the way of the call: it goes through the proxy, or it stays inside of one object and never meets it again.
+// As long as all goes well, only the lines for the database show the difference.
 
 import { html, type Html } from '../../../../site/html.ts';
-import { box, column, lines, part, parts, row, seeIt, sequence, table } from '../../../../site/viz/kit.ts';
+import { arrow, box, column, lines, part, parts, row, seeIt, sequence, table } from '../../../../site/viz/kit.ts';
 
 // --- A very small Spring Boot ------------------------------------------------------
 
@@ -193,6 +194,29 @@ function save({ isOwnClass, hasNumber }: Call) {
   return { isTogether, cups: takes ? CUPS - 1 : CUPS, orders: hasNumber ? 1 : 0, status: hasNumber ? 201 : 500 };
 }
 
+/** The way of the call, from the top down. The proxy stands in front of the object that has the note in its class. */
+function drawWay({ isOwnClass, hasNumber }: Call): Html {
+  const take = (call: string) => ['take(drink) {', '  no = taxes.next();', { text: `  ${call}`, look: 'now' as const }, '}'];
+  const save = [{ text: '@Transactional', look: isOwnClass ? ('topic' as const) : ('quiet' as const) }, 'save(...) { ... }'];
+  const object = (label: string, ...code: Parameters<typeof lines>) => box({ label, note: 'your object', inside: lines(...code) });
+  const comesIn = arrow('take("tea")');
+  return isOwnClass
+    ? column(
+        comesIn,
+        object('OrderBook', ...take('store.save(drink, no);')),
+        arrow('', 'now'),
+        box({ label: 'Proxy of OrderStore', note: `save() has a note, so it sends BEGIN and ${hasNumber ? 'COMMIT' : 'ROLLBACK'}`, look: 'topic' }),
+        arrow(),
+        object('OrderStore', ...save),
+      )
+    : column(
+        comesIn,
+        box({ label: 'Proxy of OrderBook', note: 'take() has no note, so it sends nothing' }),
+        arrow(),
+        object('OrderBook', ...take('save(drink, no);'), ...save),
+      );
+}
+
 const door = seeIt<Call>({
   kind: 'Switch',
   title: 'One tea, and one number from the tax tool',
@@ -200,14 +224,8 @@ const door = seeIt<Call>({
   draw: (call) => {
     const { isTogether, cups, orders, status } = save(call);
     const isLost = cups + orders !== CUPS;
-    const saveLines = [{ text: '  @Transactional', look: isTogether ? ('topic' as const) : ('quiet' as const) }, '  Order save(...) { ... }', '}'];
     return parts(
-      part(
-        'The code',
-        call.isOwnClass
-          ? lines('class OrderBook {', '  Order take(drink) {', '    no = taxes.next();', { text: '    store.save(drink, no);', look: 'now' }, '  }', '}', 'class OrderStore {', ...saveLines)
-          : lines('class OrderBook {', '  Order take(drink) {', '    no = taxes.next();', { text: '    save(drink, no);', look: 'now' }, '  }', ...saveLines),
-      ),
+      part('The way of the call', drawWay(call)),
       part(
         'What the database gets',
         lines(
@@ -229,7 +247,7 @@ const door = seeIt<Call>({
     isOwnClass && hasNumber ? 'The call goes from one object to another, so it goes through the proxy. BEGIN and COMMIT are there.'
     : isOwnClass ? 'The order fails, and the cup is back. This is what the note promised.'
     : hasNumber ? 'One cup less, one order more, and 201 for the guest. All tests are green. But look at the lines for the database: where is BEGIN?'
-    : 'One cup is gone, and there is no order for it. The note is right above the function, and nobody asked it.',
+    : 'One cup is gone, and there is no order for it. The call to save() never left the object, so the proxy did not see it.',
   controls: [
     {
       ask: 'Where is save()?',
