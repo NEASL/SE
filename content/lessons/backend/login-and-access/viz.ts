@@ -3,6 +3,7 @@
 // The idea of "See it": the reader changes the number in an address, and reads the order of somebody else.
 // A very small order service in this file asks up to three questions, and the reader decides how many of them.
 // The question of the reader: "we have a login, so are we safe now?" With the login and the role, the answer is still no.
+// The warning colour means one thing: somebody reads what is not for them. A "no" of the service is a good answer here.
 // We sent the same paths to the real service, with each number of questions and as each person, and both agree.
 //
 // "login" in "How it works" shows what the browser keeps and what the table keeps, from the password to the next request.
@@ -44,7 +45,7 @@ const ROUTES: { path: string; fits: RegExp; may: Role[] }[] = [
 
 /** How many questions the service asks: none, who, the role, and whose order. */
 type Asks = 0 | 1 | 2 | 3;
-type Step = { text: string; look?: 'now' | 'warn' | 'quiet' };
+type Step = { text: string; look?: 'now' | 'quiet' };
 type Answer = { steps: [Step, Step, Step]; status: string; body: string; order?: number; route?: string };
 
 const silent: Step = { text: 'does not ask', look: 'quiet' };
@@ -74,11 +75,11 @@ export function serve(path: string, who: Who, asks: Asks): Answer {
   const wanted = sign === undefined ? '' : textOf(sign);
   if (wanted === undefined) return { steps: [after(1), after(2), after(3)], status: '400 Bad Request', body: 'Failed to decode param', route: route.path };
 
-  const known: Step = asks === 0 ? silent : role === 'nobody' ? { text: 'I do not know you', look: 'warn' } : { text: `${name}, role ${role}` };
+  const known: Step = asks === 0 ? silent : role === 'nobody' ? { text: 'I do not know you', look: 'now' } : { text: `${name}, role ${role}` };
   if (asks > 0 && role === 'nobody') return { steps: [known, after(2), after(3)], status: '401 Unauthorized', body: '{"error":"Please log in"}', route: route.path };
 
   const mayUse = route.may.includes(role);
-  const rule: Step = asks < 2 ? silent : { text: `${mayUse ? 'yes' : 'no'}, it is for ${route.may.join(', ')}`, ...(!mayUse && { look: 'warn' }) };
+  const rule: Step = asks < 2 ? silent : { text: `${mayUse ? 'yes' : 'no'}, it is for ${route.may.join(', ')}`, ...(!mayUse && { look: 'now' }) };
   if (asks >= 2 && !mayUse) return { steps: [known, rule, after(3)], status: '403 Forbidden', body: '{"error":"Not for your role"}', route: route.path };
 
   const single: Step = asks < 3 ? silent : { text: 'this path has no single order', look: 'quiet' };
@@ -93,7 +94,7 @@ export function serve(path: string, who: Who, asks: Asks): Answer {
     asks < 3 ? silent
     : role !== 'guest' ? { text: `the role ${role} may read all` }
     : isOwn ? { text: `yes: ${question}` }
-    : { text: `0 rows: ${question}`, look: 'warn' };
+    : { text: `0 rows: ${question}`, look: 'now' };
   if (!order || (asks === 3 && role === 'guest' && !isOwn)) return { steps: [known, rule, whose], status: '404 Not Found', body: '{"error":"No such order"}', route: route.path };
   return { steps: [known, rule, whose], status: '200 OK', body: JSON.stringify(shown(order)), order: id, route: route.path };
 }
@@ -128,17 +129,25 @@ function explain(state: State): string {
       ? 'The order is there, but the answer is the same as for order 99. So this guest does not even learn that it exists.'
       : 'There is no such order. Now look for the order of somebody else, and compare the two answers.';
   }
-  if (answer.route === '/orders/:id' && role === 'guest') return asks === 3 ? `This is the order of ${name}, so everything is right. Now change the number.` : `This is the order of ${name}, so everything looks right. Now change the number in the address.`;
+  if (answer.route === '/orders/:id' && role === 'guest') return asks === 3 ? `This is the order of ${name}, so everything is right. Now change the number.` : `This is the order of ${name}, so this answer is right. Now change the number in the address.`;
   return asks === 0 ? `${name} may see this. But the service did not ask, so everybody else gets it too.` : `${name} may see this, and gets it. Who else does? The numbers in the row above show it.`;
+}
+
+/** The answer of the service never says whose order it is. So the drawing says it. */
+function whoseIs({ route, status, order }: Answer): string {
+  if (!status.startsWith('200')) return '';
+  if (route !== '/orders/:id') return route === '/orders' ? ': the orders of everybody' : ': what the shop earns';
+  const owner = Object.values(PEOPLE).find(({ id }) => id !== undefined && id === ORDERS.find(({ id: number }) => number === order)?.user);
+  return `: the order of ${owner?.name ?? 'somebody without a login'}`;
 }
 
 const ASKS = ['Who are you?', 'May your role use this path?', 'Is this order yours?'];
 
-/** Everybody sends the same request. A tap shows the way of this one. */
+/** Everybody sends the same request, and who reads too much is marked. A tap shows the way of this one. */
 const everybody = (state: State): Html =>
   html`<div class="v-people">${(Object.keys(PEOPLE) as Who[]).map((who) => {
     const [status] = serve(state.path, who, state.asks).status.split(' ');
-    return html`<button class="d-box d-tap d-quiet" type="button" data-tap="who" data-value="${who}" aria-pressed="${who === state.who}"><span class="d-label">${PEOPLE[who].name}</span><span class="d-note">${status}</span></button>`;
+    return html`<button class="d-box d-tap d-quiet" type="button" data-tap="who" data-value="${who}" aria-pressed="${who === state.who}"><span class="d-label">${PEOPLE[who].name}</span><span class="d-note">${status}${isLeak({ ...state, who }) && html` <span class="d-line-warn">wrong</span>`}</span></button>`;
   })}</div>`;
 
 const short = (text: string, most = 200): string => (text.length > most ? `${text.slice(0, most)} ...` : text);
@@ -151,14 +160,14 @@ export default seeIt<State>({
     const { path, who, asks } = state;
     const answer = serve(path, who, asks);
     const { pathname, search } = addressOf(path);
-    const look = isLeak(state) || !isGood(answer) ? 'warn' : 'now';
+    const look = isLeak(state) ? 'warn' : 'now';
     return parts(
       part(
         `1. ${who === 'nobody' ? 'Somebody without a login' : PEOPLE[who].name} sends this`,
         lines(short(`GET ${pathname}${search} HTTP/1.1`), 'Host: coffee.example', who === 'nobody' ? { text: 'no cookie', look: 'quiet' } : `Cookie: session=${{ guest1: 'pHfQ', guest2: 'UVRA', kitchen: 'Wb7x', owner: 'kuGJ' }[who]}...`),
       ),
       part('2. The service asks', table(['Question', 'Answer'], ...ASKS.map((ask, index) => [ask, answer.steps[index]!]))),
-      part('3. What comes back', lines({ text: `HTTP/1.1 ${answer.status}`, look }, '', { text: short(answer.body), ...(isLeak(state) && { look: 'warn' }) })),
+      part(`3. What comes back${whoseIs(answer)}`, lines({ text: `HTTP/1.1 ${answer.status}`, look }, '', { text: short(answer.body), ...(isLeak(state) && { look: 'warn' }) })),
       part('The same request from everybody. Tap on one', everybody(state)),
     );
   },

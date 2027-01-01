@@ -366,6 +366,7 @@
   place: [1120, 230]
   checked: 2027-01
   added: 2027-01-01
+  viewed: 2027-01-01
 
 - id: jwt
   title: JWT

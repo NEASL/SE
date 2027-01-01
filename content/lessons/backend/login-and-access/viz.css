@@ -1,6 +1,7 @@
-/* "See it" of the lesson about login and access: everybody who sends the same request, next to each other. */
+/* "See it" of the lesson about login and access: everybody who sends the same request, next to each other. The names stay in one line, also when one box has more to say. */
 
 .v-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+.v-people .d-tap { display: grid; align-content: start; }
 
 @media (--wide) {
   .v-people { grid-template-columns: repeat(5, 1fr); }
