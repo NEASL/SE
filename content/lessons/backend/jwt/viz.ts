@@ -3,6 +3,7 @@
 // The idea of "See it": the check looks at every letter, and never at the person who brings the token.
 // The reader changes a word in a real token, and the signature does not fit any more. sign.ts calculates it in the browser.
 // The question of the reader: "can I sign it again by myself?" And then the surprise: the right token works for a stranger too.
+// The warning colour means the same as in the lesson about login and access: somebody reads what is not for them. A 401 is a good answer here.
 //
 // "way" in "How it works" shows who knows what, and why the hours service needs nobody.
 //
@@ -81,9 +82,10 @@ export default seeIt<State>({
     const comes = signatureOf(state);
     const right = sign(textOf(says), SECRET);
     const fits = comes === right;
+    const isLeak = fits && who === 'stranger';
     return parts(
       part(
-        'The token, in three parts',
+        `1. ${who === 'kitchen' ? 'The kitchen' : 'A stranger'} sends this token`,
         html`<dl class="v-token">
           <dt>How it is signed</dt><dd>${base64url(HEAD)}</dd>
           <dt>What it says</dt><dd>${compared(base64url(says), base64url(SAYS))}</dd>
@@ -91,16 +93,18 @@ export default seeIt<State>({
         </dl>`,
       ),
       part(
-        'The hours service checks it',
+        '2. The hours service checks it',
         table(
           ['It asks', 'The answer'],
           ['Signature in the token', begin(comes)],
           ['Calculated with the secret', begin(right)],
-          ['Are they the same?', fits ? { text: 'yes', look: 'topic' } : { text: 'no', look: 'warn' }],
-          [`Is ${who === 'kitchen' ? 'this the kitchen' : 'this a stranger'}?`, { text: 'it cannot know that', look: 'quiet' }],
+          ['Are they the same?', fits ? 'yes' : { text: 'no', look: 'now' }],
+          ['Who sends it?', { text: 'it cannot know that', look: isLeak ? 'warn' : 'quiet' }],
         ),
       ),
-      part('What comes back', fits ? lines({ text: 'HTTP/1.1 200 OK', look: 'now' }, '', HOURS) : lines({ text: 'HTTP/1.1 401 Unauthorized', look: 'warn' }, '', '{"error":"signature verification failed"}')),
+      fits
+        ? part('3. What comes back: the hours of the kitchen', lines({ text: 'HTTP/1.1 200 OK', look: isLeak ? 'warn' : 'now' }, '', { text: HOURS, ...(isLeak && { look: 'warn' }) }))
+        : part('3. What comes back', lines({ text: 'HTTP/1.1 401 Unauthorized', look: 'now' }, '', '{"error":"signature verification failed"}')),
     );
   },
   words: explain,
