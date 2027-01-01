@@ -1,0 +1,7 @@
+/* A token, with the name of each part above it. The letters that the reader changed have the accent colour. */
+
+.v-token { display: grid; gap: var(--space-4); margin: 0; padding: var(--space-12); border-radius: var(--corner-small); background: var(--surface-2); }
+.v-token dt { color: var(--muted); }
+.v-token dd { margin: 0; font-family: var(--code-font); overflow-wrap: anywhere; }
+.v-token dd + dt { margin-top: var(--space-8); }
+.v-new { color: var(--accent); background: var(--accent-soft); }

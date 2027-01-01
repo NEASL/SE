@@ -256,6 +256,12 @@ This page says only what is true now. Does a choice change? Then rewrite its lin
 - **Why:** The reader first needs two questions: who are you, and what may you do? A signed token is one way to carry the answer, and it has enough inside for its own lesson.
 - **What else:** Make it a part of "Login and access" or of "Security basics". Then that lesson has two big ideas.
 
+### The shop uses sessions and tokens together
+
+- **What:** The order service keeps its sessions. Only the other services get a JWT, and it is good for 15 minutes.
+- **Why:** A token works until its time is over, also after a logout. So the reader sees what each of the two is for. And a token is worth its price only from the second service on.
+- **What else:** Tokens for everything. Many guides do this, but then the logout in the lesson before would stop working.
+
 ### The bridges on the path
 
 Nobody wished for these topics. Each one closes a gap that would stop another lesson. A new one goes to the end, with its day. The owner does not want one? Then write "not wanted" in its line, so nobody adds it again.

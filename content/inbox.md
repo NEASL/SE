@@ -28,7 +28,7 @@
 
 ### Backend
 - [x] Spring Boot as a backend → spring-boot
-- [ ] JWT token → jwt
+- [x] JWT token → jwt
 
 ### Testing
 - [ ] Playwright (in computer science / TypeScript) → playwright

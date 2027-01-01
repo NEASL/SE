@@ -102,6 +102,11 @@
   meaning: The place where a right value becomes a wrong one for the first time. A repair there stops the bug, and not only what you see of it.
   topic: find-the-cause
 
+- id: claim
+  name: Claim
+  meaning: "One thing that a token says, like the user, the role or the time when it ends. It is only worth something when the signature of the token fits."
+  topic: jwt
+
 - id: cloud
   name: Cloud
   also: [cloud provider, public cloud]
@@ -269,10 +274,22 @@
   meaning: "A text form for data, with names and values, like {\"drink\":\"latte\"}. People can read it, and almost every programming language can too."
   topic: http-and-apis
 
+- id: jwt
+  name: JWT
+  also: [JSON Web Token, bearer token]
+  meaning: "A short text in three parts: how it is signed, what it says, and the signature. A service can check it alone, and so it knows who is asking."
+  topic: jwt
+
 - id: kernel
   name: Kernel
   meaning: The core of an operating system. It gives every program its memory, its files, its network and its time on the processor.
   topic: vm-or-container
+
+- id: key-pair
+  name: Key pair
+  also: [private key, public key]
+  meaning: "Two keys that belong together. The private key signs and stays secret, and the public key can only check what the private one has signed."
+  topic: jwt
 
 - id: language-model
   name: Language model
@@ -447,6 +464,12 @@
   name: Signal
   also: [SIGTERM, SIGKILL]
   meaning: A short message that the operating system brings to a process, like "please stop". SIGTERM asks a program to stop, and SIGKILL ends it at once.
+
+- id: signature
+  name: Signature
+  also: [digital signature]
+  meaning: "Some letters that a program calculates from a text and a key. When one letter of the text changes, the signature does not fit any more."
+  topic: jwt
 
 - id: single-point-of-failure
   name: Single point of failure

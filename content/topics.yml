@@ -370,12 +370,11 @@
 - id: jwt
   title: JWT
   short: A signed text that tells a service who you are, with every request
-  hint: The reader changes one letter in a real token, and sees that the check fails. Then somebody else sends the right token, and it works.
   also: [JSON Web Token, token, login, authentication]
   area: backend
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [login-and-access]
   related:
@@ -387,6 +386,8 @@
       why: Whoever holds the token can act as you, so it needs the same care as a password
   stands: [request, service]
   place: [1070, 140]
+  checked: 2027-01
+  added: 2027-01-01
 
 - id: security-basics
   title: Security basics
