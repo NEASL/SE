@@ -5,13 +5,16 @@
 // The accent colour is only on what the last line changed, and what it took away is struck through once.
 // The surprise: a commit takes what "git add" put there, and not what the editor shows.
 //
+// The idea of "push" in "How it works": a push is fine when a line goes from the new commit back to where "main" stands.
+// So every place shows the commits with their lines, and the name "main" that moves.
+//
 // The idea of "chain" in "One level deeper": the id of a commit is calculated from its text, and the id of the commit before
 // is a part of this text. The reader changes one sign in an old message, and counts the new ids.
 //
 // The small Git is in git.ts. It gives the same answers and the same ids as the real one.
 
 import { html, type Html } from '../../../../site/html.ts';
-import { arrow, arrowBack, box, column, group, lines, part, parts, seeIt, sequence, tapBox } from '../../../../site/viz/kit.ts';
+import { arrow, arrowBack, box, column, lines, part, parts, seeIt, sequence, tapBox } from '../../../../site/viz/kit.ts';
 import { headOf, makeCommit, namesOf, run, short, START, textOf, wordsOf, type Answer, type Commit, type Files, type Repo } from './git.ts';
 
 // --- See it: one file, three places --------------------------------------------------------
@@ -151,63 +154,86 @@ export default seeIt<State>({
 // --- How it works: two people push ------------------------------------------------------------
 
 type Sign = 'A' | 'B' | 'C' | 'D' | 'M';
-const SIGNS: Record<Sign, string> = { A: 'version 1', B: 'the log', C: 'yours', D: 'theirs', M: 'both together' };
 
-type Place = { name: string; note: string; has: Sign[]; now?: Sign[]; from?: string; text?: string };
+/** Where each commit stands, and the commits before it. Your commit has a row of its own, so both works stand next to each other. */
+const SPOTS: Record<Sign, { column: number; row: number; after: Sign[] }> = {
+  A: { column: 1, row: 1, after: [] },
+  B: { column: 2, row: 1, after: ['A'] },
+  C: { column: 3, row: 2, after: ['B'] },
+  D: { column: 3, row: 1, after: ['B'] },
+  M: { column: 4, row: 1, after: ['D', 'C'] },
+};
 
-function drawPlace({ name, note, has, now = [], from, text }: Place): Html {
-  const key = name.toLowerCase().replaceAll(' ', '-');
+type Place = {
+  name: string;
+  /** The commits here. The last one is where "main" points to. */
+  has: Sign[];
+  /** What is new in this step. When it came from another place, "from" says from where. */
+  now?: Sign[];
+  from?: string;
+  /** A commit that wants to come here, and does not get in. */
+  refused?: Sign;
+  prints?: string;
+};
+
+function drawPlace({ name, has, now = [], from, refused, prints }: Place): Html {
+  const keyOf = (place: string, what: string): string => `${place.toLowerCase().replaceAll(' ', '-')}-${what}`;
+  const all = refused ? [...has, refused] : has;
+  const rows = name === 'Your colleague' ? 1 : 2;
+  const lookOfSign = (sign: Sign) => (sign === refused ? 'dashed' : now.includes(sign) ? 'now' : 'topic');
+  const at = (sign: Sign) => ({ x: `${(SPOTS[sign].column - 0.5) * 20}%`, y: `${(SPOTS[sign].row - 0.5) * (100 / rows)}%` });
+  const links = all.flatMap((sign) => SPOTS[sign].after.map((before) => ({ sign, from: at(before), to: at(sign) })));
+  const tip = SPOTS[has.at(-1)!];
   return box({
     label: name,
-    note,
     inside: parts(
-      group(...has.map((sign) => box({ label: sign, note: SIGNS[sign], look: now.includes(sign) ? 'now' : 'topic', key: `${key}-${sign}`, from: from && now.includes(sign) ? `${from}-${sign}` : undefined }))),
-      ...(text ? [lines({ text, look: 'warn' })] : []),
+      html`<div class="v-graph v-rows-${rows}"><svg class="v-links" width="100%" height="100%" aria-hidden="true" focusable="false">${links.map((link) => html`<line class="v-${lookOfSign(link.sign)}" x1="${link.from.x}" y1="${link.from.y}" x2="${link.to.x}" y2="${link.to.y}"/>`)}</svg>${all.map((sign) =>
+        html`<div class="v-at-${SPOTS[sign].column} v-row-${SPOTS[sign].row}">${box({ label: sign, look: lookOfSign(sign), key: keyOf(name, sign), from: from && now.includes(sign) ? keyOf(from, sign) : undefined })}</div>`)}<div class="v-at-${tip.column + 1} v-row-${tip.row}"><span class="v-main${now.length > 0 && ' v-main-now'}" data-key="${keyOf(name, 'main')}">main</span></div></div>`,
+      ...(prints ? [lines({ text: prints, look: 'warn' })] : []),
     ),
   });
 }
 
-const drawPush = (colleague: Partial<Place>, server: Partial<Place>, you: Partial<Place>): Html =>
-  column(
-    drawPlace({ name: 'Your colleague', note: 'the whole history', has: ['A', 'B', 'D'], ...colleague }),
-    arrow('', server.from === 'your-colleague' ? 'now' : 'quiet'),
-    drawPlace({ name: 'The server', note: 'the whole history', has: ['A', 'B', 'D'], ...server }),
-    you.from ? arrow('', 'now') : arrowBack('', server.from === 'you' || server.text ? 'now' : 'quiet'), // a push goes up, and a pull comes down
-    drawPlace({ name: 'You', note: 'the whole history', has: ['A', 'B', 'C'], ...you }),
-  );
+type Way = { line: string; goes: 'up' | 'down' };
+
+/** The server stands in the middle. An arrow is only there when something moves, with the command that moves it. */
+function drawPush(colleague: Omit<Place, 'name'>, server: Omit<Place, 'name'>, you: Omit<Place, 'name'>, above?: Way, below?: Way): Html {
+  const way = (one?: Way): Html => (!one ? html`<div class="v-still"></div>` : one.goes === 'up' ? arrowBack(one.line, 'now') : arrow(one.line, 'now'));
+  return column(drawPlace({ name: 'Your colleague', ...colleague }), way(above), drawPlace({ name: 'The server', ...server }), way(below), drawPlace({ name: 'You', ...you }));
+}
 
 const push = sequence({
   title: 'Two people push on the same day',
   steps: [
     {
       name: 'Both of you have the same history',
-      drawing: drawPush({ has: ['A', 'B'] }, { has: ['A', 'B'] }, { has: ['A', 'B'] }),
-      words: 'You got it with git clone. From now on, nobody needs the server to work.',
+      drawing: drawPush({ has: ['A', 'B'] }, { has: ['A', 'B'] }, { has: ['A', 'B'] }, { line: 'git clone', goes: 'up' }, { line: 'git clone', goes: 'down' }),
+      words: 'A and B are commits, and the name main points to the newest one. You got them with git clone, and from now on, nobody needs the server to work.',
     },
     {
       name: 'Each of you makes a commit',
-      drawing: drawPush({ now: ['D'] }, { has: ['A', 'B'] }, { now: ['C'] }),
-      words: 'Both new commits have B before them. The server does not know any of the two.',
+      drawing: drawPush({ has: ['A', 'B', 'D'], now: ['D'] }, { has: ['A', 'B'] }, { has: ['A', 'B', 'C'], now: ['C'] }),
+      words: 'Both new commits have B before them, so a line goes back to B. The server knows none of them yet.',
     },
     {
       name: 'Your colleague pushes first',
-      drawing: drawPush({}, { now: ['D'], from: 'your-colleague' }, {}),
-      words: 'The server looks at D: the commit before it is B, and this is where main stands. So main moves on to D.',
+      drawing: drawPush({ has: ['A', 'B', 'D'] }, { has: ['A', 'B', 'D'], now: ['D'], from: 'Your colleague' }, { has: ['A', 'B', 'C'] }, { line: 'git push', goes: 'down' }),
+      words: 'On the server, main stood at B, and a line goes from D back to B. So main can move on to D, and nothing is lost.',
     },
     {
       name: 'Git rejects your push',
-      drawing: drawPush({}, { text: '! [rejected] main -> main (fetch first)' }, { now: ['C'] }),
-      words: 'The commit before C is B, and main is at D already. If main moved to C, nobody would find D any more.',
+      drawing: drawPush({ has: ['A', 'B', 'D'] }, { has: ['A', 'B', 'D'], refused: 'C' }, { has: ['A', 'B', 'C'], prints: '! [rejected] main -> main (fetch first)' }, undefined, { line: 'git push', goes: 'up' }),
+      words: 'On the server, main is at D now, and no line goes from C back to D. If main moved to C, nobody would find D any more.',
     },
     {
       name: 'You pull, and Git puts both together',
-      drawing: drawPush({}, {}, { has: ['A', 'B', 'C', 'D', 'M'], now: ['D', 'M'], from: 'the-server' }),
+      drawing: drawPush({ has: ['A', 'B', 'D'] }, { has: ['A', 'B', 'D'] }, { has: ['A', 'B', 'C', 'D', 'M'], now: ['D', 'M'], from: 'The server' }, undefined, { line: 'git pull', goes: 'down' }),
       words: 'You get D, and Git makes a new commit M that has both C and D before it. When both of you changed the same lines, it stops and asks you.',
     },
     {
       name: 'Now your push works',
-      drawing: drawPush({}, { has: ['A', 'B', 'C', 'D', 'M'], now: ['C', 'M'], from: 'you' }, { has: ['A', 'B', 'C', 'D', 'M'] }),
-      words: 'From M, the server finds the way back to D. So nothing is lost, and main moves on to M.',
+      drawing: drawPush({ has: ['A', 'B', 'D'] }, { has: ['A', 'B', 'D', 'C', 'M'], now: ['C', 'M'], from: 'You' }, { has: ['A', 'B', 'C', 'D', 'M'] }, undefined, { line: 'git push', goes: 'up' }),
+      words: 'A line goes from M back to D, where main stood. So main can move on to M, and nothing is lost.',
     },
   ],
 });

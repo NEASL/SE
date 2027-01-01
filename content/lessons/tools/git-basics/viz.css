@@ -8,3 +8,24 @@
 .v-word { display: block; color: var(--muted); }
 .v-files.v-saved { background: none; padding: 0; }
 .v-files.v-saved > div { padding-left: 0; padding-right: 0; }
+
+/* Two people push: the commits of one place, with the line to the commit before, and the name "main" next to the newest. */
+
+.v-graph { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: calc(5 * var(--space-64)); }
+.v-graph > div { display: grid; align-items: center; justify-items: center; height: calc(var(--space-32) + var(--space-8)); }
+.v-graph .d-box { width: var(--space-32); padding: var(--space-4) 0; text-align: center; }
+.v-graph .d-box.d-dashed { background: var(--surface); }
+.v-at-1 { grid-column: 1; }
+.v-at-2 { grid-column: 2; }
+.v-at-3 { grid-column: 3; }
+.v-at-4 { grid-column: 4; }
+.v-at-5 { grid-column: 5; }
+.v-row-1 { grid-row: 1; }
+.v-row-2 { grid-row: 2; }
+.v-rows-2 { grid-template-rows: 1fr 1fr; }
+.v-links { position: absolute; inset: 0; stroke: var(--area); stroke-width: var(--line-mark); }
+.v-links .v-now { stroke: var(--accent); }
+.v-links .v-dashed { stroke: var(--control); stroke-dasharray: 4 4; }
+.v-main { position: relative; justify-self: start; padding: 0 var(--space-4); border-radius: var(--corner-small); background: var(--surface-2); font-family: var(--code-font); }
+.v-main-now { color: var(--accent); background: var(--accent-soft); }
+.v-still { min-height: var(--size-tap); }
