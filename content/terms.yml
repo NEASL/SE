@@ -44,6 +44,18 @@
   meaning: A line in a test that says what must be true, and throws an error when it is not. Postman counts each pm.test as one.
   topic: postman
 
+- id: authentication
+  name: Authentication
+  also: [log in, login]
+  meaning: "The answer to the question: who are you? Somebody shows a proof, like a password, and the service knows which user this is."
+  topic: login-and-access
+
+- id: authorization
+  name: Authorization
+  also: [access control]
+  meaning: "The answer to the question: may this user do this, with this thing? It is new for every request, and it needs to know the user first."
+  topic: login-and-access
+
 - id: backup
   name: Backup
   also: [copy of the data]
@@ -125,6 +137,11 @@
   meaning: "Everything that an agent can see at one moment: your words, parts of your files, and the answers of commands. What is not in there, it does not know."
   topic: work-with-agents
 
+- id: cookie
+  name: Cookie
+  meaning: A small text that a service gives to a browser. The browser keeps it, and sends it along with every later request to this service.
+  topic: login-and-access
+
 - id: cors
   name: CORS
   also: [Cross-Origin Resource Sharing]
@@ -205,6 +222,12 @@
   name: Framework
   meaning: "Code from others that calls your code, and not the other way round. It decides when your functions run, and you fill in what they do."
   topic: spring-boot
+
+- id: hash
+  name: Hash
+  also: [password hash]
+  meaning: "A value of a fixed length that a program calculates from any text. The same text always gives the same value, and nobody can calculate the text back."
+  topic: login-and-access
 
 - id: host
   name: Host
@@ -408,6 +431,11 @@
 - id: server
   name: Server
   meaning: A program that waits for requests and answers them. People use the same word for the computer that it runs on.
+
+- id: session
+  name: Session
+  meaning: The time between a login and a logout. The service remembers it under a long random number, so you need your password only once.
+  topic: login-and-access
 
 - id: shell
   name: Shell

@@ -56,7 +56,7 @@
 ### Architecture, backend and security (ideas from an agent, delete what you do not want)
 - [x] Architecture: how to see and draw a whole app in one picture → architecture
 - [x] Databases: where an app keeps its data → databases
-- [ ] Login and access: who are you, and what may you do → login-and-access
+- [x] Login and access: who are you, and what may you do → login-and-access
 - [ ] API design: change one part without breaking the others → api-design
 - [ ] One app or many services: when to cut an app into parts → one-app-or-services
 - [ ] Queues and events: work that can wait → queues

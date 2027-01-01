@@ -355,16 +355,17 @@
 - id: login-and-access
   title: Login and access
   short: How a service finds out who you are, and decides what you may do
-  hint: "Keep the two questions apart, and use their real names: authentication and authorization. Sessions and roles belong here, and the signed token has its own lesson. One closed block says what OAuth and OpenID Connect add. An idea: the reader changes the number in the address of an order, and can read the order of somebody else."
   also: [authentication, authorization, session, roles, OAuth, OpenID Connect]
   area: backend
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [databases]
   stands: [request, service]
   place: [1120, 230]
+  checked: 2027-01
+  added: 2027-01-01
 
 - id: jwt
   title: JWT

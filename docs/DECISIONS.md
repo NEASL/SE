@@ -244,6 +244,12 @@ This page says only what is true now. Does a choice change? Then rewrite its lin
 - **Why:** Lima runs any small virtual machine with Linux. Nexus stores packages of every kind. Lines on the map show how they work with containers.
 - **What else:** Put them into "Containers", because many people meet them there first.
 
+### The shop has a small login of its own
+
+- **What:** The order service checks passwords and keeps sessions in its own database, with what Node.js brings. Ordering needs no login.
+- **Why:** The reader sees all three questions in a few lines, and can steal a session with one command. A finished package hides exactly these steps. The lesson says that a real shop takes one.
+- **What else:** A package like Passport, or a login server like Keycloak. Then the lesson would be about its settings.
+
 ### JWT has its own lesson
 
 - **What:** JWT is in "Backend", right after "Login and access".
