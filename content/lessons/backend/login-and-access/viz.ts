@@ -10,6 +10,7 @@
 //
 // The idea of "copies" in "One level deeper": the service knows a number, and not a person or a phone.
 // The reader copies the number, and then tries to get the thief out again.
+// The accent colour marks what the last tap changed, and the warning colour a stranger who is in. What the tap took away is struck through once.
 
 import { html, type Html } from '../../../../site/html.ts';
 import { arrow, arrowBack, box, column, lines, part, parts, row, seeIt, sequence, table } from '../../../../site/viz/kit.ts';
@@ -258,15 +259,29 @@ const login = sequence({
 
 // --- One level deeper: a copy of the number ---------------------------------------------------
 
-type Copies = {
+/** Who has which number, and what the service keeps about guest 2. */
+type Kept = {
   /** The number in the browser of each side. */
   phone?: number | undefined;
   thief?: number | undefined;
   /** The rows in the table sessions: one number for each login that did not end yet. */
   rows: number[];
+  /** The first password, the second one, and so on. */
+  password: number;
+};
+
+type Copies = Kept & {
+  /** How it was before the last tap. So the drawing knows what is new, and what is gone. */
+  before: Kept;
   /** How many logins there were. */
   logins: number;
   did: 'start' | 'copy' | 'password' | 'forget' | 'logout' | 'login' | 'everywhere' | 'nothing';
+};
+
+/** One tap: what it changes goes in, and the drawing can compare. */
+const after = ({ before: _, ...state }: Copies, did: Copies['did'], change: Partial<Copies> = {}): Copies => {
+  const { phone, thief, rows, password } = state;
+  return { ...state, ...change, did, before: { phone, thief, rows, password } };
 };
 
 /** The first signs of a number. Each login gets other ones. */
@@ -276,11 +291,19 @@ const signs = (number: number): string => `${SIGNS.slice((number * 4) % SIGNS.le
 const isIn = (rows: number[], number: number | undefined): boolean => number !== undefined && rows.includes(number);
 
 const LAST = 3;
-const drawRows = (rows: number[]): Html => {
-  if (rows.length === 0) return box({ label: 'no rows', look: 'dashed' });
-  const older = rows.length - LAST;
-  return lines(...(older > 0 ? [{ text: `${older} more`, look: 'quiet' as const }] : []), ...rows.slice(-LAST).map((number) => `hash of ${signs(number)}  guest 2`));
-};
+/** Both tables. A row that the last tap deleted is there once more, struck through. So the reader sees which one it took, and which one it left. */
+function drawTables({ rows, password, before }: Copies): Html {
+  const all = [...new Set([...before.rows, ...rows])];
+  const older = all.slice(0, -LAST);
+  const look = (number: number) => (!rows.includes(number) ? 'gone' : !before.rows.includes(number) ? 'now' : undefined);
+  const session = (text: string, how: 'now' | 'gone' | 'quiet' | undefined) => ({ text: `sessions  ${text}`, ...(how && { look: how }) });
+  return lines(
+    { text: `users     hash of password ${password}`, ...(password !== before.password && { look: 'now' }) },
+    ...(older.length > 0 ? [session(`${older.length} more`, older.some((number) => rows.includes(number)) ? 'quiet' : 'gone')] : []),
+    ...all.slice(-LAST).map((number) => session(`hash of ${signs(number)}`, look(number))),
+    ...(all.length === 0 ? [session('no row', 'quiet')] : []),
+  );
+}
 
 function explainCopies({ phone, thief, rows, did }: Copies): string {
   const [phoneIn, thiefIn] = [isIn(rows, phone), isIn(rows, thief)];
@@ -298,29 +321,38 @@ function explainCopies({ phone, thief, rows, did }: Copies): string {
 }
 
 /** One row: who it is, which number this side sends, and what comes back. */
-const side = (name: string, number: number | undefined, rows: number[], look: 'topic' | 'warn') => [
-  name,
-  number === undefined ? { text: 'none', look: 'quiet' as const } : signs(number),
-  isIn(rows, number) ? { text: '200', look } : { text: '401', look: 'quiet' as const },
-];
+function side(name: string, who: 'phone' | 'thief', { before, ...state }: Copies) {
+  const [number, old] = [state[who], before[who]];
+  const [gets, got] = [isIn(state.rows, number), isIn(before.rows, old)];
+  return [
+    name,
+    number !== undefined ? { text: signs(number), ...(number !== old && { look: 'now' as const }) }
+    : old !== undefined ? { text: signs(old), look: 'gone' as const }
+    : { text: 'none', look: 'quiet' as const },
+    gets && who === 'thief' ? { text: '200', look: 'warn' as const }
+    : gets !== got ? { text: gets ? '200' : '401', look: 'now' as const }
+    : gets ? '200'
+    : { text: '401', look: 'quiet' as const },
+  ];
+}
 
 const copies = seeIt<Copies>({
   kind: 'Break it',
   title: 'Get the thief out again',
-  start: { phone: 0, rows: [0], logins: 1, did: 'start' },
-  draw: ({ phone, thief, rows }) =>
+  start: { phone: 0, rows: [0], password: 1, before: { phone: 0, rows: [0], password: 1 }, logins: 1, did: 'start' },
+  draw: (state) =>
     parts(
-      table(['', 'Cookie', 'GET /orders/2'], side('Phone of guest 2', phone, rows, 'topic'), side('A stranger', thief, rows, 'warn')),
-      part('Table sessions', drawRows(rows)),
+      table(['', 'Cookie', 'GET /orders/2'], side('Phone of guest 2', 'phone', state), side('A stranger', 'thief', state)),
+      part('What the service keeps about guest 2', drawTables(state)),
     ),
   words: explainCopies,
   controls: [
-    { label: 'Copy the number', tap: (state) => (state.phone === undefined ? { ...state, did: 'nothing' } : { ...state, thief: state.phone, did: 'copy' }) },
-    { label: 'New password', tap: (state) => ({ ...state, did: 'password' }) },
-    { label: 'Delete the cookie', tap: (state) => (state.phone === undefined ? { ...state, did: 'nothing' } : { ...state, phone: undefined, did: 'forget' }) },
-    { label: 'Log in', tap: (state) => (isIn(state.rows, state.phone) ? { ...state, did: 'nothing' } : { ...state, phone: state.logins, rows: [...state.rows, state.logins], logins: state.logins + 1, did: 'login' }) },
-    { label: 'Log out', tap: (state) => (state.phone === undefined ? { ...state, did: 'nothing' } : { ...state, phone: undefined, rows: state.rows.filter((number) => number !== state.phone), did: 'logout' }) },
-    { label: 'Delete all rows', tap: (state) => ({ ...state, rows: [], did: 'everywhere' }) },
+    { label: 'Copy the number', tap: (state) => (state.phone === undefined ? after(state, 'nothing') : after(state, 'copy', { thief: state.phone })) },
+    { label: 'New password', tap: (state) => after(state, 'password', { password: state.password + 1 }) },
+    { label: 'Delete the cookie', tap: (state) => (state.phone === undefined ? after(state, 'nothing') : after(state, 'forget', { phone: undefined })) },
+    { label: 'Log in', tap: (state) => (isIn(state.rows, state.phone) ? after(state, 'nothing') : after(state, 'login', { phone: state.logins, rows: [...state.rows, state.logins], logins: state.logins + 1 })) },
+    { label: 'Log out', tap: (state) => (state.phone === undefined ? after(state, 'nothing') : after(state, 'logout', { phone: undefined, rows: state.rows.filter((number) => number !== state.phone) })) },
+    { label: 'Delete all rows', tap: (state) => after(state, 'everywhere', { rows: [] }) },
   ],
 });
 
