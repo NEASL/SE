@@ -20,7 +20,7 @@ const slider = ({ ask, from, to, at, says }: Slider<any>, start: unknown): Html 
 /** A field stands above the drawing. So on a phone, the keyboard does not cover what happens. */
 const field = ({ ask, text, tries }: Field<any>, start: unknown): Html => html`<div class="see-it-field needs-js">
 <label class="field" data-field><span class="field-label">${ask}</span><span class="field-box"><input type="text" value="${text(start)}" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></span></label>
-<div class="see-it-tries" role="group" aria-label="Try one of these">${buttons(tries.map((label) => ({ label, tap: (state) => state })), start)}</div>
+${tries.length > 0 && html`<div class="see-it-tries" role="group" aria-label="Try one of these">${buttons(tries.map((label) => ({ label, tap: (state) => state })), start)}</div>`}
 </div>`;
 
 /** Buttons that follow each other stand together, two in a row. */

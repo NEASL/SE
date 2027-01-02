@@ -154,7 +154,7 @@ export type Slider<State> = {
   move: (state: State, to: number) => State;
 };
 
-/** A field to type in. "tries" are good examples to tap on, so nobody has to type on a phone. */
+/** A field to type in. "tries" are good examples to tap on, so nobody has to type on a phone. With [], a choice under the drawing has them. */
 export type Field<State> = {
   ask: string;
   text: (state: State) => string;
