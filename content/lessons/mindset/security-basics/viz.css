@@ -1,5 +1,14 @@
-/* "See it" of the lesson about security basics: a log where each line is something to tap on. */
+/* "See it" of the lesson about security basics: a log where each line opens, and shows what came back. */
 
-.v-log { display: grid; gap: var(--space-4); }
-.v-request { padding-block: var(--space-4); overflow-wrap: anywhere; }
-.v-request-text { color: var(--accent); font-family: var(--code-font); }
+.v-log { border-top: var(--line-thin) solid var(--rule); }
+.v-line { border-bottom: var(--line-thin) solid var(--rule); }
+.v-line .d-lines { margin-bottom: var(--space-12); }
+.v-request { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--size-tap); padding: var(--space-8) 0; font: inherit; font-family: var(--code-font); line-height: 1.4; text-align: left; overflow-wrap: anywhere; }
+.v-time, .v-more { color: var(--muted); }
+.v-more { display: block; font-family: var(--font); }
+.v-request .chevron { margin-right: var(--space-4); }
+.v-request[aria-expanded='true'] .chevron { transform: rotate(90deg); }
+
+@media (hover: hover) {
+  .v-request:hover .chevron { color: var(--accent); }
+}

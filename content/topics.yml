@@ -412,6 +412,7 @@
   place: [460, 820]
   checked: 2027-01
   added: 2027-01-02
+  viewed: 2027-01-02
 
 - id: trade-offs
   title: "Trade-offs: every choice has a price"

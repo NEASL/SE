@@ -4,12 +4,14 @@
 // The reader finds it, and then chooses a repair. A very small order service runs the same evening again with this repair,
 // and the stranger in this file does not give up after one try. So most repairs cost the stranger a minute, and not more.
 // The question of the reader: "which repair would have stopped it, and who else notices that repair?"
+// Only what the repair changed has the accent colour, with the old number struck through next to it. So no change at all is easy to see too.
 // We sent the same requests to the real service, once with each repair that changes its code, and both logs are the same.
 //
 // "way" in "How it works" shows what HTTPS hides, and from whom. The bytes are real, from a connection with TLS 1.3.
 // The warning colour means the same in both: somebody gets what is not for them.
 
-import { html, type Html } from '../../../../site/html.ts';
+import { html, raw, type Html } from '../../../../site/html.ts';
+import { chevron } from '../../../../site/icons/icons.ts';
 import { lines, part, parts, seeIt, table } from '../../../../site/viz/kit.ts';
 
 // --- A very small order service, with the hole ---------------------------------------------
@@ -56,29 +58,29 @@ export function serve({ method, path, isGuest = false, isRight = false }: Call, 
 
 // --- The evening ------------------------------------------------------------------------------
 
-type Line = { id: string; time: string; ms: number; call: Call; isThief?: boolean };
+type Line = { id: string; time: string; call: Call; isThief?: boolean };
 
 const BEFORE: Line[] = [
-  { id: 'tea', time: '21:40', ms: 2, call: { method: 'GET', path: '/info/tea.txt' } },
-  { id: 'order', time: '21:41', ms: 12, call: { method: 'POST', path: '/orders' } },
-  { id: 'env', time: '21:43', ms: 1, call: { method: 'GET', path: '/.env' } },
-  { id: 'wordpress', time: '21:43', ms: 1, call: { method: 'GET', path: '/wp-login.php' } },
-  { id: 'password', time: '21:44', ms: 26, call: { method: 'POST', path: '/login' } },
-  { id: 'other', time: '21:46', ms: 2, call: { method: 'GET', path: '/orders/2', isGuest: true } },
+  { id: 'tea', time: '21:40', call: { method: 'GET', path: '/info/tea.txt' } },
+  { id: 'order', time: '21:41', call: { method: 'POST', path: '/orders' } },
+  { id: 'env', time: '21:43', call: { method: 'GET', path: '/.env' } },
+  { id: 'wordpress', time: '21:43', call: { method: 'GET', path: '/wp-login.php' } },
+  { id: 'password', time: '21:44', call: { method: 'POST', path: '/login' } },
+  { id: 'other', time: '21:46', call: { method: 'GET', path: '/orders/2', isGuest: true } },
 ];
-const AFTER: Line[] = [{ id: 'revenue', time: '21:49', ms: 1, call: { method: 'GET', path: '/revenue', isGuest: true } }];
+const AFTER: Line[] = [{ id: 'revenue', time: '21:49', call: { method: 'GET', path: '/revenue', isGuest: true } }];
 
 /** The stranger reads each answer, and then thinks about the next try. */
 function thief(repair: Repair): Line[] {
   const tries: Line[] = [];
-  const send = (time: string, call: Call, ms = 1): Answer => {
-    tries.push({ id: `try-${tries.length + 1}`, time, ms, call, isThief: true });
+  const send = (time: string, call: Call): Answer => {
+    tries.push({ id: `try-${tries.length + 1}`, time, call, isThief: true });
     return serve(call, repair);
   };
   const first: Call = { method: 'GET', path: '/info/..%2Fprivate.pem' };
   const { status } = send('21:47', first);
   if (status === 401) {
-    send('21:48', { method: 'POST', path: '/login', isRight: true }, 25);
+    send('21:48', { method: 'POST', path: '/login', isRight: true });
     send('21:48', { ...first, isGuest: true });
   }
   if (status === 500) {
@@ -130,12 +132,10 @@ function explain({ line, repair, did }: State): string {
   return 'The service says no. The stranger gets nothing, and the line in the log is still worth a look.';
 }
 
-/** What is new in this line, when the same evening runs again with a repair. */
-function noteOf({ id, call }: Line, repair: Repair): string {
+/** The number that this line had on the evening as it was. A new try of the stranger had none. */
+function oldStatus(id: string): number | undefined {
   const old = evening('none').find((line) => line.id === id);
-  if (!old) return 'one more try';
-  const before = serve(old.call, 'none').status;
-  return before === serve(call, repair).status ? '' : `was ${before}`;
+  return old && serve(old.call, 'none').status;
 }
 
 /** What the service sent back, right under the line of the log. */
@@ -144,11 +144,16 @@ function drawAnswer({ call }: Line, repair: Repair): Html {
   return lines(`HTTP/1.1 ${status}`, body === KEY ? { text: body, look: 'warn' } : body || 'no text');
 }
 
-const drawLine = (line: Line, { line: chosen, repair }: State): Html => {
+/** A long address may only break after a folder. */
+const drawPath = (path: string): Html[] => path.split(/(?<=\/|%2F)/).map((piece, index) => html`${index > 0 && raw('<wbr>')}${piece}`);
+
+/** One line of the log. It opens and closes like the closed blocks of a lesson. */
+const drawLine = ({ line: chosen, repair }: State, line: Line): Html => {
   const { status } = serve(line.call, repair);
-  const isOn = line.id === chosen;
-  const note = noteOf(line, repair);
-  return html`<button class="d-box d-tap d-quiet v-request" type="button" data-tap="line" data-value="${line.id}" aria-pressed="${isOn}"><span class="v-request-text">${line.time} ${line.call.method} ${line.call.path} ${status} ${line.ms}ms</span>${note && html`<span class="d-note">${note}</span>`}</button>${isOn && drawAnswer(line, repair)}`;
+  const old = oldStatus(line.id);
+  const isOpen = line.id === chosen;
+  const now = raw(' class="d-line-now"');
+  return html`<div class="v-line"><button class="v-request" type="button" data-tap="line" data-value="${line.id}" aria-expanded="${isOpen}"><span class="v-time">${line.time}</span><span${old === undefined && now}>${line.call.method} ${drawPath(line.call.path)}${old === undefined && html`<span class="v-more">one more try</span>`}</span><span>${old !== undefined && old !== status && html`<span class="d-line-gone">${old}</span> `}<span${old !== status && now}>${status}</span></span>${chevron}</button>${isOpen && drawAnswer(line, repair)}</div>`;
 };
 
 export default seeIt<State>({
@@ -158,7 +163,7 @@ export default seeIt<State>({
   draw: (state) => {
     const tea = serve(BEFORE[0]!.call, state.repair);
     return parts(
-      part('requests.log of the order service. Tap on a line', html`<div class="v-log">${evening(state.repair).map((line) => drawLine(line, state))}</div>`),
+      part('requests.log of the order service. Tap on a line', html`<div class="v-log">${evening(state.repair).map((line) => drawLine(state, line))}</div>`),
       part(
         'At the end of the evening',
         table(
@@ -170,7 +175,7 @@ export default seeIt<State>({
     );
   },
   words: explain,
-  taps: { line: (state, line) => ({ ...state, line, did: 'line' }) },
+  taps: { line: (state, line) => (line === state.line ? { repair: state.repair, did: state.repair === 'none' ? 'line' : 'repair' } : { ...state, line, did: 'line' }) },
   controls: [
     {
       ask: 'The same evening, with one repair from the day before',
