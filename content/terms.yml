@@ -62,6 +62,12 @@
   meaning: A copy of your data on another computer, best in another house. It counts only when somebody tried to bring it back.
   topic: on-prem
 
+- id: backward-compatible
+  name: Backward compatible
+  also: [backwards compatible]
+  meaning: "A change that old programs do not notice. They send the same requests as before, and can still use what comes back."
+  topic: api-design
+
 - id: base-image
   name: Base image
   also: [parent image]
@@ -78,6 +84,11 @@
   name: Branch
   meaning: "A name for one commit, like main. With each new commit, the name moves on, so two people can work in two directions."
   topic: git-basics
+
+- id: breaking-change
+  name: Breaking change
+  meaning: "A change that an old program cannot live with, like a field with a new name. Often there is no error, and the program goes on with a wrong value."
+  topic: api-design
 
 - id: breakpoint
   name: Breakpoint
@@ -177,6 +188,12 @@
   meaning: A name with a value inside CSS, like --bs-btn-bg for a background colour. A rule reads it with var(), so one change reaches every rule that reads it.
   topic: bootstrap
 
+- id: cursor
+  name: Cursor
+  also: [pagination, page token]
+  meaning: "A value that says where a long list goes on, like the id of the last order that you have. Unlike the number of a page, it still fits when new orders come in."
+  topic: api-design
+
 - id: data-centre
   name: Data centre
   also: [data center, colocation]
@@ -187,6 +204,11 @@
   name: Database
   meaning: A program that keeps data and finds it again fast. The orders of our coffee shop belong there.
   topic: databases
+
+- id: deprecated
+  name: Deprecated
+  meaning: "It still works, but it will go away one day. New programs should not use it any more, and old ones should move."
+  topic: api-design
 
 - id: dockerfile
   name: Dockerfile
@@ -348,6 +370,12 @@
   also: [on-premises]
   meaning: An app runs on computers in the rooms of the company itself. So the company looks after every layer, from the power to the app.
   topic: on-prem
+
+- id: openapi
+  name: OpenAPI
+  also: [Swagger, API description]
+  meaning: "A file that describes an API: its paths, its fields and their types. People read it, and programs can test with it or compare two versions."
+  topic: api-design
 
 - id: operating-system
   name: Operating system

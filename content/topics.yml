@@ -434,12 +434,11 @@
 - id: api-design
   title: API design
   short: How two programs agree on their requests, so each one can change without breaking the other
-  hint: "Names, errors, long lists and versions, and always with the question who breaks. An idea: one field gets a better name. The reader renames it, adds a second one, or makes a version 2. Then the old kitchen screen asks, and shows what is left of it."
-  also: [REST, OpenAPI, versioning, backward compatible]
+  also: [REST, OpenAPI, versioning, backward compatible, breaking change, pagination]
   area: backend
   level: 2
   track: now
-  status: coming
+  status: ready
   origin: inbox
   needs: [architecture]
   related:
@@ -448,6 +447,8 @@
       why: A contract test finds a change that breaks the other side
   stands: [request]
   place: [910, -80]
+  checked: 2027-01
+  added: 2027-01-02
 
 - id: small-commits
   title: Small changes and clean commits

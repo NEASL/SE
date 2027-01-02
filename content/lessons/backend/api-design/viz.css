@@ -1,0 +1,19 @@
+/* The drawings of the lesson about API design. */
+
+/* "See it": each old program with its line of code, and what it shows. */
+.v-programs { display: grid; gap: var(--space-16); }
+.v-program { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+.v-program-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-8); }
+.v-program code { padding: 0; color: var(--muted); background: none; font-size: inherit; overflow-wrap: anywhere; }
+.v-shows { min-width: 0; overflow-wrap: anywhere; }
+.v-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.v-ready { padding: var(--space-4) var(--space-12); border: var(--line-thin) solid var(--control); border-radius: var(--corner-small); color: var(--muted); }
+
+/* "How it works": a program to update, and below it what it finds in the answer. */
+.v-callers { display: grid; gap: var(--space-12); }
+.v-caller { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+
+@media (--wide) {
+  .v-callers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+  .v-caller { grid-template-rows: 1fr auto; }
+}
