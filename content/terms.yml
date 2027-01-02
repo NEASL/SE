@@ -251,6 +251,12 @@
   meaning: The rules for how programs talk on the web. One program, like a browser, sends a request, and the server sends an answer.
   topic: http-and-apis
 
+- id: https
+  name: HTTPS
+  also: [TLS, SSL, certificate]
+  meaning: "HTTP inside an encrypted connection. Nobody on the way can read or change a message, and a certificate proves the name of the server."
+  topic: security-basics
+
 - id: idempotent
   name: Idempotent
   also: [safe to repeat]
@@ -302,6 +308,11 @@
   also: [image layer]
   meaning: What one step of a build changed in the files. An image is a stack of layers, and many images can share the same one.
   topic: docker
+
+- id: least-privilege
+  name: Least privilege
+  meaning: "The rule that each person and each program gets only the rights that it needs. So a mistake or a hole can do less damage."
+  topic: security-basics
 
 - id: localhost
   name: localhost
@@ -544,6 +555,12 @@
   name: Volume
   also: [Docker volume]
   meaning: A folder that Docker keeps outside of the containers. Its files stay when a container is removed.
+
+- id: vulnerability
+  name: Vulnerability
+  also: [hole, security hole]
+  meaning: "A place in a program where somebody can do more than they should. Many of them are public in lists, and tools like npm audit compare your packages with these."
+  topic: security-basics
 
 - id: write-ahead-log
   name: Write-ahead log

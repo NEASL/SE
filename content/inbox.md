@@ -73,6 +73,6 @@
 - [ ] Trade-offs: every choice has a price → trade-offs
 - [ ] What to test, and what not → what-to-test
 - [ ] Logs and metrics: how to see what a system does → logs-and-metrics
-- [ ] Security basics: secrets, access and updates → security-basics
+- [x] Security basics: secrets, access and updates → security-basics
 - [x] How to give work to an agent, and check the result → work-with-agents
 - [ ] How to ask good questions and write a short design note → design-note

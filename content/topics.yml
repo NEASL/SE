@@ -394,20 +394,24 @@
 - id: security-basics
   title: Security basics
   short: "Secrets, access and updates: the habits that keep a system safe"
-  hint: "Say also what HTTPS protects, and what it does not. An idea: the log of the order service, and one request in it is an attack. The reader finds it, and then chooses which repair would have stopped it."
-  also: [secrets, passwords, least privilege]
+  also: [secrets, passwords, least privilege, HTTPS, vulnerability, injection, path traversal]
   area: mindset
   level: 2
   track: later
-  status: coming
+  status: ready
   origin: inbox
   needs: [git-basics]
   related:
     - to: ci-cd
       word: protects
       why: A pipeline holds secrets, so it needs the same care as a server
+    - to: login-and-access
+      word: limits
+      why: A login says what a guest may do, and these habits say what the service itself may do
   stands: [all]
   place: [460, 820]
+  checked: 2027-01
+  added: 2027-01-02
 
 - id: trade-offs
   title: "Trade-offs: every choice has a price"

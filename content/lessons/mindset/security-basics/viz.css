@@ -1,0 +1,5 @@
+/* "See it" of the lesson about security basics: a log where each line is something to tap on. */
+
+.v-log { display: grid; gap: var(--space-4); }
+.v-request { padding-block: var(--space-4); overflow-wrap: anywhere; }
+.v-request-text { color: var(--accent); font-family: var(--code-font); }
