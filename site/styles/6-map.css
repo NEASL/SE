@@ -84,7 +84,8 @@
 .map-stage.is-quiet .map-topic:not(.is-lit) .map-name { color: var(--muted); }
 .map-stage.is-quiet .map-topic:not(.is-lit) .map-short, .map-stage.is-quiet .map-word:not(.is-lit) { visibility: hidden; }
 .map-topic[aria-pressed='true'] .mark, .map-topic:focus-visible .mark { border-radius: var(--corner-round); outline: var(--line-accent) solid var(--accent); outline-offset: var(--line-focus-gap); }
-.map-topic[aria-pressed='true'] .map-name { color: var(--accent); font-weight: var(--strong); }
+/* Not bold: a wider name would go to a second line, and cover its own mark. */
+.map-topic[aria-pressed='true'] .map-name { color: var(--accent); }
 .map-topic:focus-visible { outline: none; }
 .map-topic:focus-visible .map-label { opacity: 1; }
 

@@ -92,6 +92,20 @@ test('at the normal size, every topic shows its name', async ({ page }) => {
   await expect(page.locator('.map-topic:not([hidden]):has(.has-no-room) .map-name')).toHaveText([]);
 });
 
+test('a chosen name keeps its size, so it never covers its own mark', async ({ page }) => {
+  await openTopics(page);
+  const jumps = await page.evaluate(() =>
+    [...document.querySelectorAll('.map-topic:not([hidden])')].flatMap((topic) => {
+      const name = topic.querySelector<HTMLElement>('.map-name')!;
+      const before = name.offsetHeight;
+      topic.setAttribute('aria-pressed', 'true');
+      const after = name.offsetHeight;
+      topic.setAttribute('aria-pressed', 'false');
+      return before === after ? [] : [name.textContent];
+    }));
+  expect(jumps).toEqual([]);
+});
+
 test('the mouse moves the map, and the wheel zooms at the mouse', async ({ page, browserName }) => {
   const start = await openTopics(page);
   await page.mouse.move(700, 480);
