@@ -450,6 +450,7 @@
   place: [910, -80]
   checked: 2027-01
   added: 2027-01-02
+  viewed: 2027-01-02
 
 - id: small-commits
   title: Small changes and clean commits

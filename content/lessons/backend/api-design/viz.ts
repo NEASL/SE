@@ -3,7 +3,8 @@
 // The idea of "See it": an old program looks for the names that it knows. What is new, it does not see. What is gone, it misses, and mostly without an error.
 // The reader changes the answer of the service, and three old programs read it at once. Their code runs for real in this file.
 // The question of the reader: "which change does nobody notice?" And then the surprise: a new field can be wrong too, when it changes what the old ones mean.
-// The warning colour means: this program does something wrong now.
+// In the answer, the old piece is struck through, and the new piece has the accent colour. In the code, each name that the program looks for stands out.
+// The warning colour means: this program does something wrong now, or misses this name.
 // Here, the report adds up one order, and it does not look at the month. We ran the same three programs next to the real service.
 //
 // The idea of "move" in "How it works": nobody can update all programs in the same moment.
@@ -114,12 +115,32 @@ function explain({ answer }: State): string {
   return `${count}, and there is no error. All names are there, but the number means something else now. No program can notice that.`;
 }
 
+/** A text, a number or a sign: the pieces that JSON is made of. */
+const piecesOf = (answer: string): string[] => answer.match(/"[^"]*"|[\w.]+|[^\w."]|["]/g) ?? [];
+
+/** The answer, with the old piece that is gone and the new piece that came in its place. Everything before and after them is the same. */
+function compare(answer: string): Html {
+  const [old, now] = [piecesOf(OLD), piecesOf(answer)];
+  const most = Math.min(old.length, now.length);
+  let start = 0;
+  while (start < most && old[start] === now[start]) start += 1;
+  let end = 0;
+  while (end < most - start && old.at(-1 - end) === now.at(-1 - end)) end += 1;
+  const middle = (pieces: string[]): string => pieces.slice(start, pieces.length - end).join('');
+  const [gone, came] = [middle(old), middle(now)];
+  return html`${now.slice(0, start).join('')}${gone && html`<span class="d-line-gone">${gone}</span>`}${gone && came && ' '}${came && html`<span class="d-line-now">${came}</span>`}${now.slice(now.length - end).join('')}`;
+}
+
+/** The code of a program. Each name that it looks for stands out, and a name that is not in the answer has the colour of a warning. */
+const drawCode = (code: string, answer: string): Html[] =>
+  code.split(/(?<=order\.)(\w+)/).map((piece, index) => (index % 2 === 0 ? html`${piece}` : html`<span class="${keysOf(answer).includes(piece) ? 'v-name' : 'd-line-warn'}">${piece}</span>`));
+
 const VERDICT = { right: 'right', wrong: 'wrong, and no error', stops: 'stops with an error' };
 
 function drawProgram(program: Program, answer: string): Html {
   const { shows, state } = runOld(program, answer);
   const isBad = state !== 'right';
-  return html`<div class="v-program"><span class="v-program-name"><span class="d-label">${program.name}</span><span class="${isBad ? 'd-line-warn' : 'd-line-quiet'}">${VERDICT[state]}</span></span><code>${program.code}</code>${program.draw(shows, isBad ? 'd-line-warn' : '')}</div>`;
+  return html`<div class="v-program"><span class="v-program-name"><span class="d-label">${program.name}</span><span class="${isBad ? 'd-line-warn' : 'd-line-quiet'}">${VERDICT[state]}</span></span><code>${drawCode(program.code, answer)}</code>${program.draw(shows, isBad ? 'd-line-warn' : '')}</div>`;
 }
 
 export default seeIt<State>({
@@ -128,7 +149,7 @@ export default seeIt<State>({
   start: { answer: OLD },
   draw: ({ answer }) =>
     parts(
-      part('The service answers now. The guest ordered a latte for 3.50', lines('HTTP/1.1 200 OK', '', { text: answer || ' ', look: answer === OLD ? 'topic' : 'now' })),
+      part('The service answers now. The guest ordered a latte for 3.50', html`<pre class="d-lines"><span class="d-line">HTTP/1.1 200 OK</span><span class="d-line"></span><span class="d-line d-line-topic">${compare(answer)}</span></pre>`),
       part('Three old programs read this', html`<div class="v-programs">${PROGRAMS.map((program) => drawProgram(program, answer))}</div>`),
     ),
   words: explain,

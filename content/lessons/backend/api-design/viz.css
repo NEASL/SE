@@ -5,6 +5,7 @@
 .v-program { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
 .v-program-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-8); }
 .v-program code { padding: 0; color: var(--muted); background: none; font-size: inherit; overflow-wrap: anywhere; }
+.v-name { color: var(--text); }
 .v-shows { min-width: 0; overflow-wrap: anywhere; }
 .v-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .v-ready { padding: var(--space-4) var(--space-12); border: var(--line-thin) solid var(--control); border-radius: var(--corner-small); color: var(--muted); }
